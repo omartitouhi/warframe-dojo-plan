@@ -1,0 +1,93 @@
+<header class="band"><div class="wrap">
+<h1>Dojo decoration plan</h1>
+<p class="lead">Every room in our Moon-tier blueprint, decorated, and modelled in 3D below. Each of the 11 floors gets one theme, so a member always knows where they are, and every room lists real in-game decorations with where to place them, its colours and its lighting.</p>
+<div class="figs" id="figs"></div>
+<p class="small mute">Capacity figures are estimates from the wiki's per-piece costs; items marked (vault) are donated orbiter decorations and the visitor pool is separate.</p>
+</div></header>
+<section id="v3d" aria-label="3D view of the dojo"><div class="v3dbar"><div id="v3dfl" role="group" aria-label="Choose a floor"></div><span class="mute small">Drag to turn · scroll or pinch to zoom · right-drag to pan</span></div>
+<div class="v3dstage"><canvas id="v3dc"></canvas><div id="v3dlbl"></div></div><p id="v3dcap"></p>
+<p class="nogl">The 3D view needs WebGL, which this browser has turned off. The plans and room lists below still cover everything.</p></section>
+<nav class="scroll" id="nav" aria-label="Floors"></nav>
+<section class="band" id="start"><div class="wrap">
+<h2>Unlock colours and backdrops before placing anything</h2>
+<p>None of the labs unlock decoration families: every piece is bought straight from Decoration Mode's faction tabs. The labs only unlock what this plan leans on, so do these first.</p>
+<ol class="steps">
+<li><div><b>Research Polychrome in the Tenno Lab (36 h).</b> Without it no room can take the colours and lighting given below.</div></li>
+<li><div><b>Research the Open Space backdrops at the Tenno Lab's Chromatic Research Console.</b> The plan uses Ceres (B1), Venus (5), Earth (6) and Void (10).</div></li>
+<li><div><b>Research Visitors in the Ventkids' Bash Lab.</b> Ostron and Solaris visitors cost 25 each from a separate pool of 300 per room.</div></li>
+<li><div><b>Ask members to donate orbiter decorations to the Clan Vault.</b> Noggles, Ayatan sculptures, Zariman furniture, fishing trophies and Floofs need no funding and place instantly; donation is permanent.</div></li>
+<li><div><b>Give builders the Decorator role.</b> They can place pieces and change colours and lighting without being able to build rooms.</div></li>
+<li><div><b>Preview, then fund.</b> Preview a room for 60 seconds from its console before funding. At Moon tier a 1-capacity piece costs about 50,000 credits and statues far more, so funding, not capacity, is the real limit. Deleting a piece refunds it to the vault.</div></li>
+<li><div><b>Decorate in this order:</b> G (first impressions), then 1, 2 and 10, then the rest from the bottom up.</div></li>
+</ol>
+</div></section>
+<main id="floors"></main>
+<section class="band" id="controls"><div class="wrap">
+<h2>Placement controls worth knowing</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Key</th><th>Use it for</th></tr></thead><tbody id="keys"></tbody></table></div>
+<h3 style="margin-top:32px">Capacity cost per piece</h3>
+<div id="costs" style="margin-top:12px"></div>
+<p class="small mute" style="margin-top:20px">Sources: wiki.warframe.com pages Dojo Decorations, Decorations/DojoDecorations (Tenno, Grineer, Corpus, Infested, Orokin, Ostron, Sentient, Duviri, Solaris, Natural, Atmospherics, Trophies, Festive, Obstacle Course, 1999, Visitors), Decorations, Clan Dojo, Organization Rooms, Interactive Rooms, Clan Vault, Research. Floor plans are drawn from Dojo_Atlas_10.html (moon layout). The wiki gives the Observatory 800 on one page and 640 on another; this plan uses the blueprint's 800.</p>
+</div></section>
+<script>
+/*DATA*/
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATV={Connectors:'--Connectors','Classic Halls':'--Classic','Theme Halls':'--Theme',Labs:'--Labs',Interactive:'--Interactive',Misc:'--Misc',Gardens:'--Gardens',Utility:'--Utility'};
+const A10=['Fireflies','Butterflies','Falling Leaves','Bubbles'];
+const A20=['Fog','Steam','Fire','Embers Flowing','Light Rays','Light Cone','Sunburst','Cosmic Dust','Energy Beam','Energy Ring','Lightning Strike','Water Drips','Snow Falling','Gravity Well','Cloud Of Infested Spores'];
+const cost=n=>{if(A10.includes(n))return 10;if(A20.includes(n))return 20;if(n==='Beacon')return 5;
+ if(/^(Sentient|Ossified Sentient) (Monolith|Totem)/.test(n))return 10;
+ if(/Statue|Shrine|Fountain|Koi Pond|Zen Sand Garden|Zen Garden Island|Yin-Yang|Tributa|Arrival Gate|Monument|Festive|Trophy|Medallion/.test(n))return 3;
+ if(/bells|Maple Tree|Cherry Blossom|Stone Lantern/.test(n))return 2;return 1};
+const parse=s=>s.split('; ').map(t=>{const m=t.match(/^(.*?) ×(\d+)(.*)$/);return m?{n:m[1],q:+m[2],x:m[3]}:{n:t,q:0,x:''}});
+const used=r=>r.z.reduce((a,[,s])=>a+parse(s).reduce((b,i)=>b+(/vault|visitor|seasonal|if earned/.test(i.x)?0:i.q*cost(i.n)),0),0);
+const pieces=r=>r.z.reduce((a,[,s])=>a+parse(s).reduce((b,i)=>b+(/vault|visitor|seasonal|if earned/.test(i.x)?0:i.q),0),0);
+const code=f=>FLOORS.find(x=>x.f===f).code;
+const LINK=new Set(['cs','cc','cx','ce','re']);
+const label=i=>{const g=GEO[i],m=META[g.k];return g.k==='ce'?'Lift':m.n};
+const sw=p=>`<div class="pal">${['Primary','Secondary','Tertiary','Accents','Lights'].map((t,j)=>`<i style="--s:${p[j]}">${t} ${p[j]}</i>`).join('')}</div>`;
+let tc=0,tu=0,tp=0;
+const fl=FLOORS.map(F=>{
+ const ids=GEO.map((g,i)=>i).filter(i=>GEO[i].f===F.f);
+ const des=ids.filter(i=>!LINK.has(GEO[i].k)),lk=ids.filter(i=>LINK.has(GEO[i].k));
+ const num={};des.forEach((i,j)=>num[i]=j+1);
+ const bs=ids.flatMap(i=>GEO[i].b),x0=Math.min(...bs.map(b=>b[0]))-6,y0=Math.min(...bs.map(b=>b[1]))-6,w=Math.max(...bs.map(b=>b[2]))-x0+6,h=Math.max(...bs.map(b=>b[3]))-y0+6;
+ const svg=`<svg class="plan" viewBox="${x0} ${y0} ${w} ${h}" data-w="${w}" role="img" aria-label="Plan of floor ${esc(F.code)}">${ids.map(i=>{const g=GEO[i],m=META[g.k];
+  const xs=g.b.flatMap(b=>[b[0],b[2]]),ys=g.b.flatMap(b=>[b[1],b[3]]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,bw=Math.max(...xs)-Math.min(...xs);
+  const rects=g.b.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}"/>`).join('');
+  const t=num[i]?`<text x="${cx}" y="${cy}" data-bw="${bw}" data-name="${esc(num[i]+' '+m.n)}">${num[i]}</text>`:'';
+  const tgt=num[i]?'r'+i:'links'+F.code;
+  return `<a href="#${tgt}" class="r" style="--c:var(${CATV[m.cat]})" aria-label="${esc(label(i))}">${rects}${t}</a>`}).join('')}</svg>`;
+ const cards=des.map(i=>{const g=GEO[i],m=META[g.k],R=ROOMS[i],u=used(R),pc=Math.min(100,m.d?u/m.d*100:0);tc+=m.d;tu+=u;tp+=pieces(R);
+  const nb=NB[i].map(j=>label(j)+(GEO[j].f!==F.f?' ('+code(GEO[j].f)+')':''));
+  return `<article class="card" id="r${i}"><button class="shot" data-3d="${i}" aria-label="Open ${esc(m.n)} in the 3D view"><img alt="3D render of the decorated ${esc(m.n)}" data-i="${i}"></button><div class="top"><h3>${num[i]} · ${esc(m.n)}${i===0?' (spawn)':''}</h3><span class="cat" style="--c:var(${CATV[m.cat]})">${esc(m.cat)}</span></div>
+  <p class="small mute">Connects to ${esc([...new Set(nb)].join(', '))}</p>
+  <p>${esc(R.c)}</p>${sw(R.p||F.pal)}<p class="light">${esc(R.l||F.light)}</p>
+  <div class="cap"><div><b style="width:${pc}%"></b></div>${u} of ${m.d} capacity</div>
+  <ul>${R.z.map(([z,s])=>`<li><em>${esc(z)}</em><span>${esc(s)}</span></li>`).join('')}</ul></article>`}).join('');
+ const lc={};lk.forEach(i=>{const n=label(i);lc[n]=(lc[n]||0)+1});
+ const lcap=lk.reduce((a,i)=>a+META[GEO[i].k].d,0);tc+=lcap;
+ const kit=F.kit.length?`<article class="card" id="links${F.code}"><div class="top"><h3>Corridors, lifts and reactors</h3><span class="cat" style="--c:var(--Connectors)">${lk.length} rooms</span></div>
+  <p class="small mute">${esc(Object.entries(lc).map(([n,c])=>c+' × '+n).join(', '))} · ${lcap} capacity in total</p>
+  <p>Use the floor colours. Repeat this kit in every one of them:</p>${sw(F.pal)}
+  <ul>${F.kit.map(([z,s])=>`<li><em>${esc(z)}</em><span>${esc(s)}</span></li>`).join('')}</ul></article>`:'';
+ return `<section class="floor band" id="f${F.code}"><div class="wrap"><div class="fhead"><div>
+  <p class="tag">Floor ${esc(F.code)} · ${des.length} rooms to dress</p><h2>${esc(F.name)}</h2><p class="lead">${esc(F.sub)}</p><p>${esc(F.blurb)}</p>${sw(F.pal)}<p class="light">${esc(F.light)}</p><button class="go3d" data-3d="f${F.f}">View this floor in 3D</button></div>
+  <div>${svg}</div></div><div class="cards">${cards}${kit}</div></div></section>`});
+document.getElementById('floors').innerHTML=fl.join('');
+document.getElementById('nav').innerHTML='<a href="#start">Before you build</a>'+FLOORS.map(F=>`<a href="#f${F.code}">${esc(F.code)} · ${esc(F.name)}</a>`).join('')+'<a href="#controls">Controls</a>';
+document.getElementById('figs').innerHTML=[[GEO.length,'rooms on 11 floors'],[tc.toLocaleString(),'decoration capacity'],['≈'+tu.toLocaleString(),'capacity this plan uses'],['≈'+tp,'pieces to fund']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+const KEYS=[['Advanced mode','Tab','Full 3-axis rotation, push and pull, free scale'],['Duplicate','F','Rows of banners, benches and lanterns with the same scale and rotation'],['Rotate axis','Z (advanced)','Cycle yaw, pitch and roll: tilt the crashed drop pod in floor 6'],['Push / pull','Hold X','Set statues into alcoves on floor 2'],['Scale','C / V, or hold R and drag','Shrink Duviri Thrax pieces or grow trees'],['Surface snap','F (advanced)','Turn off to float pieces in mid-air (Void overlook)'],['Grid snap','Shift','Cycle 0.10 m, 0.25 m, 1.00 m, off: even rows of benches'],['Rotation snap','Shift + hold right-click','15° or 45° steps for the council circle on floor 4'],['Constrained move','R, then R / F / X','Slide along one axis; Z switches world or local']];
+document.getElementById('keys').innerHTML=KEYS.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
+const CO=[['Props, structures, plants',1],['Bells, trees, stone lanterns',2],['Statues, shrines, fountains, sand gardens, trophies',3],['Beacon',5],['Fireflies, Butterflies, Falling Leaves, Bubbles',10],['Sentient Monolith and Totem',10],['Fog, Steam, Fire, Light Rays and other effects',20],['Visitors (separate 300 pool)',25]];
+document.getElementById('costs').innerHTML=CO.map(([n,v])=>`<div style="display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;padding:4px 0;font-size:15px"><span>${esc(n)}</span><span style="height:10px;border-radius:5px;background:var(--acc);width:${v*4}%"></span><b>${v}</b></div>`).join('');
+const fit=()=>document.querySelectorAll('svg.plan').forEach(s=>{const k=(+s.dataset.w)/(s.clientWidth||600),fs=14*k;s.querySelectorAll('text').forEach(t=>{t.setAttribute('font-size',fs);const full=t.dataset.name;t.textContent=full.length*fs*.55<(+t.dataset.bw)*.92?full:full.split(' ')[0]})});
+const ro=new ResizeObserver(fit);document.querySelectorAll('svg.plan').forEach(s=>ro.observe(s));fit();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/*VIEWER*/
+</script>

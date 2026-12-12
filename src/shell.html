@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dojo decoration plan</title>
+<meta name="claude:search" content="A room-by-room decoration plan for a Warframe clan dojo, floor by floor. A 3D model of the dojo can be turned and zoomed, each floor shows its plan drawn from the clan's blueprint, every room has a rendered 3D picture, and each room gets a theme, colour and lighting settings, and a placement list of real in-game decorations with a capacity budget. Like an interior design brief or build sheet for a game base.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9e6dc,#06080d);--panel:light-dark(#f4f1e8,#0c1119);--panel2:light-dark(#ebe7da,#111826);--line:light-dark(#cfc9b6,#1d2736);
+--ink:light-dark(#1f2630,#d3dbe8);--mute:light-dark(#5d6672,#8b97aa);--acc:light-dark(#9a6a12,#e0b972);--teal:light-dark(#0d7c70,#63d6c6);
+--Connectors:light-dark(#6b7686,#8b97aa);--Classic:light-dark(#b8862b,#e0b972);--Theme:light-dark(#7b5fb0,#a084d6);--Labs:light-dark(#1f8f86,#63d6c6);
+--Interactive:light-dark(#c0593f,#d67c66);--Misc:light-dark(#6f8f55,#9cc487);--Gardens:light-dark(#3f9a62,#6fd39a);--Utility:light-dark(#4f7aa8,#7fa8d8);
+--f-d:'Rajdhani',system-ui,sans-serif;--f-b:'IBM Plex Sans',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-d);line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:22px}
+p{margin:.4em 0;max-width:70ch}
+.lead{font-size:18px;max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+header.band{background:var(--panel);border-bottom:1px solid var(--line)}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:20px}
+.figs b{display:block;font:700 40px/1 var(--f-d);color:var(--acc)}
+.figs span{font-size:14px;color:var(--mute)}
+nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 12px;font:600 15px var(--f-d);background:var(--panel2);min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.floor{border-bottom:1px solid var(--line)}
+.floor:nth-child(even){background:var(--panel)}
+.fhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 40px;align-items:start}
+@media(max-width:860px){.fhead{grid-template-columns:minmax(0,1fr)}}
+.tag{font:600 16px var(--f-d);color:var(--acc)}
+.plan{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.plan .r rect{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.plan a:hover rect,.plan a:focus rect{fill:color-mix(in srgb,var(--c) 45%,transparent)}
+.plan text{font-family:var(--f-d);font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.plan .n{font-size:12px;fill:var(--mute)}
+.pal{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.pal i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:14px}
+.pal i::before{content:'';width:18px;height:18px;border-radius:4px;background:var(--s);border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.floor:nth-child(even) .card{background:var(--panel2)}
+.card:target{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cat{font-size:13px;color:var(--c);font-weight:600;white-space:nowrap}
+.cap{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.cap div{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.cap div b{display:block;height:100%;background:var(--teal)}
+.card ul{margin:4px 0 0;padding-left:0;list-style:none}
+.card li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.card li em{font-style:normal;font-weight:600;color:var(--mute);font-size:14px}
+.light{font-size:14px;color:var(--mute)}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);font:700 26px/1 var(--f-d);color:var(--acc);text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+#v3d{background:var(--panel2);border-bottom:1px solid var(--line);padding:12px max(5vw,16px) 16px}
+.v3dbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto 10px}
+#v3dfl{display:flex;flex-wrap:wrap;gap:6px}
+#v3dfl button,.go3d{min-height:44px;min-width:44px;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font:600 15px var(--f-d)}
+#v3dfl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff8e8,#1a1204)}
+.go3d{margin-top:12px;border-color:var(--acc);color:var(--acc)}
+.go3d:hover,#v3dfl button:hover{border-color:var(--acc)}
+.v3dstage{position:relative;max-width:1240px;margin:0 auto;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+#v3dc{display:block;width:100%;height:clamp(320px,62vh,640px);touch-action:none;cursor:grab}
+#v3dlbl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#v3dlbl span{position:absolute;transform:translate(-50%,-100%);background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:5px;padding:2px 8px;font:600 14px var(--f-d);white-space:nowrap;color:var(--ink)}
+#v3dlbl span[data-i]{pointer-events:auto;cursor:pointer}
+#v3dlbl span[data-i]:hover{border-color:var(--acc)}
+#v3dcap{max-width:1240px;margin:10px auto 0;font-size:15px}
+.nogl{display:none}
+#v3d.off .v3dbar,#v3d.off .v3dstage,#v3d.off #v3dcap{display:none}#v3d.off .nogl{display:block;max-width:1240px;margin:0 auto}
+.shot{display:block;padding:0;margin:-18px -18px 8px;border:0;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0;overflow:hidden;background:var(--panel2);aspect-ratio:16/9;cursor:zoom-in}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.shot.done img{opacity:1}
+@media(prefers-reduced-motion:reduce){.shot img{transition:none}}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<!--BODY-->
+</body></html>

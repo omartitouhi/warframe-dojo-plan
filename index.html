@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dojo decoration plan</title>
+<meta name="claude:search" content="A room-by-room decoration plan for a Warframe clan dojo, floor by floor. A 3D model of the dojo can be turned and zoomed, each floor shows its plan drawn from the clan's blueprint, every room has a rendered 3D picture, and each room gets a theme, colour and lighting settings, and a placement list of real in-game decorations with a capacity budget. Like an interior design brief or build sheet for a game base.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9e6dc,#06080d);--panel:light-dark(#f4f1e8,#0c1119);--panel2:light-dark(#ebe7da,#111826);--line:light-dark(#cfc9b6,#1d2736);
+--ink:light-dark(#1f2630,#d3dbe8);--mute:light-dark(#5d6672,#8b97aa);--acc:light-dark(#9a6a12,#e0b972);--teal:light-dark(#0d7c70,#63d6c6);
+--Connectors:light-dark(#6b7686,#8b97aa);--Classic:light-dark(#b8862b,#e0b972);--Theme:light-dark(#7b5fb0,#a084d6);--Labs:light-dark(#1f8f86,#63d6c6);
+--Interactive:light-dark(#c0593f,#d67c66);--Misc:light-dark(#6f8f55,#9cc487);--Gardens:light-dark(#3f9a62,#6fd39a);--Utility:light-dark(#4f7aa8,#7fa8d8);
+--f-d:'Rajdhani',system-ui,sans-serif;--f-b:'IBM Plex Sans',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-d);line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:22px}
+p{margin:.4em 0;max-width:70ch}
+.lead{font-size:18px;max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+header.band{background:var(--panel);border-bottom:1px solid var(--line)}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:20px}
+.figs b{display:block;font:700 40px/1 var(--f-d);color:var(--acc)}
+.figs span{font-size:14px;color:var(--mute)}
+nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 12px;font:600 15px var(--f-d);background:var(--panel2);min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.floor{border-bottom:1px solid var(--line)}
+.floor:nth-child(even){background:var(--panel)}
+.fhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 40px;align-items:start}
+@media(max-width:860px){.fhead{grid-template-columns:minmax(0,1fr)}}
+.tag{font:600 16px var(--f-d);color:var(--acc)}
+.plan{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.plan .r rect{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.plan a:hover rect,.plan a:focus rect{fill:color-mix(in srgb,var(--c) 45%,transparent)}
+.plan text{font-family:var(--f-d);font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.plan .n{font-size:12px;fill:var(--mute)}
+.pal{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.pal i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:14px}
+.pal i::before{content:'';width:18px;height:18px;border-radius:4px;background:var(--s);border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.floor:nth-child(even) .card{background:var(--panel2)}
+.card:target{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cat{font-size:13px;color:var(--c);font-weight:600;white-space:nowrap}
+.cap{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.cap div{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.cap div b{display:block;height:100%;background:var(--teal)}
+.card ul{margin:4px 0 0;padding-left:0;list-style:none}
+.card li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.card li em{font-style:normal;font-weight:600;color:var(--mute);font-size:14px}
+.light{font-size:14px;color:var(--mute)}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);font:700 26px/1 var(--f-d);color:var(--acc);text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+#v3d{background:var(--panel2);border-bottom:1px solid var(--line);padding:12px max(5vw,16px) 16px}
+.v3dbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto 10px}
+#v3dfl{display:flex;flex-wrap:wrap;gap:6px}
+#v3dfl button,.go3d{min-height:44px;min-width:44px;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font:600 15px var(--f-d)}
+#v3dfl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff8e8,#1a1204)}
+.go3d{margin-top:12px;border-color:var(--acc);color:var(--acc)}
+.go3d:hover,#v3dfl button:hover{border-color:var(--acc)}
+.v3dstage{position:relative;max-width:1240px;margin:0 auto;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+#v3dc{display:block;width:100%;height:clamp(320px,62vh,640px);touch-action:none;cursor:grab}
+#v3dlbl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#v3dlbl span{position:absolute;transform:translate(-50%,-100%);background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:5px;padding:2px 8px;font:600 14px var(--f-d);white-space:nowrap;color:var(--ink)}
+#v3dlbl span[data-i]{pointer-events:auto;cursor:pointer}
+#v3dlbl span[data-i]:hover{border-color:var(--acc)}
+#v3dcap{max-width:1240px;margin:10px auto 0;font-size:15px}
+.nogl{display:none}
+#v3d.off .v3dbar,#v3d.off .v3dstage,#v3d.off #v3dcap{display:none}#v3d.off .nogl{display:block;max-width:1240px;margin:0 auto}
+.shot{display:block;padding:0;margin:-18px -18px 8px;border:0;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0;overflow:hidden;background:var(--panel2);aspect-ratio:16/9;cursor:zoom-in}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.shot.done img{opacity:1}
+@media(prefers-reduced-motion:reduce){.shot img{transition:none}}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="band"><div class="wrap">
+<h1>Dojo decoration plan</h1>
+<p class="lead">Every room in our Moon-tier blueprint, decorated, and modelled in 3D below. Each of the 11 floors gets one theme, so a member always knows where they are, and every room lists real in-game decorations with where to place them, its colours and its lighting.</p>
+<div class="figs" id="figs"></div>
+<p class="small mute">Capacity figures are estimates from the wiki's per-piece costs; items marked (vault) are donated orbiter decorations and the visitor pool is separate.</p>
+</div></header>
+<section id="v3d" aria-label="3D view of the dojo"><div class="v3dbar"><div id="v3dfl" role="group" aria-label="Choose a floor"></div><span class="mute small">Drag to turn · scroll or pinch to zoom · right-drag to pan</span></div>
+<div class="v3dstage"><canvas id="v3dc"></canvas><div id="v3dlbl"></div></div><p id="v3dcap"></p>
+<p class="nogl">The 3D view needs WebGL, which this browser has turned off. The plans and room lists below still cover everything.</p></section>
+<nav class="scroll" id="nav" aria-label="Floors"></nav>
+<section class="band" id="start"><div class="wrap">
+<h2>Unlock colours and backdrops before placing anything</h2>
+<p>None of the labs unlock decoration families: every piece is bought straight from Decoration Mode's faction tabs. The labs only unlock what this plan leans on, so do these first.</p>
+<ol class="steps">
+<li><div><b>Research Polychrome in the Tenno Lab (36 h).</b> Without it no room can take the colours and lighting given below.</div></li>
+<li><div><b>Research the Open Space backdrops at the Tenno Lab's Chromatic Research Console.</b> The plan uses Ceres (B1), Venus (5), Earth (6) and Void (10).</div></li>
+<li><div><b>Research Visitors in the Ventkids' Bash Lab.</b> Ostron and Solaris visitors cost 25 each from a separate pool of 300 per room.</div></li>
+<li><div><b>Ask members to donate orbiter decorations to the Clan Vault.</b> Noggles, Ayatan sculptures, Zariman furniture, fishing trophies and Floofs need no funding and place instantly; donation is permanent.</div></li>
+<li><div><b>Give builders the Decorator role.</b> They can place pieces and change colours and lighting without being able to build rooms.</div></li>
+<li><div><b>Preview, then fund.</b> Preview a room for 60 seconds from its console before funding. At Moon tier a 1-capacity piece costs about 50,000 credits and statues far more, so funding, not capacity, is the real limit. Deleting a piece refunds it to the vault.</div></li>
+<li><div><b>Decorate in this order:</b> G (first impressions), then 1, 2 and 10, then the rest from the bottom up.</div></li>
+</ol>
+</div></section>
+<main id="floors"></main>
+<section class="band" id="controls"><div class="wrap">
+<h2>Placement controls worth knowing</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Key</th><th>Use it for</th></tr></thead><tbody id="keys"></tbody></table></div>
+<h3 style="margin-top:32px">Capacity cost per piece</h3>
+<div id="costs" style="margin-top:12px"></div>
+<p class="small mute" style="margin-top:20px">Sources: wiki.warframe.com pages Dojo Decorations, Decorations/DojoDecorations (Tenno, Grineer, Corpus, Infested, Orokin, Ostron, Sentient, Duviri, Solaris, Natural, Atmospherics, Trophies, Festive, Obstacle Course, 1999, Visitors), Decorations, Clan Dojo, Organization Rooms, Interactive Rooms, Clan Vault, Research. Floor plans are drawn from Dojo_Atlas_10.html (moon layout). The wiki gives the Observatory 800 on one page and 640 on another; this plan uses the blueprint's 800.</p>
+</div></section>
+<script>
+// Floor themes and room designs. Room keys are the blueprint's room order (Dojo_Atlas_10.html, "moon" layout).
+// Items: "Name ×qty" separated by "; ". "(vault)" marks orbiter decorations members donate (no funding, placed instantly).
+const FLOORS=[
+{f:-1,code:'B1',name:'The Undercroft',sub:'Grineer shipyard below the spawn',
+ blurb:'A Grineer war-hulk buried under the dojo: the Queen\'s war room and a Ceres drydock. Dark metal, red banners, sodium light. Reached by the lift beside the first cross connector.',
+ pal:['#3a3d3f','#5d5a2f','#8a4b22','#b8322a','#ff8a3d'],light:'Key low and warm orange, accent red, fog thin and brown.',
+ kit:[['Hallways','Galleon Trim ×6 along the floor edges; Grineer Pillar With Lights ×2'],['Cross connector','Grineer Standing Banner (Black) ×4, one per corner; Galleon Pillar ×4'],['Reactors','Grineer Kuva Heavy Duty Barrel Stack ×3; Holographic Projection Of The Fortress ×1 over the core; Steam ×1'],['Lift landing','Tributa Statue ×1 reading "B1 · Undercroft"']]},
+{f:0,code:'G',name:'Arrival Concourse',sub:'Spawn, fleet and trading floor',
+ blurb:'What every visitor sees first. Clean Tenno ceremony in clan white, gold and teal, with signs that point people to the Dry Dock, the Crimson Branch and the lifts.',
+ pal:['#e8e2d0','#2a2f36','#c9a24a','#2aa79b','#fff1d6'],light:'Key bright neutral white, accent teal, almost no fog.',
+ kit:[['Hallways','Tenno Light Standard ×2 at each end; Tenno Banner A ×2 facing each other'],['Cross connectors','Floor Medallion Three ×1 centred; Ramu Pillar Lantern ×4 in the corners; Tributa Statue ×1 signpost per exit ("Lift ↑ Research", "Lift ↓ Undercroft", "Fleet →")'],['Reactors','Energy Beam ×1 up through the core; Energy Ring ×2 stacked; Safety Light ×4'],['Lift','Tributa Statue ×1 "G · Arrival" on the landing']]},
+{f:1,code:'1',name:'Research Wing',sub:'Every lab in its faction\'s dress',
+ blurb:'One long spine of corridors with a lab off each side. The corridors stay neutral; each lab is dressed as the faction it serves, so members find a lab by its look.',
+ pal:['#d9dde0','#3c4650','#7a8794','#1f8f86','#d8f4ff'],light:'Key cool white, accent teal, light fog for a clean-room haze.',
+ kit:[['Hallways','Tenno Ceiling Light Fixture ×2; Light Bar ×2 along the floor'],['Cross connectors','Tributa Statue ×1 per lab door with the lab name in its faction colour; Floor Medallion Three ×1'],['Reactor','Energy Beam ×1; Holo Screen (System Graph) ×1; Safety Light ×4'],['Lift','Tributa Statue ×1 "1 · Research"']]},
+{f:2,code:'2',name:'Hall of Honor',sub:'Ceremony, trophies and feasts',
+ blurb:'The clan\'s formal floor: trophies in the Temple, a water garden as the pause between rooms, then a run of halls that ends at the Joy-island portal.',
+ pal:['#1d1a1f','#7d1f23','#c9a24a','#e8dcc0','#ffd59a'],light:'Key warm gold, accent deep red, light fog.',
+ kit:[['Reactors','Energy Ring ×2; Tenno Banner D ×2 at the door'],['Lift','Tributa Statue ×1 "2 · Hall of Honor"']]},
+{f:3,code:'3',name:'Proving Grounds',sub:'Duels, parkour and the course builder',
+ blurb:'Sports-arena contrast: black floors, white light and one hot orange for anything you can hit, jump to or race through. Keep it bare where people fight.',
+ pal:['#141518','#f2f2ee','#5a5f66','#ff6a1f','#ffffff'],light:'Key hard white, accent orange, no fog so movement stays readable.',
+ kit:[['Long hallways','Light Bar ×4 in a dashed line on each side; Navigation Arrow ×2 pointing to the courses'],['Cross connectors','Tributa Statue ×1 per exit ("Duel · Sun", "Duel · Moon", "Course", "Architect")'],['Reactors','Energy Beam ×1; Lightning Strike ×1 inside the core well'],['Lift','Tributa Statue ×1 "3 · Proving Grounds"']]},
+{f:4,code:'4',name:'Barracks',sub:'The council hall and the four rank rooms',
+ blurb:'The Grand Hall is the council chamber; its four doors open onto barracks dressed as the clan tiers, from Shadow to Moon. Members move up a room as they rank up.',
+ pal:['#23262d','#3e4a5c','#b7c2d0','#c9a24a','#e6eeff'],light:'Key soft cool white, accent gold.',
+ kit:[['Lift','Tributa Statue ×1 "4 · Barracks"']]},
+{f:5,code:'5',name:'Gallery of Wars',sub:'Collections, a captured galleon and Venus',
+ blurb:'The clan museum: the warframe and Ayatan gallery, a captured Galleon full of beaten foes, a summer garden, the Envy-island portal and an Orb Vallis yard.',
+ pal:['#f0ece2','#3b3a40','#a88a4a','#2aa79b','#fff4dc'],light:'Key gallery white, accent gold spot.',
+ kit:[['Reactor','Energy Ring ×2; Grineer Pillar With Lights ×2 (it serves the Galleon)'],['Lift','Tributa Statue ×1 "5 · Gallery"']]},
+{f:6,code:'6',name:'Wildlands',sub:'Music hall, Drifter camp, forest and Plains',
+ blurb:'Nature takes over: from the Grandest Hall you walk into a Duviri camp, a still garden, a Grineer-ruined Earth forest and finally the Plains of Eidolon.',
+ pal:['#1f2a22','#4f6b3a','#8c6a3f','#e0a040','#ffe2a8'],light:'Key late-afternoon amber, accent green, medium fog.',
+ kit:[['Reactors','Climbing Vines ×4 over the door frame; Energy Ring ×1'],['Lift','Tributa Statue ×1 "6 · Wildlands"']]},
+{f:7,code:'7',name:'Entrati Court',sub:'Deimos court and the Old War',
+ blurb:'Gold and decay: the Entrati audience chamber, a hall that tells the Old War with ossified Sentients, and a moonlit Orokin garden.',
+ pal:['#1a1410','#6b4a2a','#d4a849','#8e2f3a','#ffd88a'],light:'Key gold, accent dull red, medium fog.',
+ kit:[['Reactors','Entrati Lab Gold Trim ×4 around the door; Energy Ring ×1'],['Lift','Tributa Statue ×1 "7 · Entrati Court"']]},
+{f:8,code:'8',name:'Sanctuary of Virtues',sub:'Eight gardens, one virtue each',
+ blurb:'The gardens carry Orokin virtue names, so each one is planted as its virtue: Caritas gives, Humilitas is bare, Industria works, Castitas is white, Equinox is split day and night.',
+ pal:['#e9efe6','#3f6b4c','#9cb68a','#d68aa0','#fffbe8'],light:'Key soft daylight, accent pink, light fog.',
+ kit:[['Reactors','Topiary Bush (Small) ×2 at the door; Energy Ring ×1'],['Lift','Tributa Statue ×1 "8 · Sanctuary"']]},
+{f:9,code:'9',name:'Zen Terraces',sub:'Sand, stone and autumn',
+ blurb:'The quiet floor before the summit. Four raked sand gardens, almost no colour, and one autumn room at the end.',
+ pal:['#ece6da','#4a4036','#9a8a74','#c2552d','#fff0d8'],light:'Key warm white, accent maple red, no fog.',
+ kit:[['Reactors','Cairn ×2 at the door; Energy Ring ×1'],['Lift','Tributa Statue ×1 "9 · Terraces"']]},
+{f:10,code:'10',name:'Origin Gallery',sub:'A tour of the system, ending in the Void',
+ blurb:'The summit is a world tour: you arrive in the Starlight Market and walk a ring through Kuva, Orokin, Infested, Uranus and Ostron rooms to the Void overlook.',
+ pal:['#0f1420','#2f3d5c','#9aa6c4','#f0c75e','#cfe2ff'],light:'Each hall keeps its own light; the Open Space carries the white Void.',
+ kit:[]}
+];
+
+const ROOMS={
+// ---------- B1 ----------
+32:{c:'The Queen\'s war room. A raised throne at the far end, rows of red banners, and a hologram of Saturn where the war table would be.',
+ p:['#2e3133','#5d5a2f','#7a3a1c','#c0302a','#ff7a2e'],l:'Key dim orange, accent red from below, fog medium.',
+ z:[['Far end','Queens\' Throne ×1 on the dais; Banner Of The Queens ×1 behind it; Lech Kril Statue ×1 to its right'],['Centre','Holographic Projection Of Saturn ×1; Floor tiles of Galleon Trim ×8 framing it'],['Walls','Grineer Standing Banner (Red) ×8; Grineer Galleon Porthole Frame ×6; Galleon Pillar ×8'],['Entrances','Grineer Galleon Cannon ×2 flanking the connector door; Armored Grineer Statue ×2'],['Air','Steam ×2 from floor vents; Grineer Pillar With Lights ×4']]},
+35:{c:'A Ceres drydock: drop pods racked for launch, a cloning line and a turret wall facing the backdrop.',
+ p:['#2b2d2e','#4d4a2a','#8a4b22','#b8322a','#ff9a4a'],l:'Backdrop: Ceres. Key orange, accent red, fog heavy.',
+ z:[['Backdrop','Ceres (Tenno Lab backdrop research)'],['Launch line','Grineer Drop Pod ×4 in a row; Asteroid Saw ×1; Grineer Galleon Spire ×2'],['Cloning bay','Cloning Machine ×1; Cloning Pod (With Fluid) ×6; Cloning Cauldron ×1'],['Defence wall','Bulwark ×8; Electric Turret ×2; Flame Thrower Turret ×2; Dragon\'s Tooth Weapon System ×1'],['Stores','Grineer Kuva Heavy Duty Barrel Stack ×6; Grineer Kuva Heavy Duty Storage Container ×4'],['Air','Embers Flowing ×1; Fog ×1; Steam ×2']]},
+// ---------- G ----------
+0:{c:'The spawn. A clean Tenno welcome: the Arrival Gate, a lit name sign, guardians at the exit, and the observatory window behind you.',
+ p:['#ece6d4','#2a2f36','#c9a24a','#2aa79b','#fff1d6'],l:'Key bright white, accent teal, no fog.',
+ z:[['Spawn','Arrival Gate ×1 (one per dojo, sets the spawn point); Floor Medallion Eight ×1 under it'],['Welcome','Tributa Statue ×1 with the clan name above the north exit'],['North exit','Tenno Entrance Pillar ×2; Bronze Foo Dog Statue ×2'],['Walls','Tenno Banner A ×6; Ramu Pillar Lantern ×6'],['Ceiling','Tenno Ceiling Light Fixture ×4'],['Corners','Planter ×4 with Pruned Bush ×4']]},
+15:{c:'The view out. Seating faces the window like a lecture hall under the stars, with the Navigation and Arsenal consoles kept clear.',
+ p:['#0e1420','#e8e2d0','#c9a24a','#5aa6d6','#cfe2ff'],l:'Key very low cool blue so the window dominates, accent gold.',
+ z:[['Window','Operator Lesson Chair ×8 in two curved rows; Orokin Bench (4m) ×4 behind them'],['Centrepiece','Orokin Entrati Cosmic Clock ×1'],['Edges','Lamp (Orokin) ×6; Lua Shard Cluster ×4'],['Floor','Floor Medallion Nine ×1'],['Air','Cosmic Dust ×1'],['Keep clear','Navigation and Arsenal consoles']]},
+6:{c:'Fleet atrium and the crossroads of the ground floor. Wayfinding signs to the Dry Dock and Crimson Branch, with the clan\'s collection walls inside.',
+ p:['#ece6d4','#2f3540','#c9a24a','#2aa79b','#fff1d6'],l:'Key bright white, accent gold.',
+ z:[['Centre','Tenno Inspirational Display ×1; Floor Medallion Eight ×1'],['Signs','Tributa Statue ×3 over the doors ("Dry Dock", "Crimson Branch", "Lifts")'],['Walls','Tenno Inspirational Wall Display ×6; Tenno Banner B ×6'],['Pillars','Tenno Pillar ×8; Tenno Light Standard ×8'],['Seating','Wooden Bench ×6'],['Greens','Topiary Bush (Large) ×4; Bamboo Plant ×6']]},
+27:{c:'A working Railjack hangar: cranes, coolant runs and lockers along the gantries, with the Railjack Monument at the viewing end.',
+ p:['#2a2e33','#6b7480','#d8dde2','#ffb000','#ffffff'],l:'Key industrial white, accent amber hazard.',
+ z:[['Viewing end','Railjack Monument ×1 (trophy, if earned); Steel Path Railjack decoration ×1 (vault)'],['Gantries','Solaris Mechanical Crane ×2; Solaris Coolant Pipe ×10; Solaris Coolant Pressure Tank ×4'],['Crew area','Tenno Storage Locker ×4; Solaris Storage Locker ×4; Solaris Supply Cart ×3'],['Screens','Solaris Digital Display Board ×2'],['Lights','Solaris Workshop Light ×8; Safety Light ×6; Light Bar ×8']]},
+28:{c:'Where converted Liches and Sisters are traded, so the room is split in two: Kuva on the left, Parvos on the right, the deal table between.',
+ p:['#1e1a1a','#7a1d1d','#2d4a5a','#c9a24a','#ff5a4a'],l:'Key red on the Kuva side, cool cyan on the Parvos side (place lights per side).',
+ z:[['Centre','Transaction Interface ×2 facing each other'],['Kuva side','Grineer Standing Banner (Red) ×3; Grineer Kuva Heavy Duty Barrel Stack ×2'],['Parvos side','Holographic Banner Parvos Granum ×2; Corpus Corporate Flag ×2'],['Back wall','Debtors Prison Door ×1 as a frame'],['Air','Embers Flowing ×1 on the Kuva side']]},
+// ---------- 1 ----------
+20:{c:'The Oracle sees: a Sentient eye over a dark pool of light. It is the gate to every lab, so it sits at the start of the wing.',
+ p:['#121418','#3a2f2a','#b0a089','#e05a3a','#ffb48a'],l:'Key dark, accent ember red.',
+ z:[['Centre','Narmer All Seeing Eye ×1'],['Around','Sentient Light Fixture ×4; Sentient Energy Orb ×2'],['Door','Sentient Totem ×2 (10 each)']]},
+23:{c:'The Tenno lab, quiet and orderly. Research Polychrome and the Open Space backdrops here first: the rest of this plan needs them.',
+ p:['#ece6d4','#2a2f36','#c9a24a','#2aa79b','#fff1d6'],l:'Key white, accent teal.',
+ z:[['Altar','Tenno Shrine ×1; Bronze Incense Burner Statue ×1'],['Walls','Tenno Storage Locker ×4; Tenno Banner C ×2'],['Lights','Tenno Light Standard ×4']]},
+38:{c:'Orokin research behind a gold barrier field: columns, consoles and one gold orb as the specimen.',
+ p:['#f2ead6','#a07c3a','#e6c66a','#5ad0e0','#fff4cc'],l:'Key warm white-gold, accent cyan.',
+ z:[['Specimen','Orokin Entrati Gold Orb ×1 inside Energy Barrier (Round) ×1'],['Work','Orokin Console ×2'],['Frame','Orokin Column ×4; Lamp (Orokin) ×4']]},
+19:{c:'A Grineer cloning bay: vats, a cauldron and barrels of Kuva under steam.',
+ p:['#2b2d2e','#5d5a2f','#8a4b22','#9ad03a','#ff9a4a'],l:'Key orange, accent sickly green.',
+ z:[['Vats','Cloning Pod (With Fluid) ×2; Cloning Cauldron ×1'],['Stores','Grineer Kuva Heavy Duty Barrel Stack ×3'],['Air','Steam ×1']]},
+21:{c:'Corpus clean lab: cryo platform, containment and holo screens, fans turning overhead.',
+ p:['#e9edf2','#3d4a5c','#9fb2c8','#3ad0ff','#e6f8ff'],l:'Key cold white, accent cyan.',
+ z:[['Centre','Cryo Platform ×1; Control Station Chair ×1'],['Walls','Containment Chamber ×2; Holo Screen (Inventory) ×2'],['Ceiling','Corpus Fan Blades (Large) ×1'],['Lights','Light Bar ×6']]},
+22:{c:'A specimen room that went wrong: Infested samples in glass, glow seeds spreading across the floor.',
+ p:['#1f1a1d','#5a3a3f','#a86a5a','#c4e04a','#e8ff9a'],l:'Key dim, accent acid green.',
+ z:[['Specimens','Infested Zygote ×1 inside Containment Chamber ×1; Infested Egg ×3'],['Spread','Infested Cyst ×3; Infested Glow Seed ×4'],['Back wall','Infested Creature Ribs ×1']]},
+37:{c:'Dagath\'s shrine room, kept as a gothic chapel with torches and a dead tree. The Shrine of Dagath is the room\'s own research; leave space around it.',
+ p:['#141114','#3a2a3a','#6a5a6a','#a01e2e','#ffb070'],l:'Key very dim, accent blood red, fog medium.',
+ z:[['Shrine','Shrine of Dagath (room research): keep clear'],['Sides','Duviri Torch (Round) ×4; Hamlet Sconce ×4'],['Corners','Dead Tree ×2'],['Wall','Duviri Banner (Long) ×2'],['Air','Fog ×1']]},
+39:{c:'The Ventkids\' hangout: neon, posters, a drinks machine and the clan\'s Noggle shelf. Research Visitors here.',
+ p:['#1a1430','#3a2a6a','#ff3ad0','#3af0ff','#ff8af0'],l:'Key purple, accent neon pink.',
+ z:[['Signs','Sign (Neon Star) ×1; Sign (Joystick) ×1'],['Walls','Solaris Posters (Vertical) ×4'],['Hangout','Drink Vending Machine ×1; Bar Stool ×3; Toy Grakata ×1; Toy Skana ×1'],['Shelf','Solaris Vendor Display Case ×2 with Noggles ×10 (vault)'],['Visitor','Solaris Rig Jockey (Seated) ×1 (visitor pool)']]},
+// ---------- 2 ----------
+40:{c:'The trophy temple. Every event trophy in an alcove under its own light, the fixed Loki statue at the heart, and members\' fishing and conservation trophies on the lower shelves.',
+ p:['#1d1a1f','#5a1a1e','#c9a24a','#e8dcc0','#ffe0a0'],l:'Key low, accent gold spot on each alcove.',
+ z:[['Alcoves','Every trophy the clan has earned: Plague Star, Cicero Crisis, Gradivus Dilemma, Shadow Debt, Tethra\'s Doom, Orphix Venom, Breeding Grounds, Cryotic Front, Belly of the Beast, Eyes Of Blight, Sling Stone, Dojo Remaster'],['Lower shelves','Fishing trophies ×6 and Floofs ×6 (vault)'],['Over each alcove','Tenno Light Standard ×12'],['Heart','Fixed Loki statue: Light Cone ×1 above it; Floor Medallion Three ×1'],['Walls','Tenno Banner D ×8']]},
+42:{c:'A pause between ceremonies: koi water, a bridge, stone lanterns and blossom.',
+ p:['#e6ece4','#2f4a3a','#a0b890','#e88aa0','#fff6e8'],l:'Key soft daylight, accent pink, light fog.',
+ z:[['Water','Chokkan Fountain ×1; Wooden Bridge ×1'],['Trees','Cherry Blossom Tree ×2; Bamboo Plant ×6'],['Path','Aru Stone Lantern ×4'],['Guardian','Bronze Turtle Dragon Statue ×1'],['Air','Fireflies ×1']]},
+45:{c:'The meeting hall: benches in rows facing a lectern statue that carries the clan\'s rules.',
+ p:['#201c1e','#7d1f23','#c9a24a','#e8dcc0','#ffd59a'],l:'Key warm gold.',
+ z:[['Front','Tributa Statue ×1 with the clan rules; Bronze Dragon Statue ×1'],['Seating','Wooden Bench ×10 in two blocks'],['Sides','Tenno Pillar ×6; Ramu Pillar Lantern ×6'],['Walls','Tenno Banner E ×4']]},
+46:{c:'The feast hall: long tables under Duviri lamps and banners, with the head seat at the far end by the portal door.',
+ p:['#2a1d18','#8a2a1e','#d4a849','#f0e0c0','#ffcf88'],l:'Key candle amber, accent red.',
+ z:[['Tables','Ostron Table ×6 in two long runs; Hamlet Bench ×12'],['Head seat','Duviri Slipper Chair ×1; Duviri Church Bell ×1 behind it'],['Lights','Hamlet Lamp ×6; Hamlet Sconce ×8'],['Walls','Duviri Banner (Long) ×6']]},
+47:{c:'Portal to a Joy island. Make the threshold a garden party: pergola, couches, a throne and chimes.',
+ p:['#f4ecd8','#e0a0b0','#9ac08a','#f0c75e','#fff4e0'],l:'Backdrop: Joy spiral. Key bright warm, accent rose.',
+ z:[['Backdrop','Duviri Spiral: Joy'],['Threshold','Hamlet Pergola ×1; Duviri Flowers (Arch) ×2'],['Lounge','Duviri Fainting Couch ×4; Duviri Palace Throne ×1'],['Sound','Duviri Chime ×4'],['Greens','Duviri Fern (Gold) ×6'],['Air','Butterflies ×1']]},
+48:{c:'A Sorrow cave: a fallen Dominus Thrax giant lies in pieces among the rocks, lit by torches.',
+ p:['#1c1d24','#3e4a66','#8a92a8','#c9a24a','#b0c4ff'],l:'Backdrop: Sorrow spiral. Key cold blue, accent gold, fog heavy.',
+ z:[['Backdrop','Duviri Spiral: Sorrow'],['Fallen giant','Dominus Thrax Statue (Bust) ×1; Dominus Thrax Statue (Left Hand) ×1; Dominus Thrax Statue (Right Hand) ×1'],['Rocks','Duviri Rock (Arch) ×3; Duviri Rock (Circle) ×2'],['Lights','Duviri Torch (Long) ×6; Duviri Torch Flame ×6'],['Banners','Duviri Banner (Large) ×2'],['Air','Fog ×1']]},
+// ---------- 3 ----------
+52:{c:'No decoration capacity (0). Give it colour and lighting only: dark surfaces, orange on anything you can grab.',
+ p:['#141518','#2a2c30','#5a5f66','#ff6a1f','#ffffff'],l:'Key hard white, accent orange, no fog.',z:[['Room','Colours and lighting only']]},
+54:{c:'Duel room "Sun": gold and white, war drums in a ring, two guardian dogs.',
+ p:['#f2ead6','#c9a24a','#8a6a2a','#ff6a1f','#fff4cc'],l:'Key bright warm, no fog.',
+ z:[['Ring','Drum 1 to Drum 8 ×8 around the edge'],['Centre','Floor Medallion Nine ×1'],['Door','Bronze Foo Dog Statue ×2'],['Walls','Tenno Banner F ×4']]},
+55:{c:'Duel room "Moon": the dark twin, Sentient totems and a ring of energy.',
+ p:['#141420','#3a2f5a','#8a7ab0','#ff6a1f','#c8b8ff'],l:'Key cold violet, accent orange.',
+ z:[['Ring','Energy Ring ×1 at floor level'],['Door','Sentient Totem ×2'],['Walls','Narmer Banner ×2; Sentient Light Fixture ×4']]},
+60:{c:'The course builder, with a starter course already set out and stands for spectators.',
+ p:['#141518','#f2f2ee','#5a5f66','#ff6a1f','#ffffff'],l:'Key hard white, accent orange.',
+ z:[['Course','Start Gate ×1; Checkpoint Gate ×4; End Gate ×1'],['Hazards','Laser Trap ×4; Fire Trap ×2; Boundary Trap ×6; Kill Trap ×2'],['Platforms','Vanishing Floor Tile ×10; Vanishing Cube ×6; Wedge ×4; Cube ×8'],['Guides','Navigation Arrow ×8; Target Dummy ×4'],['Stands','Mall Bench ×6; Holo Screen (Top Accounts) ×1 as a scoreboard']]},
+// ---------- 4 ----------
+61:{c:'The council chamber: benches in a circle around a shrine, and a sign over each barracks door.',
+ p:['#23262d','#3e4a5c','#b7c2d0','#c9a24a','#e6eeff'],l:'Key soft cool white, accent gold.',
+ z:[['Council ring','Orokin Bench (4m) ×8 in a circle; Floor Medallion Eight ×1'],['Centre','Tenno Shrine ×1'],['Doors','Tributa Statue ×4 ("Shadow", "Storm", "Mountain", "Moon")'],['Walls','Tenno Banner G ×8; Tenno Light Standard ×8']]},
+63:{c:'Shadow barracks: dark, foggy, the Acolyte and Stalker Noggles watching from the shelf.',
+ p:['#121216','#2a2630','#5a5060','#a01e2e','#9a8aa8'],l:'Key very low, accent red, fog medium.',
+ z:[['Beds','Zariman Mattress ×6 (vault)'],['Storage','Tenno Storage Locker ×4'],['Shelf','Acolyte and Stalker Noggles (vault)'],['Air','Fog ×1']]},
+64:{c:'Storm barracks: steel blue, lightning in the window well.',
+ p:['#1a2230','#3a5a80','#a0c0e0','#e0f0ff','#c8e6ff'],l:'Key cold blue, accent white.',
+ z:[['Beds','Zariman Mattress ×6 (vault)'],['Storage','Tenno Storage Locker ×4'],['Table','Zariman Table ×1; Zariman Stool ×4 (vault)'],['Air','Lightning Strike ×1']]},
+65:{c:'Mountain barracks: stone and snow, cairns by the beds.',
+ p:['#e6e8ea','#5a5a5a','#9aa0a6','#3a6a9a','#f4f8ff'],l:'Key bright cold white.',
+ z:[['Beds','Zariman Mattress ×6 (vault)'],['Stone','Cairn ×2; Rock Sculpture ×1; Ice Glacier ×1'],['Storage','Tenno Storage Locker ×4'],['Air','Snow Falling ×1']]},
+66:{c:'Moon barracks, the top tier: Lua stone, moonlight plants and a gold lamp.',
+ p:['#e8ecf4','#6a7aa0','#c9a24a','#3a4a7a','#e0e8ff'],l:'Key pale moonlight, accent gold.',
+ z:[['Beds','Zariman Mattress ×6 (vault)'],['Lua','Lua Rock ×2; Lua Shard Cluster ×2; Lua Planter ×2 (vault)'],['Plants','Moonlight Dragonlily Plant ×2; Moonlight Jadeleaf Plant ×2'],['Light','Lamp (Orokin) ×2'],['Air','Cosmic Dust ×1']]},
+// ---------- 5 ----------
+67:{c:'The clan museum: an Ayatan sculpture on every plinth, a warframe Noggle wall, and Prex cards framed along the gallery.',
+ p:['#f0ece2','#3b3a40','#a88a4a','#2aa79b','#fff4dc'],l:'Key gallery white, accent gold.',
+ z:[['Plinths','Shrine Base ×11 holding Ayatan Anasa, Ayr, Chattraka, Hemakara, Kitha, Orta, Piv, Sah, Valana, Vaya and Zambuka (vault)'],['Noggle wall','Display Stand ×4 with Noggles ×24 (vault)'],['Card wall','Prex cards ×12 (vault)'],['Centre','Tenno Inspirational Display ×1'],['Lights','Light Cone ×1 over the largest sculpture; Tenno Light Standard ×11']]},
+69:{c:'A captured Galleon: the beaten Grineer stand in ranks as trophies, cannons now aimed out at the Venus yard.',
+ p:['#2e3133','#5d5a2f','#8a4b22','#2aa79b','#ffb070'],l:'Key orange, accent teal (Tenno occupation).',
+ z:[['Ranks','Grineer Marine Statue ×4; Female Grineer Statue ×2; Lech Kril Statue ×1'],['Cannons','Grineer Galleon Cannon ×4 at the Open Space door'],['Centre','Holographic Projection Of Asteroids ×1'],['Walls','Galleon Pillar ×8; Grineer Galleon Porthole Frame ×6; Tenno Banner H ×4 hung over Grineer banners'],['Lab corner','Cloning Machine ×1']]},
+71:{c:'Summer garden: maples in full leaf, a stone fountain, butterflies.',
+ p:['#e8f0e0','#3f6b3a','#a0c070','#f0c75e','#fffbe8'],l:'Key bright daylight.',
+ z:[['Trees','Summer Maple Tree ×2'],['Water','Stone Fountain ×1'],['Path','Soru Stone Lantern ×4; Pruned Bush ×4'],['Air','Butterflies ×1']]},
+72:{c:'Portal to a winding Envy island. Build the road there: a bridge, tall arches, and a bell to ring on the way out.',
+ p:['#1e2420','#4a6a3a','#9ab07a','#d0a040','#e8ffc8'],l:'Backdrop: Envy spiral. Key green-gold, fog medium.',
+ z:[['Backdrop','Duviri Spiral: Envy'],['Road','Duviri Bridge (16m) ×1; Duviri Footbridge ×1; Duviri Arch (Tall) ×3'],['Waypoint','Duviri Church Bell ×1; Duviri Banner Post ×2'],['Watcher','Dominus Thrax Statue (Bust) ×1'],['Lights','Hamlet Lamp ×4'],['Air','Fog ×1']]},
+73:{c:'An Orb Vallis yard under the Venus sky: glowing trees, coolant falls and a parked barge with Solaris workers.',
+ p:['#1a2430','#3a6a8a','#a0d0e0','#ff8a3d','#c8f0ff'],l:'Backdrop: Venus. Key icy blue, accent orange.',
+ z:[['Backdrop','Venus (Tenno Lab backdrop research)'],['Trees','Natural Vallis Glowing Tree ×6; Luciferin Gogalla Plant ×6'],['Water','Natural Vallis Coolant (Falls) ×1; Natural Vallis Coolant (River) ×2; Natural Vallis Lake Bubbles ×2'],['Dock','Solaris Barge ×1; Solaris Paper Boat ×3; Solaris Bench ×4; Solaris Lighting Stand ×4'],['Visitors','Solaris Foreman ×1; Solaris Hazard Worker ×2 (visitor pool)'],['Air','Snow Falling ×1']]},
+// ---------- 6 ----------
+74:{c:'The music hall. All eight bells form an E-flat major scale, so hang them in order as a playable carillon; eight drums face them. Swap in the Festive set each winter.',
+ p:['#20261e','#4f6b3a','#c9a24a','#e0a040','#ffe2a8'],l:'Key warm amber, accent gold.',
+ z:[['Carillon','Dokomo, Gomeka, Iyoro, Jakari, Katsuen, Nishan, Sinsino, Tetuon bells ×8 in scale order'],['Drums','Drum 1 to Drum 8 ×8 in an arc'],['Stage','Tenno Triumphant Monument Arch ×1 framing the stage'],['Walls','Tenno Banner I ×8; Ramu Pillar Lantern ×8'],['Winter','Festive Tree ×1; Festive Wreath ×4; Festive Garland ×6 (seasonal)']]},
+76:{c:'An Anger cave: the Drifter\'s forge camp, with weapon racks, a training dummy and fire everywhere.',
+ p:['#1e1410','#6a2a1a','#b05a2a','#ff7a2e','#ffb070'],l:'Backdrop: Anger spiral. Key red-orange, fog light.',
+ z:[['Backdrop','Duviri Spiral: Anger'],['Camp','Artisan Weapon Rack ×2; Artisan Dummy ×2; Artisan Sundial ×1; Artisan Rug ×2'],['Rocks','Duviri Rock (Plateau) ×2'],['Fire','Duviri Torch (Round) ×6; Fire ×1; Embers Flowing ×1']]},
+78:{c:'Temperance: a still garden, moss on the rocks, reeds at the water, fireflies.',
+ p:['#e4ebe0','#3f5a3a','#8aa07a','#c2a060','#fff6e0'],l:'Key dusk amber, light fog.',
+ z:[['Water','Wooden Bridge ×1'],['Tree','Leaning Maple Tree ×1'],['Stones','Cetus Rock With Moss ×4'],['Reeds','Geisang Reeds ×6; Lilang Pods ×4'],['Air','Fireflies ×1']]},
+79:{c:'An Earth forest the Grineer tried to hold: a giant tree in the middle, a crashed drop pod, ruined fortress pillars in the vines. It has 10 doors, so keep the paths open.',
+ p:['#1f2a1c','#3f5a2a','#7a8a4a','#e0a040','#fff0c0'],l:'Key low sun through the canopy, fog medium.',
+ z:[['Heart','Maple Tree (Intertwined) ×1; Dead Tree ×2'],['Ruins','Fortress Pillar ×4 under Climbing Vines ×6'],['Crash','Grineer Drop Pod ×1 tilted into the ground'],['Floor','Ivy (Ground Cover) ×8; Forest Flower ×8; Kathini Plant ×4'],['Air','Light Rays ×1; Fog ×1; Falling Leaves ×1']]},
+81:{c:'The Plains of Eidolon at dusk: an Ostron camp beside Orokin ruins and the bones of an Eidolon.',
+ p:['#2a2a20','#5a6a3a','#a09a6a','#5ad0ff','#ffe0b0'],l:'Backdrop: Earth. Key dusk gold, accent Eidolon cyan.',
+ z:[['Backdrop','Earth (Tenno Lab backdrop research)'],['Ruins','Orokin Tower Column ×2; Orokin Ruins Bridge ×1'],['Eidolon','Ossified Sentient Monolith ×1; Sentient Hunhow Rib ×2'],['Camp','Ostron Fire Pit ×1; Ostron Cooking Shelter ×1; Ostron Hauling Balloon (Red) ×1'],['Land','Cetus Boulder ×6; Cetus Driftwood ×4; Eidolon Bush ×8'],['Visitors','Ostron Explorer ×1; Ostron Gatherer ×1 (visitor pool)']]},
+// ---------- 7 ----------
+82:{c:'The Entrati family\'s court, gilded and slowly rotting: the Cosmic Clock as the throne-piece, flesh columns creeping in at the edges.',
+ p:['#1a1410','#6b4a2a','#d4a849','#8e2f3a','#ffd88a'],l:'Key gold, accent dull red, fog medium.',
+ z:[['Throne-piece','Orokin Entrati Cosmic Clock ×1; Orokin Entrati Domas Icon ×1'],['Structure','Entrati Lab Column ×6; Entrati Lab Ruins Archway ×2; Entrati Lab Ceiling Medallion ×1'],['Trim','Entrati Lab Gold Trim ×12'],['Seating','Orokin Bench (4m) ×4'],['Decay','Blubber Column ×2; Infested Tendril ×4; Orokin Entrati Ancient Orb ×1']]},
+84:{c:'The Old War, told in stone: ossified Sentients and a sacrificial altar under Orokin columns.',
+ p:['#1c1a18','#5a4a3a','#b0a089','#e05a3a','#ffd0a0'],l:'Key low warm, accent ember.',
+ z:[['Centre','Sentient Sacrificial Altar ×1; Sentient Worship Tower ×1'],['Ranks','Ossified Sentient Monolith ×2; Ossified Sentient Totem ×2'],['Spine','Sentient Hunhow Rib ×3'],['Frame','Orokin Column ×8; Lamp (Orokin) ×8'],['Banners','Narmer Banner ×4']]},
+85:{c:'A moonlit Orokin garden: pale plants, a fountain and Lua stone.',
+ p:['#e8ecf4','#5a6a8a','#c9a24a','#7a9ac0','#e0e8ff'],l:'Key pale moonlight.',
+ z:[['Water','Baseless Stone Fountain ×1'],['Plants','Moonlight Dragonlily Plant ×4; Moonlight Jadeleaf Plant ×4'],['Stone','Lua Rock ×2'],['Seating','Orokin Bench (4m) ×2'],['Light','Lamp (Orokin) ×4']]},
+// ---------- 8 ----------
+88:{c:'Caritas, charity: the hub garden, open to everyone, a fountain for wishes and blossom over the paths.',
+ p:['#f0ece6','#4a6a4a','#e8a0b0','#c9a24a','#fff6f0'],l:'Key soft warm.',
+ z:[['Centre','Stone Fountain ×1'],['Trees','Cherry Blossom Tree ×4'],['Offering','Tenno Shrine ×1'],['Paths','Aru Stone Lantern ×4']]},
+90:{c:'The mosaic garden: floor medallions set like tiles, flowers in rings and rows.',
+ p:['#f0ece0','#3f6b4c','#e0a040','#d06a8a','#fffbe8'],l:'Key bright daylight.',
+ z:[['Floor','Floor Medallion Three ×2; Floor Medallion Eight ×1; Floor Medallion Nine ×2'],['Flowers','Duviri Flowers (Circle) ×4; Duviri Flowers (Row) ×6'],['Hedges','Topiary Bush (Small) ×8'],['Air','Butterflies ×1']]},
+91:{c:'Leto: a spring garden with a koi pond and an arch.',
+ p:['#eaf2e6','#3f6b4c','#b0d090','#e8a0b0','#fffbe8'],l:'Key spring daylight.',
+ z:[['Water','Koi Pond ×1; Wooden Bridge ×1'],['Trees','Spring Maple Tree ×2'],['Gate','Garden Arch ×1']]},
+92:{c:'Humilitas, humility: almost empty. One leaning tree, one island, one bench.',
+ p:['#ebe6dc','#5a5046','#a09684','#7a8a6a','#fff8ec'],l:'Key soft, no fog.',
+ z:[['Island','Rodoko Zen Garden Island ×1'],['Tree','Leaning Maple Tree ×1'],['Rest','Wooden Bench ×1; Cairn ×1']]},
+93:{c:'Industria, work: a garden grown in pipes and planters under workshop lamps.',
+ p:['#e6e8e4','#4a5a4a','#a0a89a','#ff8a3d','#fff4e0'],l:'Key workshop white, accent orange.',
+ z:[['Pipes','Solaris Coolant Pipe ×4'],['Planters','Planter ×4 with Bamboo Plant ×4'],['Lights','Solaris Workshop Light ×4']]},
+94:{c:'Castitas, purity: all white, blossom and ice, snow falling.',
+ p:['#f6f8fa','#c8d0d8','#ffffff','#a0c0e0','#ffffff'],l:'Key bright white, light fog.',
+ z:[['Trees','Cherry Blossom Tree ×2'],['Ice','Ice Glacier ×1'],['Water','Baseless Stone Fountain ×1'],['Air','Snow Falling ×1']]},
+95:{c:'Equinox: split day and night down the middle, the Yin-Yang garden on the line.',
+ p:['#e8e4dc','#1a1a24','#f0c75e','#6a7ab0','#fff0d0'],l:'Key half warm, accent half cool (place a light on each side).',
+ z:[['Line','Yin-Yang Garden ×1'],['Day side','Summer Maple Tree ×1; Light Rays ×1'],['Night side','Autumn Maple Tree ×1; Fireflies ×1']]},
+// ---------- 9 ----------
+98:{c:'Soleto, the terrace hub: two fountains and a totem, lanterns down the steps.',
+ p:['#ece6da','#4a4036','#9a8a74','#c2552d','#fff0d8'],l:'Key warm white.',
+ z:[['Water','Hokidachi Fountain ×1; Shakan Fountain ×1'],['Centre','Wooden Totem ×1'],['Steps','Ramu Pillar Lantern ×4']]},
+100:{c:'Stone sand garden: raked sand and standing rocks.',
+ p:['#ebe6dc','#5a5046','#a09684','#7a7066','#fff8ec'],l:'Key soft white.',
+ z:[['Sand','Daru Zen Sand Garden ×1'],['Stone','Rock Sculpture ×2; Cairn ×2']]},
+101:{c:'Wooden sand garden: raked sand in a wooden frame, a wooden fountain and a bridge.',
+ p:['#ece4d6','#6a4a2e','#b08a5a','#7a8a6a','#fff0d8'],l:'Key warm white.',
+ z:[['Sand','Fumiro Zen Sand Garden ×1'],['Water','Wooden Fountain ×1; Wooden Bridge ×1'],['Rest','Wooden Bench ×2']]},
+102:{c:'The last garden before the summit: red maples, falling leaves and incense.',
+ p:['#2a1e18','#8a3a1e','#d0702d','#e0a040','#ffd0a0'],l:'Key low autumn amber, light fog.',
+ z:[['Trees','Autumn Maple Tree ×3'],['Sand','Maho Zen Sand Garden ×1'],['Path','Soru Stone Lantern ×2'],['Incense','Bronze Incense Burner Statue ×1'],['Air','Falling Leaves ×1']]},
+// ---------- 10 ----------
+105:{c:'The summit opens on a Corpus market. Use it as the clan\'s real trading floor: auction platform in the centre, cases for members\' showpieces.',
+ p:['#0f1420','#2f3d5c','#9aa6c4','#f0c75e','#cfe2ff'],l:'Key cool white, accent gold.',
+ z:[['Centre','Auction Platform ×1; Command Podium ×1'],['Stalls','Commerce Display Case ×8; Display Stand ×4; Transaction Interface ×4'],['Screens','Display Billboard ×2; Holo Screen (Profit Meter) ×1; Holo Screen (Top Accounts) ×1; Holo Screen (System Graph) ×1'],['Branding','Corpus Corporate Flag ×4; Holographic Banner Parvos Granum ×2'],['Lights','Light Bar ×12']]},
+106:{c:'A Kuva fortress carved into rock: armoured doors, barrel stacks and a hologram of the fortress itself.',
+ p:['#1e1a1a','#5a2020','#8a6a5a','#d02a2a','#ff7a5a'],l:'Key deep red, fog medium.',
+ z:[['Centre','Holographic Projection Of The Fortress ×1'],['Structure','Fortress Pillar ×6; Fortress Armored Door ×2'],['Kuva','Grineer Kuva Heavy Duty Barrel Stack ×6; Grineer Kuva Heavy Duty Storage Container ×4; Cloning Pod (With Fluid) ×2'],['Walls','Asteroid Rock Wall ×4'],['Weapon','Dragon\'s Tooth Weapon System ×1'],['Air','Embers Flowing ×1']]},
+107:{c:'A broken Orokin tower: gold columns, archive towers and light falling from above. It is the tallest room, so use the height.',
+ p:['#f2ead6','#a07c3a','#e6c66a','#5ad0e0','#fff4cc'],l:'Key bright white-gold, accent cyan.',
+ z:[['Vertical','Orokin Archive Tower ×1; Orokin Edifice Tower ×1'],['Columns','Orokin Column ×6; Orokin Entrati Ornate Column ×4'],['Walls','Orokin Entrati Elegant Wall ×4'],['Centre','Orokin Entrati Gold Orb ×1 in Energy Barrier (Round) ×1'],['Lights','Lamp (Orokin) ×6'],['Air','Light Rays ×1']]},
+108:{c:'Cambion Drift: a breathing room of cysts, spores and glowing pods. Thick and organic, but keep the walkway to the Cove clear.',
+ p:['#1f1a1d','#5a3a3f','#a86a5a','#c4e04a','#f0ff9a'],l:'Key dim pink, accent acid green, fog medium.',
+ z:[['Growth','Infested Prototaxite (Massive) ×1; Infested Prototaxite (Large) ×3; Infested Prototaxite (Twisted) ×2'],['Floor','Infested Cyst ×6; Infested Glow Seed ×8; Infested Plant ×6'],['Glow','Infested Creature\'s Glow Pod ×4; Infested Glowing Bollard (Large) ×2'],['Walls','Infested Tendril ×6; Infested Web ×2'],['Air','Cloud Of Infested Spores ×1']]},
+109:{c:'A Grineer sealab under Uranus: portholes onto the deep, coral towers and bubbles rising.',
+ p:['#0e1e26','#1e4a5a','#5aa0a8','#ff8a3d','#9af0ff'],l:'Key deep teal, accent orange, fog heavy.',
+ z:[['Windows','Grineer Galleon Porthole Frame ×6'],['Reef','Coral Tower ×4; Luciferin Gogalla Plant ×6'],['Structure','Galleon Pillar ×4; Grineer Pillar With Lights ×4'],['Air','Bubbles ×1; Water Drips ×1']]},
+110:{c:'Ostron Cove: a market quay with stalls, strung lanterns and a fire pit. Members\' fishing trophies hang in the fish stall.',
+ p:['#2a2018','#a04a2a','#e0b060','#3a8aa0','#ffd8a0'],l:'Key warm lantern orange, accent sea blue.',
+ z:[['Quay','Ostron Market Stall ×4; Ostron Market Awning ×2; Ostron Canopy (Red, Curved) ×2'],['Fish stall','Fishing trophies ×8 (vault)'],['Fire','Ostron Fire Pit ×1; Ostron Cooking Shelter ×1'],['Lights','Ostron Lanterns (Strung) ×6; Ostron Light Post ×4'],['Flags','Ostron Flag (Cetus) ×2; Ostron Flag Pole ×2; Ostron Hauling Balloon (Purple) ×1'],['Shore','Cetus Driftwood ×4; Juta Reeds ×6'],['Visitors','Ostron Trader Woman ×1; Ostron Relaxed (Seated) ×2 (visitor pool)']]},
+111:{c:'The end of the climb: the Void. Orokin pieces float in mid-air around a gravity well, with a beacon at the edge.',
+ p:['#f4f4f8','#d0c8a8','#ffffff','#f0c75e','#ffffff'],l:'Backdrop: Void. Key overexposed white, accent gold.',
+ z:[['Backdrop','Void (Tenno Lab backdrop research)'],['Floating','Orokin Column ×4; Orokin Entrati Gold Orb ×3; Lua Shard Cluster ×6 placed mid-air with free rotation'],['Centre','Gravity Well ×1; Energy Ring ×2'],['Edge','Beacon ×1'],['Air','Sunburst ×1; Cosmic Dust ×1']]}
+};
+
+const GEO=[{"k":"h1","f":0,"b":[[-8,-32,8,32],[-17,-16,17,16]],"d":[[0,32],[0,-32]]},{"k":"cs","f":0,"b":[[-7,-48,7,-32]],"d":[[0,-48],[0,-32]]},{"k":"cc","f":0,"b":[[-16,-71,16,-57],[-7,-80,7,-48]],"d":[[0,-48],[16,-64],[0,-80],[-16,-64]]},{"k":"cs","f":0,"b":[[-7,-96,7,-80]],"d":[[0,-80],[0,-96]]},{"k":"cc","f":0,"b":[[-16,-119,16,-105],[-7,-128,7,-96]],"d":[[0,-96],[16,-112],[0,-128],[-16,-112]]},{"k":"cs","f":0,"b":[[16,-71,32,-57]],"d":[[16,-64],[32,-64]]},{"k":"hi","f":0,"b":[[32,-80,96,-16]],"d":[[64,-80],[32,-64],[32,-32],[64,-16],[96,-32],[96,-64]]},{"k":"cc","f":1,"b":[[-16,-119,16,-105],[-7,-128,7,-96]],"d":[[0,-128],[-16,-112],[0,-96],[16,-112]]},{"k":"cs","f":1,"b":[[-7,-96,7,-80]],"d":[[0,-96],[0,-80]]},{"k":"cc","f":1,"b":[[-16,-71,16,-57],[-7,-80,7,-48]],"d":[[0,-80],[-16,-64],[0,-48],[16,-64]]},{"k":"cs","f":1,"b":[[16,-71,32,-57]],"d":[[16,-64],[32,-64]]},{"k":"cs","f":1,"b":[[-7,-48,7,-32]],"d":[[0,-32],[0,-48]]},{"k":"cc","f":1,"b":[[-7,-32,7,0],[-16,-23,16,-9]],"d":[[16,-16],[0,-32],[-16,-16],[0,0]]},{"k":"cs","f":1,"b":[[-7,0,7,16]],"d":[[0,16],[0,0]]},{"k":"cc","f":1,"b":[[-16,25,16,39],[-7,16,7,48]],"d":[[0,48],[16,32],[0,16],[-16,32]]},{"k":"ob","f":0,"b":[[-50,39,50,186],[-6,32,6,40]],"d":[[0,32]]},{"k":"re","f":0,"b":[[-48,-128,-16,-96]],"d":[[-16,-112]]},{"k":"re","f":0,"b":[[16,-128,48,-96]],"d":[[16,-112]]},{"k":"re","f":1,"b":[[-48,-128,-16,-96]],"d":[[-16,-112]]},{"k":"lc","f":1,"b":[[-47,-30,-16,-2]],"d":[[-16,-16]]},{"k":"or","f":1,"b":[[18,-157,46,-128]],"d":[[32,-128]]},{"k":"le","f":1,"b":[[16,-30,45,-2]],"d":[[16,-16]]},{"k":"lb","f":1,"b":[[-45,18,-16,46]],"d":[[-16,32]]},{"k":"lt","f":1,"b":[[-35,-75,-16,-53]],"d":[[-16,-64]]},{"k":"cc","f":1,"b":[[25,-128,39,-96],[16,-119,48,-105]],"d":[[16,-112],[32,-96],[48,-112],[32,-128]]},{"k":"ce","f":-1,"b":[[-38,-71,-16,-57]],"d":[[-16,-64]]},{"k":"ce","f":0,"b":[[-7,-150,7,-128]],"d":[[0,-128]]},{"k":"dd","f":0,"b":[[96.5,-159.5,352,95.5],[208,-160,240,96],[96,-48,128,-16],[259,-64,320,0]],"d":[[96,-32],[224,96],[224,-160]]},{"k":"cr","f":0,"b":[[34,-1,94,28],[48,-16,80,28]],"d":[[64,-16]]},{"k":"re","f":0,"b":[[48,-112,80,-80]],"d":[[64,-80]]},{"k":"cc","f":-1,"b":[[-16,-71,16,-57],[-7,-80,7,-48]],"d":[[0,-48],[16,-64],[0,-80],[-16,-64]]},{"k":"re","f":-1,"b":[[-16,-112,16,-80]],"d":[[0,-80]]},{"k":"gc","f":-1,"b":[[-31.5,-47.5,31.5,15.5],[-32,-40,32,-24],[-32,-8,32,8],[-8,-48,8,16]],"d":[[0,16],[32,0],[32,-32],[0,-48],[-32,-32],[-32,0]]},{"k":"re","f":-1,"b":[[32,-16,64,16]],"d":[[32,0]]},{"k":"cs","f":-1,"b":[[-48,-7,-32,7]],"d":[[-32,0],[-48,0]]},{"k":"os","f":-1,"b":[[-210,-76,-57,76],[-57,-6,-48,6]],"d":[[-48,0]]},{"k":"ce","f":1,"b":[[48,-119,70,-105]],"d":[[48,-112]]},{"k":"ld","f":1,"b":[[-5,48,5,56],[-23,56,23,103]],"d":[[0,48]]},{"k":"lo","f":1,"b":[[32,-80,86,-48]],"d":[[32,-64]]},{"k":"lv","f":1,"b":[[16,24,34,40],[34,30,39,34]],"d":[[16,32]]},{"k":"th","f":2,"b":[[-16,-120,48,-104],[8,-144,24,-80],[0,-128,32,-96],[-1,-129,33,-95]],"d":[[16,-80],[48,-112],[16,-144],[-16,-112]]},{"k":"ce","f":2,"b":[[-38,-119,-16,-105]],"d":[[-16,-112]]},{"k":"glj","f":2,"b":[[-16,-180,48,-172],[12,-208,20,-144],[-8,-200,40,-152]],"d":[[16,-144],[48,-176],[16,-208],[-16,-176]]},{"k":"re","f":2,"b":[[48,-192,80,-160]],"d":[[48,-176]]},{"k":"re","f":2,"b":[[-48,-192,-16,-160]],"d":[[-16,-176]]},{"k":"h2","f":2,"b":[[-1,-272,33,-208]],"d":[[16,-208],[16,-272]]},{"k":"h3","f":2,"b":[[-8,-336,40,-272],[-24,-316,56,-292]],"d":[[16,-272],[16,-336]]},{"k":"du1","f":2,"b":[[0,-366,32.5,-336]],"d":[[16,-336]]},{"k":"dc","f":2,"b":[[-15.5,-79.5,47.5,-16.5],[-16,-72,48,-56],[-16,-40,48,-24],[8,-80,24,-16]],"d":[[16,-16],[48,-32],[48,-64],[16,-80],[-16,-64],[-16,-32]]},{"k":"cc","f":3,"b":[[-16,-119,16,-105],[-7,-128,7,-96]],"d":[[0,-96],[16,-112],[0,-128],[-16,-112]]},{"k":"cx","f":3,"b":[[16,-119,48,-105]],"d":[[16,-112],[48,-112]]},{"k":"ce","f":3,"b":[[48,-119,70,-105]],"d":[[48,-112]]},{"k":"oc","f":3,"b":[[-82,-324,82,-132],[-8,-132,8,-128]],"d":[[0,-128]]},{"k":"cc","f":3,"b":[[-16,-87,16,-73],[-7,-96,7,-64]],"d":[[0,-64],[16,-80],[0,-96],[-16,-80]]},{"k":"du","f":3,"b":[[16,-96,47.5,-64]],"d":[[16,-80]]},{"k":"du","f":3,"b":[[-47.5,-96,-16,-64]],"d":[[-16,-80]]},{"k":"cx","f":3,"b":[[-7,-64,7,-32]],"d":[[0,-64],[0,-32]]},{"k":"cc","f":3,"b":[[-16,-23,16,-9],[-7,-32,7,0]],"d":[[0,0],[16,-16],[0,-32],[-16,-16]]},{"k":"re","f":3,"b":[[16,-32,48,0]],"d":[[16,-16]]},{"k":"re","f":3,"b":[[-48,-32,-16,0]],"d":[[-16,-16]]},{"k":"oa","f":3,"b":[[-76,10,76,160],[-6,0,6,10]],"d":[[0,0]]},{"k":"h4","f":4,"b":[[-15.5,-143.5,47.5,-80.5],[-8,-144,8,-80],[24,-144,40,-80],[-16,-120,48,-104]],"d":[[48,-112],[32,-144],[0,-144],[-16,-112],[0,-80],[32,-80]]},{"k":"ce","f":4,"b":[[-38,-119,-16,-105]],"d":[[-16,-112]]},{"k":"t1","f":4,"b":[[-16,-180,16,-144]],"d":[[0,-144]]},{"k":"t2","f":4,"b":[[16,-180,48,-144]],"d":[[32,-144]]},{"k":"t3","f":4,"b":[[-16,-80,16,-44]],"d":[[0,-80]]},{"k":"t4","f":4,"b":[[16,-80,48,-44]],"d":[[32,-80]]},{"k":"hi","f":5,"b":[[-16,-144,48,-80]],"d":[[-16,-112],[0,-80],[32,-80],[48,-112],[32,-144],[0,-144]]},{"k":"ce","f":5,"b":[[48,-119,70,-105]],"d":[[48,-112]]},{"k":"gc","f":5,"b":[[-31.5,-207.5,31.5,-144.5],[-32,-200,32,-184],[-32,-168,32,-152],[-8,-208,8,-144]],"d":[[0,-144],[32,-160],[32,-192],[0,-208],[-32,-192],[-32,-160]]},{"k":"re","f":5,"b":[[32,-208,64,-176]],"d":[[32,-192]]},{"k":"gsa","f":5,"b":[[-16,-80,16,-48]],"d":[[0,-80],[-16,-64],[0,-48],[16,-64]]},{"k":"du2","f":5,"b":[[-16.5,-48,16,0]],"d":[[0,-48]]},{"k":"os","f":5,"b":[[-76,-370,76,-217],[-6,-217,6,-208]],"d":[[0,-208]]},{"k":"h5","f":6,"b":[[-15.5,-143.5,47.5,-80.5],[-8,-144,8,-80],[24,-144,40,-80],[-16,-120,48,-104]],"d":[[48,-112],[32,-144],[0,-144],[-16,-112],[0,-80],[32,-80]]},{"k":"ce","f":6,"b":[[-38,-119,-16,-105]],"d":[[-16,-112]]},{"k":"dc","f":6,"b":[[-31.5,-79.5,31.5,-16.5],[-32,-40,32,-24],[-32,-72,32,-56],[-8,-80,8,-16]],"d":[[0,-80],[-32,-64],[-32,-32],[0,-16],[32,-32],[32,-64]]},{"k":"re","f":6,"b":[[32,-80,64,-48]],"d":[[32,-64]]},{"k":"glt","f":6,"b":[[-32,12,32,20],[-4,-16,4,48],[-24,-8,24,40]],"d":[[0,48],[32,16],[0,-16],[-32,16]]},{"k":"ef","f":6,"b":[[-31.5,48.5,31.5,175.5],[-32,56,32,72],[-32,88,32,104],[-32,120,32,136],[-32,152,32,168],[-8,48,8,176]],"d":[[0,176],[32,160],[32,128],[32,96],[32,64],[0,48],[-32,64],[-32,96],[-32,128],[-32,160]]},{"k":"re","f":6,"b":[[-64,-80,-32,-48]],"d":[[-32,-64]]},{"k":"os","f":6,"b":[[41,-12,194,140],[32,58,41,70]],"d":[[32,64]]},{"k":"he","f":7,"b":[[-15.5,-143.5,47.5,-80.5],[24,-144,40,-80],[-8,-144,8,-80],[-16,-120,48,-104]],"d":[[-16,-112],[0,-80],[32,-80],[48,-112],[32,-144],[0,-144]]},{"k":"ce","f":7,"b":[[48,-119,70,-105]],"d":[[48,-112]]},{"k":"hi","f":7,"b":[[-32,-208,32,-144]],"d":[[0,-144],[32,-160],[32,-192],[0,-208],[-32,-192],[-32,-160]]},{"k":"glv","f":7,"b":[[-32,-52,32,-44],[-4,-80,4,-16],[-24,-72,24,-24]],"d":[[0,-16],[32,-48],[0,-80],[-32,-48]]},{"k":"re","f":7,"b":[[32,-208,64,-176]],"d":[[32,-192]]},{"k":"re","f":7,"b":[[-64,-64,-32,-32]],"d":[[-32,-48]]},{"k":"glc","f":8,"b":[[-16,-116,48,-108],[12,-144,20,-80],[-8,-136,40,-88]],"d":[[16,-80],[48,-112],[16,-144],[-16,-112]]},{"k":"ce","f":8,"b":[[-38,-119,-16,-105]],"d":[[-16,-112]]},{"k":"glm","f":8,"b":[[-16,-180,48,-172],[12,-208,20,-144],[-8,-200,40,-152]],"d":[[16,-144],[48,-176],[16,-208],[-16,-176]]},{"k":"gll","f":8,"b":[[-16,-52,48,-44],[12,-80,20,-16],[-8,-72,40,-24]],"d":[[16,-16],[48,-48],[16,-80],[-16,-48]]},{"k":"gsh","f":8,"b":[[-48,-192,-16,-160]],"d":[[-16,-176],[-32,-192],[-48,-176],[-32,-160]]},{"k":"gsi","f":8,"b":[[48,-192,80,-160]],"d":[[48,-176],[64,-160],[80,-176],[64,-192]]},{"k":"gsc","f":8,"b":[[-48,-64,-16,-32]],"d":[[-16,-48],[-32,-64],[-48,-48],[-32,-32]]},{"k":"gse","f":8,"b":[[48,-64,80,-32]],"d":[[48,-48],[64,-32],[80,-48],[64,-64]]},{"k":"re","f":8,"b":[[-80,-64,-48,-32]],"d":[[-48,-48]]},{"k":"re","f":8,"b":[[80,-64,112,-32]],"d":[[80,-48]]},{"k":"gls","f":9,"b":[[-16,-116,48,-108],[12,-144,20,-80],[-8,-136,40,-88]],"d":[[16,-80],[48,-112],[16,-144],[-16,-112]]},{"k":"ce","f":9,"b":[[48,-119,70,-105]],"d":[[48,-112]]},{"k":"gss","f":9,"b":[[0,-176,32,-144]],"d":[[16,-144],[32,-160],[16,-176],[0,-160]]},{"k":"gsw","f":9,"b":[[0,-80,32,-48]],"d":[[16,-48],[32,-64],[16,-80],[0,-64]]},{"k":"gsu","f":9,"b":[[0,-208,32,-176]],"d":[[16,-176],[32,-192],[16,-208],[0,-192]]},{"k":"re","f":9,"b":[[32,-80,64,-48]],"d":[[32,-64]]},{"k":"re","f":9,"b":[[-32,-80,0,-48]],"d":[[0,-64]]},{"k":"sm","f":10,"b":[[-15.5,-143.5,47.5,-80.5],[-8,-144,8,-80],[24,-144,40,-80],[-16,-120,48,-104]],"d":[[48,-112],[32,-144],[0,-144],[-16,-112],[0,-80],[32,-80]]},{"k":"ka","f":10,"b":[[-79.5,-143.5,-16.5,-80.5],[-72,-144,-56,-80],[-40,-144,-24,-80],[-80,-120,-16,-104]],"d":[[-16,-112],[-32,-144],[-64,-144],[-80,-112],[-64,-80],[-32,-80]]},{"k":"ot","f":10,"b":[[-31.5,-207.5,31.5,-144.5],[-32,-200,32,-184],[-32,-168,32,-152],[-8,-208,8,-144]],"d":[[0,-144],[32,-160],[32,-192],[0,-208],[-32,-192],[-32,-160]]},{"k":"hf","f":10,"b":[[-31.5,-79.5,31.5,-16.5],[-32,-72,32,-56],[-32,-40,32,-24],[-8,-80,8,-16]],"d":[[0,-16],[32,-32],[32,-64],[0,-80],[-32,-64],[-32,-32]]},{"k":"uc","f":10,"b":[[-143.5,-143.5,-80.5,-80.5],[-136,-144,-120,-80],[-104,-144,-88,-80],[-144,-120,-80,-104]],"d":[[-80,-112],[-96,-144],[-128,-144],[-144,-112],[-128,-80],[-96,-80]]},{"k":"co","f":10,"b":[[-31.5,-15.5,31.5,54],[-31,54,31,102],[-32,24,32,40],[-32,-8,32,8],[-8,-16,8,-8]],"d":[[0,-16],[-32,0],[-32,32],[32,32],[32,0]]},{"k":"os","f":10,"b":[[-306,-188,-153,-36],[-153,-118,-144,-106]],"d":[[-144,-112]]}];
+const NB=[[15,1],[2,0],[1,5,3,25],[2,4],[3,17,26,16],[2,6],[29,5,28,27],[26,18,8,24],[7,9],[8,23,11,10],[9,38],[12,9],[21,11,19,13],[14,12],[37,39,13,22],[0],[4],[4],[7],[12],[24],[12],[14],[9],[7,36,20],[30,2],[4,7],[6],[6],[6],[32,31,25],[30],[33,30,34],[32],[32,35],[34],[24,40],[14],[10],[14],[48,36,42,41],[40,49],[40,43,45,44],[42],[42],[42,46],[45,47],[46],[40],[53,50,52,41],[49,51],[50,61],[49],[56,54,49,55],[53],[53],[53,57],[60,58,56,59],[57],[57],[57],[51,64,63,62,65,66],[61,67],[61],[61],[61],[61],[62,71,68,69],[67,74],[67,70,73],[69],[67,72],[71],[69],[68,75,76],[74,82],[74,80,78,77],[76],[79,76],[81,78],[76],[79],[75,85,83,84],[82,88],[82,86],[82,87],[84],[85],[91,83,90,89],[88,98],[88,93,92],[95,88,94],[90],[90],[91,96],[91,97],[94],[95],[101,99,100,89],[98,105],[98,102],[103,98,104],[100],[101],[101],[99,107,106,108],[105,109],[105],[110,105],[106,111],[108],[109]];
+const META={"h1":{"n":"Clan Hall","cat":"Classic Halls","d":600},"cs":{"n":"Straight Hallway","cat":"Connectors","d":200},"cc":{"n":"Cross Connector","cat":"Connectors","d":200},"hi":{"n":"Inspiration Hall","cat":"Classic Halls","d":1400},"ob":{"n":"Observatory","cat":"Misc","d":800},"re":{"n":"Reactor","cat":"Utility","d":300},"lc":{"n":"Chem Lab","cat":"Labs","d":300},"or":{"n":"Oracle","cat":"Labs","d":300},"le":{"n":"Energy Lab","cat":"Labs","d":300},"lb":{"n":"Bio Lab","cat":"Labs","d":300},"lt":{"n":"Tenno Lab","cat":"Labs","d":300},"ce":{"n":"Elevator","cat":"Connectors","d":200},"dd":{"n":"Dry Dock","cat":"Interactive","d":400},"cr":{"n":"Crimson Branch","cat":"Interactive","d":400},"gc":{"n":"Galleon Chamber","cat":"Theme Halls","d":1600},"os":{"n":"Open Space","cat":"Misc","d":1600},"ld":{"n":"Dagath's Hollow","cat":"Labs","d":300},"lo":{"n":"Orokin Lab","cat":"Labs","d":300},"lv":{"n":"Ventkids' Bash Lab","cat":"Labs","d":300},"th":{"n":"Temple Of Honor","cat":"Misc","d":800},"glj":{"n":"Junno Water Garden","cat":"Gardens","d":500},"h2":{"n":"Clan Great Hall","cat":"Classic Halls","d":700},"h3":{"n":"Clan Greater Hall","cat":"Classic Halls","d":800},"du1":{"n":"Courtier's Bliss","cat":"Misc","d":1600},"dc":{"n":"Duviri Cave","cat":"Theme Halls","d":1600},"cx":{"n":"Extended Straight Hallway","cat":"Connectors","d":200},"oc":{"n":"Obstacle Course","cat":"Interactive","d":0},"du":{"n":"Dueling Room","cat":"Interactive","d":300},"oa":{"n":"Obstacle Course Architect","cat":"Interactive","d":640},"h4":{"n":"Clan Grand Hall","cat":"Classic Halls","d":900},"t1":{"n":"Shadow Barracks","cat":"Utility","d":300},"t2":{"n":"Storm Barracks","cat":"Utility","d":300},"t3":{"n":"Mountain Barracks","cat":"Utility","d":300},"t4":{"n":"Moon Barracks","cat":"Utility","d":300},"gsa":{"n":"Aestas Water Garden","cat":"Gardens","d":400},"du2":{"n":"Harbinger's Pass","cat":"Misc","d":1600},"h5":{"n":"Clan Grandest Hall","cat":"Classic Halls","d":1000},"glt":{"n":"Temperantia Water Garden","cat":"Gardens","d":500},"ef":{"n":"Earth Forest Chamber","cat":"Theme Halls","d":1600},"he":{"n":"Orokin Entrati Audience Chamber","cat":"Theme Halls","d":1600},"glv":{"n":"Vosen Water Garden","cat":"Gardens","d":500},"glc":{"n":"Caritas Water Garden","cat":"Gardens","d":500},"glm":{"n":"Mosaic Garden","cat":"Gardens","d":500},"gll":{"n":"Leto Garden","cat":"Gardens","d":500},"gsh":{"n":"Humilitas Water Garden","cat":"Gardens","d":400},"gsi":{"n":"Industria Water Garden","cat":"Gardens","d":400},"gsc":{"n":"Castitas Water Garden","cat":"Gardens","d":400},"gse":{"n":"Equinox Water Garden","cat":"Gardens","d":400},"gls":{"n":"Soleto Garden","cat":"Gardens","d":500},"gss":{"n":"Stone Sand Garden","cat":"Gardens","d":400},"gsw":{"n":"Wooden Sand Garden","cat":"Gardens","d":400},"gsu":{"n":"Autumn Garden Stone","cat":"Gardens","d":400},"sm":{"n":"Starlight Market","cat":"Theme Halls","d":1600},"ka":{"n":"Kuva Asteroid","cat":"Theme Halls","d":1600},"ot":{"n":"Orokin Tower Chamber","cat":"Theme Halls","d":1600},"hf":{"n":"Infested Chamber","cat":"Theme Halls","d":1600},"uc":{"n":"Uranus Chamber","cat":"Theme Halls","d":1600},"co":{"n":"Ostron Cove","cat":"Theme Halls","d":1600}};
+
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATV={Connectors:'--Connectors','Classic Halls':'--Classic','Theme Halls':'--Theme',Labs:'--Labs',Interactive:'--Interactive',Misc:'--Misc',Gardens:'--Gardens',Utility:'--Utility'};
+const A10=['Fireflies','Butterflies','Falling Leaves','Bubbles'];
+const A20=['Fog','Steam','Fire','Embers Flowing','Light Rays','Light Cone','Sunburst','Cosmic Dust','Energy Beam','Energy Ring','Lightning Strike','Water Drips','Snow Falling','Gravity Well','Cloud Of Infested Spores'];
+const cost=n=>{if(A10.includes(n))return 10;if(A20.includes(n))return 20;if(n==='Beacon')return 5;
+ if(/^(Sentient|Ossified Sentient) (Monolith|Totem)/.test(n))return 10;
+ if(/Statue|Shrine|Fountain|Koi Pond|Zen Sand Garden|Zen Garden Island|Yin-Yang|Tributa|Arrival Gate|Monument|Festive|Trophy|Medallion/.test(n))return 3;
+ if(/bells|Maple Tree|Cherry Blossom|Stone Lantern/.test(n))return 2;return 1};
+const parse=s=>s.split('; ').map(t=>{const m=t.match(/^(.*?) ×(\d+)(.*)$/);return m?{n:m[1],q:+m[2],x:m[3]}:{n:t,q:0,x:''}});
+const used=r=>r.z.reduce((a,[,s])=>a+parse(s).reduce((b,i)=>b+(/vault|visitor|seasonal|if earned/.test(i.x)?0:i.q*cost(i.n)),0),0);
+const pieces=r=>r.z.reduce((a,[,s])=>a+parse(s).reduce((b,i)=>b+(/vault|visitor|seasonal|if earned/.test(i.x)?0:i.q),0),0);
+const code=f=>FLOORS.find(x=>x.f===f).code;
+const LINK=new Set(['cs','cc','cx','ce','re']);
+const label=i=>{const g=GEO[i],m=META[g.k];return g.k==='ce'?'Lift':m.n};
+const sw=p=>`<div class="pal">${['Primary','Secondary','Tertiary','Accents','Lights'].map((t,j)=>`<i style="--s:${p[j]}">${t} ${p[j]}</i>`).join('')}</div>`;
+let tc=0,tu=0,tp=0;
+const fl=FLOORS.map(F=>{
+ const ids=GEO.map((g,i)=>i).filter(i=>GEO[i].f===F.f);
+ const des=ids.filter(i=>!LINK.has(GEO[i].k)),lk=ids.filter(i=>LINK.has(GEO[i].k));
+ const num={};des.forEach((i,j)=>num[i]=j+1);
+ const bs=ids.flatMap(i=>GEO[i].b),x0=Math.min(...bs.map(b=>b[0]))-6,y0=Math.min(...bs.map(b=>b[1]))-6,w=Math.max(...bs.map(b=>b[2]))-x0+6,h=Math.max(...bs.map(b=>b[3]))-y0+6;
+ const svg=`<svg class="plan" viewBox="${x0} ${y0} ${w} ${h}" data-w="${w}" role="img" aria-label="Plan of floor ${esc(F.code)}">${ids.map(i=>{const g=GEO[i],m=META[g.k];
+  const xs=g.b.flatMap(b=>[b[0],b[2]]),ys=g.b.flatMap(b=>[b[1],b[3]]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,bw=Math.max(...xs)-Math.min(...xs);
+  const rects=g.b.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}"/>`).join('');
+  const t=num[i]?`<text x="${cx}" y="${cy}" data-bw="${bw}" data-name="${esc(num[i]+' '+m.n)}">${num[i]}</text>`:'';
+  const tgt=num[i]?'r'+i:'links'+F.code;
+  return `<a href="#${tgt}" class="r" style="--c:var(${CATV[m.cat]})" aria-label="${esc(label(i))}">${rects}${t}</a>`}).join('')}</svg>`;
+ const cards=des.map(i=>{const g=GEO[i],m=META[g.k],R=ROOMS[i],u=used(R),pc=Math.min(100,m.d?u/m.d*100:0);tc+=m.d;tu+=u;tp+=pieces(R);
+  const nb=NB[i].map(j=>label(j)+(GEO[j].f!==F.f?' ('+code(GEO[j].f)+')':''));
+  return `<article class="card" id="r${i}"><button class="shot" data-3d="${i}" aria-label="Open ${esc(m.n)} in the 3D view"><img alt="3D render of the decorated ${esc(m.n)}" data-i="${i}"></button><div class="top"><h3>${num[i]} · ${esc(m.n)}${i===0?' (spawn)':''}</h3><span class="cat" style="--c:var(${CATV[m.cat]})">${esc(m.cat)}</span></div>
+  <p class="small mute">Connects to ${esc([...new Set(nb)].join(', '))}</p>
+  <p>${esc(R.c)}</p>${sw(R.p||F.pal)}<p class="light">${esc(R.l||F.light)}</p>
+  <div class="cap"><div><b style="width:${pc}%"></b></div>${u} of ${m.d} capacity</div>
+  <ul>${R.z.map(([z,s])=>`<li><em>${esc(z)}</em><span>${esc(s)}</span></li>`).join('')}</ul></article>`}).join('');
+ const lc={};lk.forEach(i=>{const n=label(i);lc[n]=(lc[n]||0)+1});
+ const lcap=lk.reduce((a,i)=>a+META[GEO[i].k].d,0);tc+=lcap;
+ const kit=F.kit.length?`<article class="card" id="links${F.code}"><div class="top"><h3>Corridors, lifts and reactors</h3><span class="cat" style="--c:var(--Connectors)">${lk.length} rooms</span></div>
+  <p class="small mute">${esc(Object.entries(lc).map(([n,c])=>c+' × '+n).join(', '))} · ${lcap} capacity in total</p>
+  <p>Use the floor colours. Repeat this kit in every one of them:</p>${sw(F.pal)}
+  <ul>${F.kit.map(([z,s])=>`<li><em>${esc(z)}</em><span>${esc(s)}</span></li>`).join('')}</ul></article>`:'';
+ return `<section class="floor band" id="f${F.code}"><div class="wrap"><div class="fhead"><div>
+  <p class="tag">Floor ${esc(F.code)} · ${des.length} rooms to dress</p><h2>${esc(F.name)}</h2><p class="lead">${esc(F.sub)}</p><p>${esc(F.blurb)}</p>${sw(F.pal)}<p class="light">${esc(F.light)}</p><button class="go3d" data-3d="f${F.f}">View this floor in 3D</button></div>
+  <div>${svg}</div></div><div class="cards">${cards}${kit}</div></div></section>`});
+document.getElementById('floors').innerHTML=fl.join('');
+document.getElementById('nav').innerHTML='<a href="#start">Before you build</a>'+FLOORS.map(F=>`<a href="#f${F.code}">${esc(F.code)} · ${esc(F.name)}</a>`).join('')+'<a href="#controls">Controls</a>';
+document.getElementById('figs').innerHTML=[[GEO.length,'rooms on 11 floors'],[tc.toLocaleString(),'decoration capacity'],['≈'+tu.toLocaleString(),'capacity this plan uses'],['≈'+tp,'pieces to fund']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+const KEYS=[['Advanced mode','Tab','Full 3-axis rotation, push and pull, free scale'],['Duplicate','F','Rows of banners, benches and lanterns with the same scale and rotation'],['Rotate axis','Z (advanced)','Cycle yaw, pitch and roll: tilt the crashed drop pod in floor 6'],['Push / pull','Hold X','Set statues into alcoves on floor 2'],['Scale','C / V, or hold R and drag','Shrink Duviri Thrax pieces or grow trees'],['Surface snap','F (advanced)','Turn off to float pieces in mid-air (Void overlook)'],['Grid snap','Shift','Cycle 0.10 m, 0.25 m, 1.00 m, off: even rows of benches'],['Rotation snap','Shift + hold right-click','15° or 45° steps for the council circle on floor 4'],['Constrained move','R, then R / F / X','Slide along one axis; Z switches world or local']];
+document.getElementById('keys').innerHTML=KEYS.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
+const CO=[['Props, structures, plants',1],['Bells, trees, stone lanterns',2],['Statues, shrines, fountains, sand gardens, trophies',3],['Beacon',5],['Fireflies, Butterflies, Falling Leaves, Bubbles',10],['Sentient Monolith and Totem',10],['Fog, Steam, Fire, Light Rays and other effects',20],['Visitors (separate 300 pool)',25]];
+document.getElementById('costs').innerHTML=CO.map(([n,v])=>`<div style="display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;padding:4px 0;font-size:15px"><span>${esc(n)}</span><span style="height:10px;border-radius:5px;background:var(--acc);width:${v*4}%"></span><b>${v}</b></div>`).join('');
+const fit=()=>document.querySelectorAll('svg.plan').forEach(s=>{const k=(+s.dataset.w)/(s.clientWidth||600),fs=14*k;s.querySelectorAll('text').forEach(t=>{t.setAttribute('font-size',fs);const full=t.dataset.name;t.textContent=full.length*fs*.55<(+t.dataset.bw)*.92?full:full.split(' ')[0]})});
+const ro=new ResizeObserver(fit);document.querySelectorAll('svg.plan').forEach(s=>ro.observe(s));fit();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const host=$('#v3d'),cv=$('#v3dc'),cap=$('#v3dcap'),lb=$('#v3dlbl');
+const ok=window.THREE&&THREE.OrbitControls&&(()=>{try{return !!document.createElement('canvas').getContext('webgl')}catch(e){return false}})();
+if(!ok){host.classList.add('off');document.querySelectorAll('.shot').forEach(b=>b.remove())}else{
+const H=34,LINKS=new Set(['cs','cc','cx','ce','re']);
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// ---------- shared geometry and materials ----------
+const G={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(1,1,1,12),cone:new THREE.ConeGeometry(1,1,12),sph:new THREE.IcosahedronGeometry(1,1),dod:new THREE.DodecahedronGeometry(1),tor:new THREE.TorusGeometry(1,.14,8,28),pl:new THREE.PlaneGeometry(1,1),disc:new THREE.CylinderGeometry(1,1,1,28)};
+const MC=new Map();
+const mat=(c,e,o)=>{const k=c+'|'+(e||'')+'|'+(o||1);if(!MC.has(k)){const m=new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide});if(e){m.emissive=new THREE.Color(c);m.emissiveIntensity=e}if(o<1){m.transparent=true;m.opacity=o;m.depthWrite=false}MC.set(k,m)}return MC.get(k)};
+// part: geometry, colour, size [x,y,z], centre [x,y,z], emissive, opacity, rotation [x,y,z]
+const part=(grp,g,c,s,p,e,o,r)=>{const m=new THREE.Mesh(G[g],mat(c,e,o));m.scale.set(...s);m.position.set(...p);if(r)m.rotation.set(...r);grp.add(m);return m};
+const mix=(a,b,t)=>'#'+new THREE.Color(a).lerp(new THREE.Color(b),t).getHexString();
+// ---------- decoration props ----------
+const PARTS={Fireflies:['#ffe680',40,1,9],Butterflies:['#ff9ad0',24,2,6],'Falling Leaves':['#d0602a',50,1,11],'Snow Falling':['#ffffff',90,1,14],'Embers Flowing':['#ff8a2a',60,.5,10],Bubbles:['#9af0ff',50,.5,12],'Cosmic Dust':['#cfd8ff',90,2,14],'Cloud Of Infested Spores':['#c4e04a',70,1,9],'Water Drips':['#9ad8ff',40,4,10],Sunburst:['#fff4c0',40,6,16]};
+function prop(n,pal,R){
+ const g=new THREE.Group(),A=pal[3],L=pal[4],T=pal[2];
+ const fac=/Orokin|Entrati|Gold|Ayatan/.test(n)?'#d4a849':/Bronze|Incense/.test(n)?'#8a6a3a':/Grineer|Galleon|Fortress|Kuva|Queens|Lech|Cloning|Drop Pod|Dragon|Bulwark|Turret|Asteroid Saw/.test(n)?'#5c5f62':/Corpus|Holo|Parvos|Command|Auction|Commerce|Transaction|Display|Cryo|Containment|Control Station|Debtors|Light Bar|Safety/.test(n)?'#c8d0d8':/Infested|Blubber/.test(n)?'#9a5060':/Sentient|Narmer|Ossified|Hunhow/.test(n)?'#8a7868':/Duviri|Hamlet|Dominus|Artisan/.test(n)?'#b8a888':/Wooden|Driftwood/.test(n)?'#8a6a48':/Solaris|Vallis/.test(n)?'#7a8088':/Ostron|Cetus/.test(n)?'#a87a4a':/Tenno|Ramu|Aru|Soru/.test(n)?'#e6dcc4':T;
+ const cloth=/Red/.test(n)?'#b8302a':/Black/.test(n)?'#222':/White/.test(n)?'#eee':/Purple/.test(n)?'#7a3aa0':/Cetus|Blue/.test(n)?'#3a6ab0':A;
+ const figure=(c,s=1)=>{part(g,'cyl',c,[.45*s,1.5*s,.45*s],[0,.75*s,0]);part(g,'sph',c,[.33*s,.33*s,.33*s],[0,1.75*s,0])};
+ const plinth=(h=.9,c='#d8d2c4')=>part(g,'box',c,[1.6,h,1.6],[0,h/2,0]);
+ let m;
+ if(m=PARTS[n])return{particles:m};
+ if(/^(Fog|Steam)$/.test(n)){if(n==='Steam')for(let i=0;i<3;i++)part(g,'cyl','#ffffff',[.6+i*.3,4,.6+i*.3],[i*.6-.6,2+i,0],0,.18);return{g,haze:n==='Fog'}}
+ if(/Light Rays|Light Cone/.test(n)){part(g,'cone',L,[4,14,4],[0,8,0],.6,.16,[Math.PI,0,0]);return{g}}
+ if(/Energy Beam|Beacon/.test(n)){part(g,'cyl',L,[.35,24,.35],[0,12,0],1);return{g}}
+ if(/Energy Ring/.test(n)){part(g,'tor',L,[3,3,3],[0,4,0],1,1,[Math.PI/2,0,0]);return{g}}
+ if(/Gravity Well/.test(n)){part(g,'tor','#cfe2ff',[4,4,4],[0,7,0],1,1,[Math.PI/2,0,0]);part(g,'sph','#202838',[1.5,1.5,1.5],[0,7,0]);return{g}}
+ if(/Lightning/.test(n)){for(let i=0;i<4;i++)part(g,'box','#dff0ff',[.25,3.2,.25],[i%2?.8:-.2,13-i*2.8,0],1,1,[0,0,i%2?.5:-.5]);return{g}}
+ if(/^Fire$|Fire Pit|Fire Trap|Torch Flame/.test(n)){if(/Pit/.test(n))part(g,'tor','#6a6058',[1.3,1.3,2],[0,.2,0],0,1,[Math.PI/2,0,0]);part(g,'cone','#ff7a2a',[.8,1.8,.8],[0,1,0],1);return{g}}
+ if(/Visitor|Explorer|Gatherer|Relaxed|Trader Woman|Foreman|Hazard Worker|Rig Jockey|Dummy/.test(n)){figure(/Ostron/.test(n)?'#a8603a':/Dummy/.test(n)?'#b8a888':'#d08a3a',1.2);return{g}}
+ if(/Prototaxite/.test(n)){const s=/Massive/.test(n)?2.4:/Large/.test(n)?1.6:1;part(g,'cyl','#b07080',[.5*s,7*s,.5*s],[0,3.5*s,0],0,1,/Twisted/.test(n)?[0,0,.25]:0);part(g,'sph','#d890a0',[2*s,.8*s,2*s],[0,7*s,0]);return{g}}
+ if(/Bamboo/.test(n)){for(let i=0;i<4;i++)part(g,'cyl','#7aa040',[.12,5+i,.12],[Math.cos(i*1.7)*.6,(5+i)/2,Math.sin(i*1.7)*.6]);return{g}}
+ if(/Tree/.test(n)){const s=/Intertwined/.test(n)?2.6:/Glowing/.test(n)?1.3:1,lean=/Leaning/.test(n)?.35:0;
+  part(g,'cyl','#5a4030',[.4*s,5*s,.4*s],[lean*2*s,2.5*s,0],0,1,[0,0,-lean]);
+  if(/Dead/.test(n)){part(g,'cyl','#5a4a40',[.15,3,.15],[.8,5,0],0,1,[0,0,-.8]);part(g,'cyl','#5a4a40',[.15,2.5,.15],[-.7,5.5,0],0,1,[0,0,.7]);return{g}}
+  const c=/Cherry/.test(n)?'#f0a8c0':/Autumn/.test(n)?'#c8502a':/Spring/.test(n)?'#9ad070':/Glowing/.test(n)?'#6af0e0':/Summer/.test(n)?'#4f9a3a':'#5a8a3a';
+  part(g,'sph',c,[2.8*s,2.2*s,2.8*s],[lean*5*s,5.6*s,0],/Glowing/.test(n)?.7:0);part(g,'sph',c,[1.8*s,1.6*s,1.8*s],[lean*5*s+1.2*s,6.6*s,.6*s],/Glowing/.test(n)?.7:0);return{g}}
+ if(/Planter/.test(n)){part(g,'box','#8a6a4a',[1.4,.9,1.4],[0,.45,0]);part(g,'sph','#4f8a3a',[1,.9,1],[0,1.4,0]);return{g}}
+ if(/Ivy/.test(n)){part(g,'disc','#3f7a3a',[2,.08,2],[0,.05,0]);return{g}}
+ if(/Vines/.test(n)){part(g,'box','#3f7a3a',[2.2,4,.15],[0,3.5,0]);return{g}}
+ if(/Reeds/.test(n)){for(let i=0;i<5;i++)part(g,'cone','#8aa060',[.12,2+i*.3,.12],[Math.cos(i*1.3)*.5,1+i*.15,Math.sin(i*1.3)*.5]);return{g}}
+ if(/Bush|Flowers|Fern|Pods|Plant|Kathini|Gogalla|Dragonlily|Jadeleaf|Topiary/.test(n)){
+  const c=/Gogalla/.test(n)?'#5af0e0':/Gold/.test(n)?'#e0b040':/Dragonlily|Jadeleaf/.test(n)?'#b8d0f0':/Flowers|Forest Flower/.test(n)?'#e07090':/Infested/.test(n)?'#b06a70':/Lilang/.test(n)?'#c0a050':'#4f8a3a';
+  const e=/Gogalla|Moonlight/.test(n)?.6:0,big=/Large/.test(n)?1.8:1;
+  if(/Arch/.test(n)){part(g,'tor',c,[2,2,2],[0,0,0],e,1,[0,0,0]);return{g}}
+  if(/Topiary/.test(n)){part(g,'cyl','#5a4030',[.15,.8,.15],[0,.4,0]);part(g,'sph','#3f7a3a',[big,big,big],[0,.8+big,0]);return{g}}
+  if(/Row/.test(n)){for(let i=0;i<4;i++)part(g,'sph',c,[.45,.4,.45],[i*1-1.5,.35,0],e);return{g}}
+  for(let i=0;i<3;i++)part(g,'sph',c,[.6*big,.55*big,.6*big],[Math.cos(i*2.1)*.5,.5,Math.sin(i*2.1)*.5],e);return{g}}
+ if(/Koi Pond/.test(n)){part(g,'disc','#8a8070',[4.6,.4,4.6],[0,.2,0]);part(g,'disc','#3a8ab0',[4.2,.1,4.2],[0,.42,0],.15,.85);part(g,'sph','#ff8a3a',[.4,.15,.2],[1,.5,.5]);return{g}}
+ if(/Fountain/.test(n)){const c=/Wooden/.test(n)?'#8a6a48':'#b0a898';part(g,'disc',c,[2.6,.7,2.6],[0,.35,0]);part(g,'disc','#4aa0c8',[2.3,.1,2.3],[0,.72,0],.2,.85);
+  if(!/Baseless/.test(n)){part(g,'cyl',c,[.4,2.2,.4],[0,1.6,0]);part(g,'disc',c,[1.1,.25,1.1],[0,2.7,0]);part(g,'cone','#9ad8ff',[.9,1.2,.9],[0,3.3,0],.3,.6)}return{g}}
+ if(/Coolant \(Falls\)/.test(n)){part(g,'box','#6ad0ff',[5,10,.4],[0,5,0],.5,.7);part(g,'disc','#6ad0ff',[3,.1,3],[0,.1,1.5],.5,.7);return{g}}
+ if(/Coolant \(River\)|Lake Bubbles/.test(n)){part(g,'box','#6ad0ff',[9,.1,2.5],[0,.08,0],.4,.75);return{g}}
+ if(/Yin-Yang/.test(n)){part(g,'disc','#f4f0e8',[4,.2,4],[0,.1,0]);const h=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,28,1,false,0,Math.PI),mat('#1a1a24'));h.scale.set(4.02,.24,4.02);h.position.y=.12;g.add(h);return{g}}
+ if(/Zen Sand Garden|Zen Garden Island/.test(n)){part(g,'box','#7a6650',[8,.35,6],[0,.17,0]);part(g,'box','#e8dcc0',[7.4,.37,5.4],[0,.19,0]);for(let i=0;i<3;i++)part(g,'dod','#7a7468',[.7+i*.2,.6+i*.2,.7+i*.2],[i*2-2,.6,i%2?1:-1]);if(/Island/.test(n))part(g,'sph','#4f8a3a',[1.2,.8,1.2],[0,1,0]);return{g}}
+ if(/Medallion|Rug/.test(n)){part(g,'disc',/Rug/.test(n)?cloth:'#c9a24a',[/Rug/.test(n)?2:3,.06,/Rug/.test(n)?3:3],[0,.04,0],.1);return{g}}
+ if(/Trim/.test(n)){part(g,'box',fac,[6,.3,.3],[0,.15,0],.2);return{g}}
+ if(/[Bb]ells?\b/.test(n)){part(g,'box','#5a4030',[.2,4.5,.2],[-1,2.25,0]);part(g,'box','#5a4030',[.2,4.5,.2],[1,2.25,0]);part(g,'box','#5a4030',[2.4,.25,.25],[0,4.5,0]);part(g,'cone','#b08a3a',[.8,1.4,.8],[0,3.6,0]);return{g}}
+ if(/^Drum/.test(n)){part(g,'cyl','#8a3a2a',[.9,1.1,.9],[0,.55,0]);part(g,'disc','#e8dcc0',[.92,.05,.92],[0,1.12,0]);return{g}}
+ if(/Throne|Slipper Chair/.test(n)){const s=/Queens|Palace/.test(n)?1.6:1,c=/Queens/.test(n)?'#7a2a2a':'#c9a24a';part(g,'box',c,[1.6*s,.9*s,1.4*s],[0,.45*s,0]);part(g,'box',c,[1.6*s,3*s,.35*s],[0,1.5*s,-.6*s]);return{g}}
+ if(/Dominus Thrax Statue/.test(n)){if(/Bust/.test(n)){part(g,'box','#d8ccb0',[3,2.5,2],[0,1.25,0]);part(g,'sph','#d8ccb0',[1.2,1.4,1.2],[0,3.4,0])}else{part(g,'box','#d8ccb0',[1.6,1,2.4],[0,.5,0]);for(let i=0;i<4;i++)part(g,'box','#d8ccb0',[.35,.35,1.4],[i*.4-.6,.9,1.4],0,1,[.3,0,0])}return{g}}
+ if(/Statue/.test(n)){const big=/Lech|Armored|Dragon|Turtle/.test(n)?1.5:/Incense/.test(n)?.5:1;plinth(.9);if(/Dog|Dragon|Turtle/.test(n)){part(g,'box',fac,[.9*big,1*big,1.6*big],[0,.9+.5*big,0]);part(g,'sph',fac,[.5*big,.5*big,.5*big],[0,.9+1.2*big,.7*big])}else if(/Incense/.test(n)){part(g,'cyl',fac,[.6,.8,.6],[0,1.3,0])}else{const f=new THREE.Group();g.add(f);f.position.y=.9;const c=fac;part(f,'cyl',c,[.5*big,1.6*big,.5*big],[0,.8*big,0]);part(f,'sph',c,[.35*big,.35*big,.35*big],[0,1.9*big,0])}return{g}}
+ if(/Totem|Monolith|Worship Tower|Spire|Ceremonial Pillar/.test(n)){const s=/Monolith|Worship/.test(n)?1.5:1;const c=/Ossified/.test(n)?'#e8dcc8':fac;part(g,'box',c,[1.1*s,6*s,.8*s],[0,3*s,0]);part(g,'cone',A,[.5*s,1*s,.5*s],[0,6.5*s,0],.6);return{g}}
+ if(/Shrine Base/.test(n)){plinth(1.1);part(g,'sph','#d4a849',[.5,.6,.5],[0,1.7,0],.2);return{g}}
+ if(/Shrine|Altar/.test(n)){const c=/Sentient/.test(n)?'#8a7868':'#7a2a2a';part(g,'box','#d8d2c4',[2.6,.6,2],[0,.3,0]);part(g,'box',c,[2,1.6,1.4],[0,1.4,0]);part(g,'cone',c,[1.8,1,1.8],[0,2.7,0],0,1,[0,Math.PI/4,0]);part(g,'sph',L,[.25,.25,.25],[0,1.4,.75],1);return{g}}
+ if(/Railjack Monument/.test(n)){plinth(1.5,'#8a8f96');part(g,'cone','#c8d0d8',[1.2,5,1.2],[0,3,0],0,1,[Math.PI/2,0,0]);part(g,'box','#c8d0d8',[4,.2,1.4],[0,3,.5]);return{g}}
+ if(/[Tt]roph|Floofs|Dojo Remaster/.test(n)){plinth(1);part(g,'cyl','#d4a849',[.35,.7,.35],[0,1.35,0],.2);part(g,'sph','#d4a849',[.45,.35,.45],[0,1.85,0],.2);return{g}}
+ if(/Prex/.test(n)){part(g,'box',A,[.8,1.2,.05],[0,3,0],.3);return{g}}
+ if(/Noggle/.test(n)){for(let i=0;i<3;i++){const f=new THREE.Group();f.position.set(i*.6-.6,0,0);g.add(f);part(f,'cyl',['#c8a0d0','#90c8e0','#e0b070'][i],[.18,.4,.18],[0,.2,0]);part(f,'sph',['#c8a0d0','#90c8e0','#e0b070'][i],[.22,.22,.22],[0,.55,0])}return{g}}
+ if(/Tributa/.test(n)){plinth(1.2);part(g,'box',L,[3,1,.1],[0,2.6,0],1,.85);return{g}}
+ if(/Arrival Gate|Start Gate|Checkpoint Gate|End Gate/.test(n)){const c=/End/.test(n)?'#ff4a3a':/Check/.test(n)?'#ffb000':/Start/.test(n)?'#4aff8a':'#2aa79b';part(g,'box','#d8d2c4',[.6,6,.6],[-2.6,3,0]);part(g,'box','#d8d2c4',[.6,6,.6],[2.6,3,0]);part(g,'box',c,[5.8,.5,.4],[0,6,0],1);part(g,'pl',c,[4.6,5.6,1],[0,2.9,0],.8,.25);return{g}}
+ if(/Lantern|Lamp|Light|Sconce|Torch|Fixture/.test(n)){
+  if(/Light Bar/.test(n)){part(g,'box',L,[3,.2,.2],[0,.15,0],1);return{g}}
+  if(/Ceiling|Hanging|Sconce|Strung|Fixture|Pillar With Lights/.test(n)&&!/Pillar With/.test(n)){part(g,'cyl','#444',[.05,2,.05],[0,9,0]);part(g,'sph',L,[.5,.5,.5],[0,7.8,0],1);return{g}}
+  if(/Pillar With Lights/.test(n)){part(g,'box','#5c5f62',[.9,7,.9],[0,3.5,0]);for(let i=1;i<4;i++)part(g,'box','#ffb060',[.95,.25,.95],[0,i*1.8,0],1);return{g}}
+  const h=/Stone Lantern|Aru|Soru/.test(n)?1.6:/Ramu|Standard|Post|Stand/.test(n)?4:/Torch/.test(n)?3:2.6;
+  part(g,'cyl',fac,[.18,h,.18],[0,h/2,0]);if(/Aru|Soru|Stone Lantern/.test(n)){part(g,'box','#b0a898',[1.1,.2,1.1],[0,h,0]);part(g,'box',L,[.6,.6,.6],[0,h+.35,0],1);part(g,'cone','#b0a898',[.9,.6,.9],[0,h+.9,0])}
+  else part(g,/Torch/.test(n)?'cone':'sph',/Torch/.test(n)?'#ff8a3a':L,[.45,.55,.45],[0,h+.3,0],1);return{g}}
+ if(/Archive Tower|Edifice Tower/.test(n)){part(g,'box','#f0e6cc',[4,22,4],[0,11,0]);part(g,'box','#d4a849',[4.4,.6,4.4],[0,22,0],.3);part(g,'cone','#d4a849',[2.4,4,2.4],[0,24,0],.3,1,[0,Math.PI/4,0]);return{g}}
+ if(/Pillar|Column|Pole|Post|Spire/.test(n)){const h=/Galleon Spire/.test(n)?14:/Blubber/.test(n)?7:9,c=/Blubber/.test(n)?'#c07a78':fac;part(g,/Galleon|Fortress|Tenno Pillar|Entrance/.test(n)?'box':'cyl',c,[/Pole|Post/.test(n)?.2:.9,h,/Pole|Post/.test(n)?.2:.9],[0,h/2,0]);if(/Orokin|Entrati|Ornate/.test(n))part(g,'box','#d4a849',[1.5,.5,1.5],[0,h,0],.3);if(/Pole|Post/.test(n))part(g,'pl',cloth,[1.2,2,1],[.6,h-1.3,0]);return{g}}
+ if(/Banner|Flag/.test(n)){const tall=/Large|Queens|Long|Standing/.test(n)?1.5:1;if(/Holographic/.test(n)){part(g,'pl','#6ad0ff',[2*tall,4*tall,1],[0,3.5*tall,0],1,.6);return{g}}part(g,'cyl','#3a3a3a',[.1,6*tall,.1],[0,3*tall,0]);part(g,'box','#3a3a3a',[2*tall,.1,.1],[0,6*tall,0]);part(g,'pl',cloth,[1.8*tall,3.8*tall,1],[0,4*tall,0]);return{g}}
+ if(/Energy Barrier/.test(n)){part(g,'sph','#6ae0ff',[2.4,2.4,2.4],[0,2.4,0],.6,.2);return{g}}
+ if(/Porthole/.test(n)){part(g,'tor','#5c5f62',[1.6,1.6,3],[0,3.5,0]);part(g,'disc','#2a6a8a',[1.5,.05,1.5],[0,3.5,0],.5,.6,[Math.PI/2,0,0]);return{g}}
+ if(/Pergola/.test(n)){for(const[x,z]of[[-2,-2],[2,-2],[-2,2],[2,2]])part(g,'box','#e8e0d0',[.3,4,.3],[x,2,z]);part(g,'box','#9ac08a',[5,.3,5],[0,4.1,0]);return{g}}
+ if(/Arch|Door|Frame/.test(n)){const s=/Triumphant|Tall|Amphitheater/.test(n)?1.6:1,c=/Debtors|Armored/.test(n)?'#5c5f62':fac;part(g,'box',c,[.7*s,5*s,.7*s],[-2.2*s,2.5*s,0]);part(g,'box',c,[.7*s,5*s,.7*s],[2.2*s,2.5*s,0]);part(g,'box',c,[5.6*s,.8*s,.9*s],[0,5.2*s,0]);if(/Garden|Tenno/.test(n))part(g,'box',A,[6.2*s,.3*s,1.1*s],[0,5.7*s,0]);return{g}}
+ if(/Bridge/.test(n)){const l=/16m/.test(n)?14:6;part(g,'box',fac,[2.2,.4,l],[0,1,0]);part(g,'box',fac,[.15,1,l],[-1,1.6,0]);part(g,'box',fac,[.15,1,l],[1,1.6,0]);return{g}}
+ if(/Pipe/.test(n)){part(g,'cyl','#7a8088',[.5,6,.5],[0,.6,0],0,1,[0,0,Math.PI/2]);return{g}}
+ if(/Tank/.test(n)){part(g,'cyl','#9aa0a8',[1.2,3,1.2],[0,1.5,0]);part(g,'sph','#9aa0a8',[1.2,.6,1.2],[0,3,0]);return{g}}
+ if(/Driftwood|Log/.test(n)){part(g,'cyl','#9a8060',[.35,3.5,.35],[0,.35,0],0,1,[0,0,Math.PI/2]);return{g}}
+ if(/Rock|Cairn|Boulder|Glacier|Coral|Shard|Sculpture/.test(n)){
+  if(/Cairn/.test(n)){for(let i=0;i<4;i++)part(g,'dod','#8a8478',[.8-i*.15,.4,.8-i*.15],[0,.35+i*.65,0]);return{g}}
+  if(/Glacier/.test(n)){part(g,'cone','#cfe8ff',[2.2,6,2.2],[0,3,0],.2,.85);return{g}}
+  if(/Coral/.test(n)){for(let i=0;i<3;i++)part(g,'cone','#ff8a6a',[.6,4+i*1.5,.6],[i-1,(4+i*1.5)/2,i%2],.3);return{g}}
+  if(/Shard/.test(n)){for(let i=0;i<4;i++)part(g,'cone','#e8f0ff',[.4,2.5+i*.6,.4],[Math.cos(i*1.6)*.6,1.3,Math.sin(i*1.6)*.6],.4,1,[Math.cos(i)*.3,0,Math.sin(i)*.3]);return{g}}
+  const s=/Wall/.test(n)?[5,4,1.6]:/Boulder|Martian/.test(n)?[2.2,1.8,2]:/Sculpture/.test(n)?[1,3,1]:[1.4,1.1,1.3];
+  part(g,'dod',/Lua/.test(n)?'#e0e4ec':/Moss/.test(n)?'#6a7a50':'#8a8478',s,[0,s[1]*.7,0]);return{g}}
+ if(/Bench|Table|Chair|Stool|Couch|Mattress|Seat/.test(n)){const c=/Orokin/.test(n)?'#f0e6cc':/Zariman/.test(n)?'#b8c0c8':fac;
+  if(/Mattress/.test(n)){part(g,'box',c,[2,.5,3.6],[0,.25,0]);part(g,'box','#e8e8f0',[1.8,.2,.8],[0,.6,-1.2]);return{g}}
+  if(/Table/.test(n)){part(g,'box',c,[/Ostron/.test(n)?5:2.6,.2,1.6],[0,1.1,0]);part(g,'box',c,[.2,1,1.2],[-.9,.5,0]);part(g,'box',c,[.2,1,1.2],[.9,.5,0]);return{g}}
+  if(/Stool|Chair/.test(n)&&!/Lesson/.test(n)){part(g,'cyl',c,[.4,1,.4],[0,.5,0]);return{g}}
+  const l=/4m|Hamlet|Mall/.test(n)?4:/Couch/.test(n)?3:2.6;part(g,'box',c,[l,.5,1],[0,.6,0]);if(/Couch|Lesson|Booth/.test(n))part(g,'box',c,[l,1.2,.3],[0,1.2,-.4]);return{g}}
+ if(/Drop Pod/.test(n)){part(g,'cyl','#6a6a5a',[1.2,4,1.2],[0,2,0]);part(g,'cone','#8a4b22',[1.2,1.6,1.2],[0,4.8,0]);return{g}}
+ if(/Cloning Pod|Containment/.test(n)){part(g,'cyl','#5c5f62',[1,.4,1],[0,.2,0]);part(g,'cyl',/Cloning/.test(n)?'#9ad03a':'#6ae0ff',[.9,3.2,.9],[0,2,0],.4,.45);part(g,'cyl','#5c5f62',[1,.4,1],[0,3.7,0]);return{g}}
+ if(/Cauldron/.test(n)){part(g,'cyl','#4a4d50',[1.6,1.6,1.6],[0,.8,0]);part(g,'disc','#9ad03a',[1.4,.05,1.4],[0,1.62,0],.8);return{g}}
+ if(/Barrel/.test(n)){for(let i=0;i<3;i++)part(g,'cyl','#7a2a2a',[.5,1.3,.5],[i*1.05-1.05,.65,0]);part(g,'cyl','#7a2a2a',[.5,1.3,.5],[-.5,1.95,0]);return{g}}
+ if(/Canopy|Stall|Awning|Shelter/.test(n)){for(const[x,z]of[[-1.8,-1.2],[1.8,-1.2],[-1.8,1.2],[1.8,1.2]])part(g,'box','#8a6a48',[.18,3,.18],[x,1.5,z]);part(g,'box',/Blue|Ocean/.test(n)?'#3a6ab0':/Green/.test(n)?'#4a8a4a':'#b8402a',[4.2,.15,3],[0,3.1,0],0,1,[.12,0,0]);if(/Stall|Shelter/.test(n))part(g,'box','#a87a4a',[3.4,1,1],[0,.5,.6]);return{g}}
+ if(/Auction Platform|Cryo Platform|Command Platform/.test(n)){part(g,'disc','#c8d0d8',[3.4,.5,3.4],[0,.25,0]);part(g,'tor','#6ad0ff',[3.2,3.2,3.2],[0,.55,0],1,1,[Math.PI/2,0,0]);return{g}}
+ if(/Screen|Billboard|Sign|Poster|Board|Icon|Display Board/.test(n)){const neon=/Sign/.test(n),big=/Billboard/.test(n)?2:1;if(!/Poster/.test(n))part(g,'box','#3a3a3a',[.2,3*big,.2],[0,1.5*big,0]);part(g,'box',neon?A:/Poster|Icon/.test(n)?cloth:'#6ad0ff',[2.4*big,1.5*big,.1],[0,3.6*big,0],neon||!/Poster|Icon/.test(n)?.9:0);return{g}}
+ if(/Machine|Vending|Console|Podium|Interface|Case|Locker|Container|Cart|Storage|Display Stand|Transaction|Control Station/.test(n)){
+  const tall=/Locker|Vending|Machine/.test(n),c=fac;part(g,'box',c,[/Container/.test(n)?3:1.4,tall?2.6:1.2,/Container/.test(n)?1.6:1],[0,tall?1.3:.6,0]);
+  if(/Case|Display Stand/.test(n))part(g,'box','#bfe8ff',[1.3,1,.9],[0,1.7,0],.2,.35);
+  if(/Console|Interface|Podium|Control/.test(n))part(g,'box','#6ad0ff',[1.2,.6,.05],[0,1.6,.3],1,1,[-.5,0,0]);
+  if(/Vending/.test(n))part(g,'box','#ff3ad0',[1.2,1.8,.05],[0,1.5,.52],.8);return{g}}
+ if(/Cannon|Turret|Weapon System|Dragon/.test(n)){part(g,'box','#5c5f62',[1.6,1.2,1.6],[0,.6,0]);part(g,'cyl','#4a4d50',[.35,/Cannon/.test(n)?4:2.2,.35],[0,1.6,1],0,1,[Math.PI/2.4,0,0]);return{g}}
+ if(/Saw/.test(n)){part(g,'disc','#8a8f96',[2.2,.2,2.2],[0,2.4,0],0,1,[Math.PI/2,0,0]);part(g,'box','#5c5f62',[.8,2,.8],[0,1,0]);return{g}}
+ if(/Bulwark/.test(n)){part(g,'box','#5c5f62',[3,2.2,.4],[0,1.1,0]);return{g}}
+ if(/Crane/.test(n)){part(g,'box','#ffb000',[.6,12,.6],[0,6,0]);part(g,'box','#ffb000',[8,.6,.6],[3,12,0]);part(g,'cyl','#444',[.05,5,.05],[6.5,9.5,0]);return{g}}
+ if(/Barge/.test(n)){part(g,'box','#7a8088',[4,1.4,10],[0,.7,0]);part(g,'box','#5c6068',[3,1.6,3],[0,2.2,-2.5]);return{g}}
+ if(/Boat/.test(n)){part(g,'cone','#f0f0e8',[.9,2,.9],[0,.4,0],0,1,[Math.PI/2,0,0]);return{g}}
+ if(/Balloon/.test(n)){part(g,'sph',/Purple/.test(n)?'#7a3aa0':'#b8402a',[2.2,2.6,2.2],[0,11,0]);part(g,'cyl','#8a6a48',[.03,8,.03],[0,4,0]);part(g,'box','#8a6a48',[1.2,.6,1.2],[0,7.6,0]);return{g}}
+ if(/Fan Blades/.test(n)){part(g,'cyl','#8a92a0',[.6,.6,.6],[0,10,0]);for(let i=0;i<3;i++)part(g,'box','#c8d0d8',[6,.1,.8],[0,10,0],0,1,[0,i*Math.PI/3*2,0]);return{g}}
+ if(/All Seeing Eye/.test(n)){part(g,'tor','#8a7868',[2.6,2.6,4],[0,4,0]);part(g,'sph','#ff6a3a',[1.2,1.2,1.2],[0,4,0],1);return{g}}
+ if(/Cosmic Clock/.test(n)){part(g,'tor','#d4a849',[3.4,3.4,3],[0,4.2,0],.3);part(g,'tor','#d4a849',[2.2,2.2,3],[0,4.2,0],.3);part(g,'box','#d4a849',[.2,3,.2],[0,4.9,0],.3,1,[0,0,.6]);plinth(.8,'#f0e6cc');return{g}}
+ if(/Holographic Projection/.test(n)){const c=/Saturn/.test(n)?'#ffd08a':'#ff7a5a';part(g,'disc','#5c5f62',[2,.5,2],[0,.25,0]);part(g,'sph',c,[1.6,1.6,1.6],[0,3.2,0],.9,.55);if(/Saturn/.test(n))part(g,'tor',c,[2.8,2.8,1],[0,3.2,0],.9,.7,[1.3,0,.2]);else for(let i=0;i<3;i++)part(g,'dod',c,[.4,.4,.4],[Math.cos(i*2)*2.4,3.2+i*.3,Math.sin(i*2)*2.4],.9,.6);return{g}}
+ if(/Orb/.test(n)){plinth(1);part(g,'sph',/Energy/.test(n)?L:'#d4a849',[.8,.8,.8],[0,1.9,0],/Energy/.test(n)?1:.3);return{g}}
+ if(/Cyst|Egg|Zygote/.test(n)){part(g,'sph','#c07a88',[/Egg/.test(n)?.7:1.1,/Egg/.test(n)?1:.9,/Egg/.test(n)?.7:1.1],[0,.8,0],.15);return{g}}
+ if(/Glow Seed|Glow Pod|Bollard/.test(n)){part(g,'sph','#c4e04a',[.5,.6,.5],[0,/Bollard/.test(n)?1.6:.5,0],1);if(/Bollard/.test(n))part(g,'cyl','#9a5060',[.3,1.4,.3],[0,.7,0]);return{g}}
+ if(/Tendril/.test(n)){part(g,'tor','#9a5060',[2,3,2],[0,1.5,0],0,1,[0,0,0]);return{g}}
+ if(/Web/.test(n)){part(g,'pl','#e8d8d0',[4,3,1],[0,4,0],0,.35);return{g}}
+ if(/Rib|Ribs|Spinal/.test(n)){for(let i=0;i<3;i++)part(g,'tor',/Hunhow|Sentient/.test(n)?'#e8dcc8':'#c8a8a0',[2.5,3.5,2.5],[i*1.2-1.2,0,0],0,1,[0,Math.PI/2,0]);return{g}}
+ if(/Sundial/.test(n)){part(g,'disc','#b8a888',[1.4,.4,1.4],[0,.2,0]);part(g,'cone','#5a4a30',[.15,1.2,.6],[0,.9,0]);return{g}}
+ if(/Weapon Rack/.test(n)){part(g,'box','#6a5038',[3,.2,.4],[0,2.4,0]);part(g,'box','#6a5038',[3,.2,.4],[0,.8,0]);for(let i=0;i<4;i++)part(g,'box','#a0a8b0',[.08,2.8,.08],[i*.8-1.2,1.6,.1]);return{g}}
+ if(/Vanishing|^Cube$|^Wedge$|Floor Tile/.test(n)){const c=/Vanishing/.test(n)?'#ff6a1f':'#e8e8e4';part(g,'box',c,/Tile/.test(n)?[2.4,.3,2.4]:[2,2,2],[0,1,0],/Vanishing/.test(n)?.3:0,/Vanishing/.test(n)?.75:1);return{g,lift:1}}
+ if(/Laser Trap/.test(n)){part(g,'box','#ff2a2a',[6,.08,.08],[0,1.2,0],1);part(g,'box','#444',[.3,1.6,.3],[-3,.8,0]);part(g,'box','#444',[.3,1.6,.3],[3,.8,0]);return{g}}
+ if(/Kill Trap|Boundary Trap/.test(n)){part(g,'box','#ff3a3a',[3,2,3],[0,1,0],.6,.25);return{g}}
+ if(/Navigation Arrow/.test(n)){part(g,'cone','#ff6a1f',[.7,1.4,.3],[0,1.4,0],1,1,[Math.PI/2,0,0]);return{g}}
+ if(/Toy/.test(n)){part(g,'box',A,[1,.3,.3],[0,.9,0],.3);return{g}}
+ part(g,'box',fac,[1.4,1.4,1.4],[0,.7,0]);return{g}
+}
+// ---------- room layout ----------
+const parse=s=>s.split('; ').map(t=>{const m=t.match(/^(.*?) ×(\d+)(.*)$/);return m?{n:m[1],q:+m[2],x:m[3]}:{n:t,q:/troph/i.test(t)?12:0,x:''}});
+const info=GEO.map((g,i)=>{const bs=g.b,area=b=>(b[2]-b[0])*(b[3]-b[1]);const mb=bs.reduce((a,b)=>area(b)>area(a)?b:a,bs[0]);
+ const xs=bs.flatMap(b=>[b[0],b[2]]),ys=bs.flatMap(b=>[b[1],b[3]]);
+ return{mb,bb:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],cx:(mb[0]+mb[2])/2,cz:(mb[1]+mb[3])/2,y:g.f*H}});
+function spots(kind,n,I,rnd){const[x1,z1,x2,z2]=I.mb,w=x2-x1,d=z2-z1,cx=I.cx,cz=I.cz,m=Math.min(3,Math.min(w,d)*.15),out=[];
+ const door=GEO[I.i].d.map(p=>({x:p[0],z:p[1]})).sort((a,b)=>Math.hypot(a.x-cx,a.z-cz)-Math.hypot(b.x-cx,b.z-cz)).find(p=>p.x>=x1-1&&p.x<=x2+1&&p.z>=z1-1&&p.z<=z2+1)||{x:cx,z:z2};
+ let dx=cx-door.x,dz=cz-door.z;const dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;const px=-dz,pz=dx,half=Math.abs(dx)*w/2+Math.abs(dz)*d/2,span=Math.abs(px)*w/2+Math.abs(pz)*d/2;
+ const P=(x,z,y=0)=>out.push({x:Math.max(x1+m,Math.min(x2-m,x)),z:Math.max(z1+m,Math.min(z2-m,z)),y});
+ const line=(ox,oz,len)=>{for(let i=0;i<n;i++){const t=n===1?0:(i/(n-1)-.5)*len;P(ox+px*t,oz+pz*t)}};
+ if(kind==='center'){if(n===1)P(cx,cz);else for(let i=0;i<n;i++){const a=i/n*Math.PI*2,r=Math.min(w,d)*.14;P(cx+Math.cos(a)*r,cz+Math.sin(a)*r)}}
+ else if(kind==='ring'){for(let i=0;i<n;i++){const a=i/n*Math.PI*2,r=Math.min(w,d)*.33;P(cx+Math.cos(a)*r,cz+Math.sin(a)*r)}}
+ else if(kind==='far')line(cx+dx*half*.78,cz+dz*half*.78,Math.min(span*1.5,n*4));
+ else if(kind==='door'){for(let i=0;i<n;i++){const side=i%2?1:-1,k=Math.floor(i/2);P(door.x+dx*(4+k*3.5)+px*side*Math.min(4.5,span*.5),door.z+dz*(4+k*3.5)+pz*side*Math.min(4.5,span*.5))}}
+ else if(kind==='path'){for(let i=0;i<n;i++){const t=(i+1)/(n+1);P(door.x+(cx-door.x)*t*1.6+px*(i%2?2.5:-2.5),door.z+(cz-door.z)*t*1.6+pz*(i%2?2.5:-2.5))}}
+ else if(kind==='corner'){const c=[[x1,z1],[x2,z1],[x2,z2],[x1,z2]];for(let i=0;i<n;i++)P(...c[i%4])}
+ else if(kind==='left'||kind==='right'){const s=kind==='left'?1:-1;for(let i=0;i<n;i++)P(cx+px*s*span*.55+dx*(i-(n-1)/2)*4,cz+pz*s*span*.55+dz*(i-(n-1)/2)*4)}
+ else if(kind==='wall'){const pw=[[x1+m,z1+m,x2-m,z1+m],[x2-m,z1+m,x2-m,z2-m],[x2-m,z2-m,x1+m,z2-m],[x1+m,z2-m,x1+m,z1+m]],L=2*(w+d-4*m),off=rnd()*L;
+  for(let i=0;i<n;i++){let t=(off+i*L/n)%L;for(const s of pw){const sl=Math.hypot(s[2]-s[0],s[3]-s[1]);if(t<=sl){const x=s[0]+(s[2]-s[0])*t/sl,z=s[1]+(s[3]-s[1])*t/sl;if(Math.hypot(x-door.x,z-door.z)>5)P(x,z);else P(x+dx*3,z+dz*3);break}t-=sl}}}
+ else if(kind==='air'){for(let i=0;i<n;i++)P(x1+m+rnd()*(w-2*m),z1+m+rnd()*(d-2*m),7+rnd()*5)}
+ else for(let i=0;i<n;i++)P(x1+m+rnd()*(w-2*m),z1+m+rnd()*(d-2*m));
+ return out}
+const kindOf=z=>/left|kuva side|day side/i.test(z)?'left':/parvos side|night side/i.test(z)?'right':/corner/i.test(z)?'corner':/ring|carillon|drums|council/i.test(z)?'ring':/^(air|ceiling|floating)$/i.test(z)?'air':/path|road|steps|launch line/i.test(z)?'path':/far end|front|head seat|stage|viewing|window|back wall|alcoves|throne-piece|card wall|noggle wall|fish stall/i.test(z)?'far':/entrance|door|exit|threshold|welcome|signs|guardian|watcher|waypoint|cannons|spawn/i.test(z)?'door':/centre|center|heart|specimen|^line$|altar|island|vertical|offering|fallen giant|crash|eidolon|lab corner|^water$|^sand$|^ice$|^tree$|^incense$|^rest$|^gate$|^stone$|^lua$/i.test(z)?'center':/wall|over each|side|banner|pillar|frame|structure|column|ruin|lights?$|ranks|stalls|gantr|edges|trim|window|reef|branding|screens|flags|storage|stores|shelf|plinths|beds|crew|quay|tables|seating|hedges|defence|weapons?$/i.test(z)?'wall':'scatter';
+// ---------- scene ----------
+const R3=new THREE.WebGLRenderer({canvas:cv,antialias:true});R3.setPixelRatio(Math.min(2,devicePixelRatio));
+const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xffffff,0x6a6458,.75));const sun=new THREE.DirectionalLight(0xffffff,.65);sun.position.set(.6,1,.45);scene.add(sun);
+const cam=new THREE.PerspectiveCamera(42,1,1,6000);const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=false;ctl.maxPolarAngle=Math.PI*.49;
+const floors={},rooms={},dyn=[];
+FLOORS.forEach(F=>{const g=new THREE.Group();floors[F.f]=g;scene.add(g)});
+GEO.forEach((G0,i)=>{const I=info[i];I.i=i;const F=FLOORS.find(x=>x.f===G0.f),R=ROOMS[i],pal=(R&&R.p)||F.pal,link=LINKS.has(G0.k);
+ const grp=new THREE.Group();grp.position.y=I.y;floors[G0.f].add(grp);rooms[i]=grp;
+ const fc=link?mix(F.pal[0],'#808080',.35):pal[0],wc=link?mix(F.pal[1],'#808080',.3):pal[1],wh=link?1.6:3.2;
+ G0.b.forEach(b=>{const w=b[2]-b[0],d=b[3]-b[1],x=(b[0]+b[2])/2,z=(b[1]+b[3])/2;part(grp,'box',fc,[w,1,d],[x,-.5,z]);
+  const in1=(px,pz)=>G0.b.some(o=>o!==b&&px>o[0]&&px<o[2]&&pz>o[1]&&pz<o[3]);
+  const wall=(ax,az,bx,bz,nx,nz)=>{const len=Math.hypot(bx-ax,bz-az),k=Math.max(1,Math.ceil(len/4)),sl=len/k;for(let t=0;t<k;t++){const f=(t+.5)/k,px=ax+(bx-ax)*f,pz=az+(bz-az)*f;
+   if(in1(px-nx*.6,pz-nz*.6)||in1(px+nx,pz+nz))continue;part(grp,'box',wc,nx?[.5,wh,sl+.02]:[sl+.02,wh,.5],[px-nx*.25,wh/2,pz-nz*.25])}};
+  wall(b[0],b[1],b[2],b[1],0,-1);wall(b[0],b[3],b[2],b[3],0,1);wall(b[0],b[1],b[0],b[3],-1,0);wall(b[2],b[1],b[2],b[3],1,0)});
+ G0.d.forEach(p=>part(grp,'box',F.pal[4],[3.2,.12,3.2],[p[0],.06,p[1]],.8));
+ if(G0.k==='ce')part(grp,'cyl',F.pal[4],[3,H*.9,3],[I.cx,H*.45,I.cz],.5,.25);
+ if(G0.k==='re'){part(grp,'cyl','#3a4656',[5,8,5],[I.cx,4,I.cz]);part(grp,'cyl',F.pal[4],[2.6,16,2.6],[I.cx,8,I.cz],1,.8)}
+ if(!R)return;const rnd=rng(i*977+13);let haze=false;
+ R.z.forEach(([z,s])=>{const kind=kindOf(z);parse(s).forEach(it=>{const n=Math.min(it.q,/Noggle/.test(it.n)?8:16);if(!n)return;
+  const P=prop(it.n,pal,R);if(P.particles){const[c,cnt,sz,top]=P.particles,[x1,z1,x2,z2]=I.mb,pos=[];for(let k=0;k<cnt;k++)pos.push(x1+rnd()*(x2-x1),1+rnd()*top,z1+rnd()*(z2-z1));
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));grp.add(new THREE.Points(geo,new THREE.PointsMaterial({color:c,size:sz*.5,sizeAttenuation:true})));return}
+  if(P.haze){haze=true;return}
+  spots(kind,n,I,rnd).forEach((p,k)=>{const o=k?P.g.clone():P.g;o.scale.setScalar(Math.min(3,Math.max(1,Math.sqrt(Math.min(I.mb[2]-I.mb[0],I.mb[3]-I.mb[1])/12))));o.position.set(p.x,p.y+(P.lift?rnd()*5:0),p.z);o.rotation.y=Math.atan2(I.cx-p.x,I.cz-p.z)+(kind==='scatter'?rnd()*2:0);
+   if(/Drop Pod/.test(it.n)&&/Crash/i.test(z))o.rotation.z=.6;grp.add(o)})})});
+ if(haze){const[x1,z1,x2,z2]=I.mb;part(grp,'box',pal[4],[x2-x1-1,9,z2-z1-1],[(x1+x2)/2,4.5,(z1+z2)/2],0,.1)}
+});
+// ---------- view state ----------
+let mode={f:null,i:null},raf=0;
+const bg=()=>{const c=getComputedStyle(host).backgroundColor;scene.background=new THREE.Color(c.startsWith('rgb')?c:'#ebe7da');req()};
+const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+ctl.addEventListener('change',req);
+function size(){const w=host.clientWidth,h=cv.clientHeight;R3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();req()}
+new ResizeObserver(size).observe(host);
+const nameOf=i=>{const g=GEO[i];return g.k==='ce'?'Lift':META[g.k].n};
+function labels(){const W=cv.clientWidth,Hh=cv.clientHeight,v=new THREE.Vector3();let h='';
+ const items=mode.f===null?FLOORS.map(F=>{const ids=GEO.map((g,i)=>i).filter(i=>GEO[i].f===F.f),bb=ids.map(i=>info[i].bb);return{t:F.code+' · '+F.name,x:Math.min(...bb.map(b=>b[0]))-10,z:(Math.min(...bb.map(b=>b[1]))+Math.max(...bb.map(b=>b[3])))/2,y:F.f*(H+70)+2}})
+  :GEO.map((g,i)=>i).filter(i=>GEO[i].f===mode.f&&ROOMS[i]&&(mode.i===null||mode.i===i)).map(i=>({t:nameOf(i),x:info[i].cx,z:info[i].cz,y:info[i].y+(mode.i===null?14:22),i}));
+ items.forEach(o=>{v.set(o.x,o.y,o.z).project(cam);if(v.z>1)return;const x=(v.x+1)/2*W,y=(1-v.y)/2*Hh;if(x<0||x>W||y<0||y>Hh)return;
+  h+=`<span style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px"${o.i!==undefined?` data-i="${o.i}"`:''}>${o.t.replace(/[&<>]/g,'')}</span>`});lb.innerHTML=h}
+function draw(){ctl.update();R3.render(scene,cam);labels()}
+function frame(bb,y,k){const[x1,z1,x2,z2]=bb,cx=(x1+x2)/2,cz=(z1+z2)/2,s=Math.max(x2-x1,z2-z1,30);ctl.target.set(cx,y,cz);cam.position.set(cx+s*.32*k,y+s*.55*k,cz+s*.62*k);cam.near=Math.max(.5,s/200);cam.far=s*40;cam.updateProjectionMatrix();ctl.update();req()}
+function show(f,i){mode={f,i};FLOORS.forEach(F=>{floors[F.f].visible=f===null||F.f===f;floors[F.f].position.y=f===null?F.f*70:0});
+ document.querySelectorAll('#v3dfl button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===(f===null?'all':String(f)))));
+ if(f===null){const bb=GEO.map((g,j)=>info[j].bb);ctl.target.set(20,5*(H+70)-20,-90);cam.position.set(1000,5*(H+70)+620,1250);cam.near=2;cam.far=8000;cam.updateProjectionMatrix();ctl.update();req();cap.textContent='The whole dojo, B1 at the bottom to floor 10 at the top. Pick a floor or a room picture to look inside.';return}
+ const F=FLOORS.find(x=>x.f===f);
+ if(i===null){const ids=GEO.map((g,j)=>j).filter(j=>GEO[j].f===f),bb=ids.map(j=>info[j].bb);frame([Math.min(...bb.map(b=>b[0])),Math.min(...bb.map(b=>b[1])),Math.max(...bb.map(b=>b[2])),Math.max(...bb.map(b=>b[3]))],f*H,1);cap.textContent=`Floor ${F.code} · ${F.name}: ${F.sub}. Click a room name to zoom in.`}
+ else{frame(info[i].mb,f*H,1.7);cap.textContent=`Floor ${F.code} · ${nameOf(i)}: ${ROOMS[i].c}`}}
+$('#v3dfl').innerHTML='<button data-f="all">Whole dojo</button>'+FLOORS.map(F=>`<button data-f="${F.f}">${F.code}</button>`).join('');
+$('#v3dfl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.f==='all'?null:+b.dataset.f,null)});
+lb.addEventListener('click',e=>{const s=e.target.closest('span[data-i]');if(s){const i=+s.dataset.i;show(GEO[i].f,i)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-3d]');if(!b)return;const v=b.dataset['3d'];if(v.startsWith('f'))show(+v.slice(1),null);else show(GEO[+v].f,+v);host.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+// ---------- room pictures ----------
+const TR=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});TR.setSize(560,315,false);const tc=new THREE.PerspectiveCamera(40,16/9,.5,3000);
+const q=[];let busy=false;
+function shoot(){if(busy||!q.length)return;busy=true;requestAnimationFrame(()=>{const img=q.shift(),i=+img.dataset.i,f=GEO[i].f,I=info[i];
+ const vis=FLOORS.map(F=>floors[F.f].visible);FLOORS.forEach(F=>floors[F.f].visible=F.f===f);
+ const[x1,z1,x2,z2]=I.mb,cx=(x1+x2)/2,cz=(z1+z2)/2,s=Math.max(x2-x1,z2-z1);const fy=floors[f].position.y;tc.position.set(cx+s*.62,I.y+fy+s*.78,cz+s*1.05);tc.lookAt(cx,I.y+fy,cz);
+ TR.render(scene,tc);img.src=TR.domElement.toDataURL('image/jpeg',.82);img.closest('.shot').classList.add('done');
+ FLOORS.forEach((F,k)=>floors[F.f].visible=vis[k]);busy=false;shoot()})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);q.push(e.target.querySelector('img'));shoot()}}),{rootMargin:'600px'});
+document.querySelectorAll('.shot').forEach(b=>io.observe(b));
+const mo=new MutationObserver(bg);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',bg);
+bg();size();show(null,null);
+}
+}
+
+</script>
+
+</body></html>
