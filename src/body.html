@@ -1,12 +1,12 @@
 <header class="band"><div class="wrap">
 <h1>Dojo decoration plan</h1>
-<p class="lead">Every room in our Moon-tier blueprint, decorated, and modelled in 3D below. Each of the 11 floors gets one theme, so a member always knows where they are, and every room lists real in-game decorations with where to place them, its colours and its lighting.</p>
+<p class="lead">Every one of the 112 rooms in our Moon-tier blueprint, corridors and lifts included, with an exact build list: which piece, how many, where it stands, which way it faces and at what height. Each room has a top-down placement diagram, a table of positions and a 3D model.</p>
 <div class="figs" id="figs"></div>
-<p class="small mute">Capacity figures are estimates from the wiki's per-piece costs; items marked (vault) are donated orbiter decorations and the visitor pool is separate.</p>
+<p class="small mute">Capacity uses the wiki's per-piece costs. Credits are a floor: about 50,000 per 1-capacity piece at Moon tier, and statues cost far more. Vault donations, visitors and earned trophies need no funding.</p>
 </div></header>
 <section id="v3d" aria-label="3D view of the dojo"><div class="v3dbar"><div id="v3dfl" role="group" aria-label="Choose a floor"></div><span class="mute small">Drag to turn · scroll or pinch to zoom · right-drag to pan</span></div>
 <div class="v3dstage"><canvas id="v3dc"></canvas><div id="v3dlbl"></div></div><p id="v3dcap"></p>
-<p class="nogl">The 3D view needs WebGL, which this browser has turned off. The plans and room lists below still cover everything.</p></section>
+<p class="nogl">The 3D view needs WebGL, which this browser has turned off. The diagrams and position tables below still cover everything.</p></section>
 <nav class="scroll" id="nav" aria-label="Floors"></nav>
 <section class="band" id="start"><div class="wrap">
 <h2>Unlock colours and backdrops before placing anything</h2>
@@ -15,11 +15,22 @@
 <li><div><b>Research Polychrome in the Tenno Lab (36 h).</b> Without it no room can take the colours and lighting given below.</div></li>
 <li><div><b>Research the Open Space backdrops at the Tenno Lab's Chromatic Research Console.</b> The plan uses Ceres (B1), Venus (5), Earth (6) and Void (10).</div></li>
 <li><div><b>Research Visitors in the Ventkids' Bash Lab.</b> Ostron and Solaris visitors cost 25 each from a separate pool of 300 per room.</div></li>
-<li><div><b>Ask members to donate orbiter decorations to the Clan Vault.</b> Noggles, Ayatan sculptures, Zariman furniture, fishing trophies and Floofs need no funding and place instantly; donation is permanent.</div></li>
+<li><div><b>Ask members to donate orbiter decorations to the Clan Vault.</b> Noggles, Ayatan sculptures, Zariman furniture, fishing trophies, Floofs and some plants need no funding and place instantly; donation is permanent.</div></li>
 <li><div><b>Give builders the Decorator role.</b> They can place pieces and change colours and lighting without being able to build rooms.</div></li>
-<li><div><b>Preview, then fund.</b> Preview a room for 60 seconds from its console before funding. At Moon tier a 1-capacity piece costs about 50,000 credits and statues far more, so funding, not capacity, is the real limit. Deleting a piece refunds it to the vault.</div></li>
+<li><div><b>Preview, then fund.</b> Preview a room for 60 seconds from its console before funding. Funding, not capacity, is the real limit, so every room is split into <b>Phase 1</b> (the pieces that give the room its identity) and <b>Phase 2</b> (fill-out). Fund phase 1 everywhere before any phase 2.</div></li>
 <li><div><b>Decorate in this order:</b> G (first impressions), then 1, 2 and 10, then the rest from the bottom up.</div></li>
 </ol>
+<div class="howto"><div>
+<h3>How to read a position</h3>
+<ul>
+<li><b>Stand in the room's entrance doorway, facing in.</b> The entrance is the door you reach first walking from the spawn, marked in each diagram.</li>
+<li><b>Across</b> is how far right (R) or left (L) of the room's centre line; <b>deep</b> is how far in from the entrance wall. Distances are blueprint units, which match in-game metres closely.</li>
+<li><b>Rotation 0°</b> means the piece faces you, back to the entrance. 90° faces the right wall, 180° the far wall, 270° the left wall, in 15° steps (Shift + right-click rotation snap).</li>
+<li><b>Turn on the 1.00 m grid</b> (Shift) and place the centre piece first: everything else is measured from that line.</li>
+<li><b>Scale</b> is relative to the piece's default size (C / V).</li>
+</ul>
+<p class="small mute">Scattered fill-out pieces (rocks, plants, barrels) have exact spots in the tables, but they only need to look natural; keep their spacing and the clear walkways.</p>
+</div><svg class="dia" id="howdia" viewBox="-22 -26 44 52" role="img" aria-label="Example: entrance at the bottom, across measured left and right of the centre line, deep measured from the entrance wall"></svg></div>
 </div></section>
 <main id="floors"></main>
 <section class="band" id="controls"><div class="wrap">
@@ -27,60 +38,80 @@
 <div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Key</th><th>Use it for</th></tr></thead><tbody id="keys"></tbody></table></div>
 <h3 style="margin-top:32px">Capacity cost per piece</h3>
 <div id="costs" style="margin-top:12px"></div>
-<p class="small mute" style="margin-top:20px">Sources: wiki.warframe.com pages Dojo Decorations, Decorations/DojoDecorations (Tenno, Grineer, Corpus, Infested, Orokin, Ostron, Sentient, Duviri, Solaris, Natural, Atmospherics, Trophies, Festive, Obstacle Course, 1999, Visitors), Decorations, Clan Dojo, Organization Rooms, Interactive Rooms, Clan Vault, Research. Floor plans are drawn from Dojo_Atlas_10.html (moon layout). The wiki gives the Observatory 800 on one page and 640 on another; this plan uses the blueprint's 800.</p>
+<p class="small mute" style="margin-top:20px">Sources: wiki.warframe.com pages Dojo Decorations, Decorations/DojoDecorations (Tenno, Grineer, Corpus, Infested, Orokin, Ostron, Sentient, Duviri, Solaris, Natural, Atmospherics, Trophies, Festive, Obstacle Course, 1999, Visitors), Decorations, Clan Dojo, Organization Rooms, Interactive Rooms, Clan Vault, Research. Room shapes, doors and heights come from Dojo_Atlas_10.html (moon layout). The wiki gives the Observatory 800 on one page and 640 on another; this plan uses the blueprint's 800. A piece whose exact in-game name differs slightly is listed under its closest wiki name: search the first word in Decoration Mode.</p>
 </div></section>
 <script>
 /*DATA*/
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATV={Connectors:'--Connectors','Classic Halls':'--Classic','Theme Halls':'--Theme',Labs:'--Labs',Interactive:'--Interactive',Misc:'--Misc',Gardens:'--Gardens',Utility:'--Utility'};
-const A10=['Fireflies','Butterflies','Falling Leaves','Bubbles'];
-const A20=['Fog','Steam','Fire','Embers Flowing','Light Rays','Light Cone','Sunburst','Cosmic Dust','Energy Beam','Energy Ring','Lightning Strike','Water Drips','Snow Falling','Gravity Well','Cloud Of Infested Spores'];
-const cost=n=>{if(A10.includes(n))return 10;if(A20.includes(n))return 20;if(n==='Beacon')return 5;
- if(/^(Sentient|Ossified Sentient) (Monolith|Totem)/.test(n))return 10;
- if(/Statue|Shrine|Fountain|Koi Pond|Zen Sand Garden|Zen Garden Island|Yin-Yang|Tributa|Arrival Gate|Monument|Festive|Trophy|Medallion/.test(n))return 3;
- if(/bells|Maple Tree|Cherry Blossom|Stone Lantern/.test(n))return 2;return 1};
-const parse=s=>s.split('; ').map(t=>{const m=t.match(/^(.*?) ×(\d+)(.*)$/);return m?{n:m[1],q:+m[2],x:m[3]}:{n:t,q:0,x:''}});
-const used=r=>r.z.reduce((a,[,s])=>a+parse(s).reduce((b,i)=>b+(/vault|visitor|seasonal|if earned/.test(i.x)?0:i.q*cost(i.n)),0),0);
-const pieces=r=>r.z.reduce((a,[,s])=>a+parse(s).reduce((b,i)=>b+(/vault|visitor|seasonal|if earned/.test(i.x)?0:i.q),0),0);
-const code=f=>FLOORS.find(x=>x.f===f).code;
-const LINK=new Set(['cs','cc','cx','ce','re']);
-const label=i=>{const g=GEO[i],m=META[g.k];return g.k==='ce'?'Lift':m.n};
+const CATN={structure:'Structure',light:'Light',plant:'Plant',water:'Water',statue:'Statue / centrepiece',trophy:'Trophy',banner:'Banner',furniture:'Furniture',figure:'Visitor / figure',sign:'Sign',fx:'Effect',prop:'Prop'};
 const sw=p=>`<div class="pal">${['Primary','Secondary','Tertiary','Accents','Lights'].map((t,j)=>`<i style="--s:${p[j]}">${t} ${p[j]}</i>`).join('')}</div>`;
-let tc=0,tu=0,tp=0;
+const LBL={};const cnt={};GEO.forEach((g,i)=>{if(!LINKS.has(g.k))return;const n=nameOf(i),k=g.f+n;cnt[k]=(cnt[k]||0)+1;LBL[i]=n+' '+cnt[k]});
+const title=i=>LBL[i]||nameOf(i);
+const lr=a=>Math.abs(a)<.25?'0':fm(Math.abs(a))+(a<0?' L':' R');
+const tag=n=>isVault(n)?' <span class="ct">vault</span>':isVisitor(n)?' <span class="ct">visitor pool</span>':isEarned(n)?' <span class="ct">if earned</span>':'';
+// top-down diagram in the room's own frame: entrance at the bottom
+function diagram(i,E){const F=E.F,g=GEO[i],m=Math.max(F.hu,F.hv),pad=m*.12+2,sz=m/60,L=(x,z)=>toL(F,x,z);
+ const W=2*F.hu+2*pad,H=2*F.hv+2*pad+m*.1;
+ const boxes=g.b.map(b=>{const c=[L(b[0],b[1]),L(b[2],b[1]),L(b[2],b[3]),L(b[0],b[3])];return`<polygon class="room" points="${c.map(([a,d])=>a.toFixed(1)+','+(-d).toFixed(1)).join(' ')}"/>`}).join('');
+ const doors=g.d.map((p,k)=>{const[a,d]=L(p[0],p[1]);return`<rect class="door" x="${(a-1.6).toFixed(1)}" y="${(-d-1.6).toFixed(1)}" width="3.2" height="3.2" rx=".6"${k===g.e?'':' opacity=".55"'}/>`}).join('');
+ const ent=g.e>=0?L(...g.d[g.e]):[0,-F.hv];
+ const dots=E.P.map(p=>{const c=CATCOL[catOf(p.n)],r=(catOf(p.n)==='fx'?2.2:1.1)*Math.max(.7,Math.min(2.4,sz*1.6))*Math.sqrt(p.s);
+  return`<circle cx="${p.a.toFixed(1)}" cy="${(-p.b).toFixed(1)}" r="${r.toFixed(2)}" fill="${catOf(p.n)==='fx'?'none':c}" stroke="${c}" stroke-width="${(r*.3).toFixed(2)}"${p.ph===2?' class="p2"':''}><title>${p.st}. ${esc(p.n)} · across ${lr(p.a)}, deep ${fm(p.b+F.hv)}, ${p.deg}°</title></circle>`}).join('');
+ const nums=E.S.map((s,k)=>{if(!s.ps||s.ph!==1||s.ps.length>2)return'';return s.ps.map(p=>`<text x="${p.a.toFixed(1)}" y="${(-p.b-sz*3.2).toFixed(1)}" font-size="${(sz*3).toFixed(2)}">${k+1}</text>`).join('')}).join('');
+ return`<svg class="dia" viewBox="${(-F.hu-pad).toFixed(1)} ${(-F.hv-pad).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}" style="--sw:${(sz*.5).toFixed(2)};--dash:${sz*2} ${sz*2}" role="img" aria-label="Top-down placement plan of ${esc(title(i))}, entrance at the bottom">
+ <line class="walk" x1="0" y1="${-F.hv}" x2="0" y2="${F.hv}" stroke-width="${(sz*.4).toFixed(2)}"/>${boxes}${doors}${dots}${nums}
+ <text x="${ent[0].toFixed(1)}" y="${(-ent[1]+pad*.62).toFixed(1)}" font-size="${(sz*3.4).toFixed(2)}">▲ Entrance</text></svg>`}
+function legend(E){const used=[...new Set(E.P.map(p=>catOf(p.n)))];return`<div class="leg">${used.map(c=>`<i style="--c:${CATCOL[c]}">${CATN[c]}</i>`).join('')}<i style="--c:var(--acc)">Door</i></div>`}
+function steps(E){let ph=0,h='',k=0;E.S.forEach(s=>{k++;if(s.ph!==ph){ph=s.ph;h+=`<li class="ph">${ph===1?'Phase 1 · core':'Phase 2 · fill-out'} <span class="ct">${E.cap[ph-1]} capacity</span></li>`}
+ if(s.note){h+=`<li class="nt" data-n="!">${esc(s.note)}</li>`;return}
+ h+=`<li data-n="${k}"><div><b>${s.ps.length} × ${esc(s.n)}</b>${tag(s.n)} <span class="ct">${s.ps.reduce((a,p)=>a+cost(p.n),0)} cap</span><br>${esc(s.how)}${s.texts.length?s.texts.map(t=>`<q>${esc(t)}</q>`).join(''):''}</div></li>`});return`<ol class="build">${h}</ol>`}
+function capbar(E,d){const t=E.cap[0]+E.cap[1],w=v=>d?Math.min(100,v/d*100).toFixed(1):0;
+ return`<div class="cap2"><div class="bar" role="img" aria-label="Capacity: phase 1 ${E.cap[0]}, phase 2 ${E.cap[1]}, of ${d}"><b style="width:${w(E.cap[0])}%;background:var(--teal)"></b><b style="width:${w(E.cap[1])}%;background:var(--teal)"></b></div>
+ <span>${E.P.length} pieces · ${t} of ${d} capacity (phase 1 ${E.cap[0]}, phase 2 ${E.cap[1]}) · ${E.buy[0]+E.buy[1]} to fund, ≥ ${((E.buy[0]+E.buy[1])*.05).toFixed(1)}M credits</span></div>`}
+function card(i,num){const g=GEO[i],m=META[g.k],E=expand(i),D=E.D,F=floorOf(g.f),link=LINKS.has(g.k);
+ const nb=[...new Set(NB[i].map(j=>title(j)+(GEO[j].f!==g.f?' ('+floorOf(GEO[j].f).code+')':'')))];
+ const head=`<div class="top"><h3>${num?num+' · ':''}${esc(title(i))}${i===0?' (spawn)':''}</h3><span class="cat" style="--c:var(${CATV[m.cat]})">${esc(m.cat)}</span></div>`;
+ const pic=`<button class="shot" data-3d="${i}" aria-label="Open ${esc(title(i))} in the 3D view"><img alt="3D render of the decorated ${esc(title(i))}" data-i="${i}"></button>`;
+ const info=`<p class="small mute">Connects to ${esc(nb.join(', '))} · ${fm(2*E.F.hu)} wide × ${fm(2*E.F.hv)} deep × ${fm(Math.min(E.F.top,99))} high</p><p>${esc(D.c)}</p>`;
+ const look=link?'':`${sw(D.p||F.pal)}<p class="light">${esc(D.l||F.light)} Fog: ${esc(D.fog||'none')}.</p>`;
+ const dia=E.P.length?diagram(i,E)+legend(E):'';
+ const pos=E.P.length?`<details class="pos" data-i="${i}"><summary>Exact positions of all ${E.P.length} pieces</summary><div class="tw"></div></details>`:'';
+ if(link)return`<article class="card" id="r${i}">${pic}${head}${info}${capbar(E,m.d)}${dia}${steps(E)}${pos}</article>`;
+ return`<article class="card big" id="r${i}"><div>${pic}${head}${info}${look}${capbar(E,m.d)}${dia}</div><div>${steps(E)}${pos}</div></article>`}
+let T={p:0,c:0,u:0,b:0,p1:0};
 const fl=FLOORS.map(F=>{
  const ids=GEO.map((g,i)=>i).filter(i=>GEO[i].f===F.f);
- const des=ids.filter(i=>!LINK.has(GEO[i].k)),lk=ids.filter(i=>LINK.has(GEO[i].k));
+ const des=ids.filter(i=>!LINKS.has(GEO[i].k)),lk=ids.filter(i=>LINKS.has(GEO[i].k));
  const num={};des.forEach((i,j)=>num[i]=j+1);
+ ids.forEach(i=>{const E=expand(i);T.p+=E.P.length;T.c+=META[GEO[i].k].d;T.u+=E.cap[0]+E.cap[1];T.b+=E.buy[0]+E.buy[1];T.p1+=E.P.filter(p=>p.ph===1).length});
  const bs=ids.flatMap(i=>GEO[i].b),x0=Math.min(...bs.map(b=>b[0]))-6,y0=Math.min(...bs.map(b=>b[1]))-6,w=Math.max(...bs.map(b=>b[2]))-x0+6,h=Math.max(...bs.map(b=>b[3]))-y0+6;
  const svg=`<svg class="plan" viewBox="${x0} ${y0} ${w} ${h}" data-w="${w}" role="img" aria-label="Plan of floor ${esc(F.code)}">${ids.map(i=>{const g=GEO[i],m=META[g.k];
   const xs=g.b.flatMap(b=>[b[0],b[2]]),ys=g.b.flatMap(b=>[b[1],b[3]]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,bw=Math.max(...xs)-Math.min(...xs);
   const rects=g.b.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}"/>`).join('');
   const t=num[i]?`<text x="${cx}" y="${cy}" data-bw="${bw}" data-name="${esc(num[i]+' '+m.n)}">${num[i]}</text>`:'';
-  const tgt=num[i]?'r'+i:'links'+F.code;
-  return `<a href="#${tgt}" class="r" style="--c:var(${CATV[m.cat]})" aria-label="${esc(label(i))}">${rects}${t}</a>`}).join('')}</svg>`;
- const cards=des.map(i=>{const g=GEO[i],m=META[g.k],R=ROOMS[i],u=used(R),pc=Math.min(100,m.d?u/m.d*100:0);tc+=m.d;tu+=u;tp+=pieces(R);
-  const nb=NB[i].map(j=>label(j)+(GEO[j].f!==F.f?' ('+code(GEO[j].f)+')':''));
-  return `<article class="card" id="r${i}"><button class="shot" data-3d="${i}" aria-label="Open ${esc(m.n)} in the 3D view"><img alt="3D render of the decorated ${esc(m.n)}" data-i="${i}"></button><div class="top"><h3>${num[i]} · ${esc(m.n)}${i===0?' (spawn)':''}</h3><span class="cat" style="--c:var(${CATV[m.cat]})">${esc(m.cat)}</span></div>
-  <p class="small mute">Connects to ${esc([...new Set(nb)].join(', '))}</p>
-  <p>${esc(R.c)}</p>${sw(R.p||F.pal)}<p class="light">${esc(R.l||F.light)}</p>
-  <div class="cap"><div><b style="width:${pc}%"></b></div>${u} of ${m.d} capacity</div>
-  <ul>${R.z.map(([z,s])=>`<li><em>${esc(z)}</em><span>${esc(s)}</span></li>`).join('')}</ul></article>`}).join('');
- const lc={};lk.forEach(i=>{const n=label(i);lc[n]=(lc[n]||0)+1});
- const lcap=lk.reduce((a,i)=>a+META[GEO[i].k].d,0);tc+=lcap;
- const kit=F.kit.length?`<article class="card" id="links${F.code}"><div class="top"><h3>Corridors, lifts and reactors</h3><span class="cat" style="--c:var(--Connectors)">${lk.length} rooms</span></div>
-  <p class="small mute">${esc(Object.entries(lc).map(([n,c])=>c+' × '+n).join(', '))} · ${lcap} capacity in total</p>
-  <p>Use the floor colours. Repeat this kit in every one of them:</p>${sw(F.pal)}
-  <ul>${F.kit.map(([z,s])=>`<li><em>${esc(z)}</em><span>${esc(s)}</span></li>`).join('')}</ul></article>`:'';
+  return `<a href="#r${i}" class="r" style="--c:var(${CATV[m.cat]})" aria-label="${esc(title(i))}">${rects}${t}</a>`}).join('')}</svg>`;
+ const fp=ids.reduce((a,i)=>a+expand(i).P.length,0);
  return `<section class="floor band" id="f${F.code}"><div class="wrap"><div class="fhead"><div>
-  <p class="tag">Floor ${esc(F.code)} · ${des.length} rooms to dress</p><h2>${esc(F.name)}</h2><p class="lead">${esc(F.sub)}</p><p>${esc(F.blurb)}</p>${sw(F.pal)}<p class="light">${esc(F.light)}</p><button class="go3d" data-3d="f${F.f}">View this floor in 3D</button></div>
-  <div>${svg}</div></div><div class="cards">${cards}${kit}</div></div></section>`});
+  <p class="tag">Floor ${esc(F.code)} · ${ids.length} rooms · ${fp.toLocaleString()} pieces</p><h2>${esc(F.name)}</h2><p class="lead">${esc(F.sub)}</p><p>${esc(F.blurb)}</p>${sw(F.pal)}<p class="light">${esc(F.light)}</p><button class="go3d" data-3d="f${F.f}">View this floor in 3D</button></div>
+  <div>${svg}</div></div><div class="cards">${des.map(i=>card(i,num[i])).join('')}</div>
+  ${lk.length?`<h3 class="sub" id="links${F.code}">Corridors, lifts and reactors on ${esc(F.code)}</h3><p class="mute">Each one is dressed in the floor's style, with signs naming where its doors lead.</p><div class="lcards">${lk.map(i=>card(i,0)).join('')}</div>`:''}</div></section>`});
 document.getElementById('floors').innerHTML=fl.join('');
 document.getElementById('nav').innerHTML='<a href="#start">Before you build</a>'+FLOORS.map(F=>`<a href="#f${F.code}">${esc(F.code)} · ${esc(F.name)}</a>`).join('')+'<a href="#controls">Controls</a>';
-document.getElementById('figs').innerHTML=[[GEO.length,'rooms on 11 floors'],[tc.toLocaleString(),'decoration capacity'],['≈'+tu.toLocaleString(),'capacity this plan uses'],['≈'+tp,'pieces to fund']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
-const KEYS=[['Advanced mode','Tab','Full 3-axis rotation, push and pull, free scale'],['Duplicate','F','Rows of banners, benches and lanterns with the same scale and rotation'],['Rotate axis','Z (advanced)','Cycle yaw, pitch and roll: tilt the crashed drop pod in floor 6'],['Push / pull','Hold X','Set statues into alcoves on floor 2'],['Scale','C / V, or hold R and drag','Shrink Duviri Thrax pieces or grow trees'],['Surface snap','F (advanced)','Turn off to float pieces in mid-air (Void overlook)'],['Grid snap','Shift','Cycle 0.10 m, 0.25 m, 1.00 m, off: even rows of benches'],['Rotation snap','Shift + hold right-click','15° or 45° steps for the council circle on floor 4'],['Constrained move','R, then R / F / X','Slide along one axis; Z switches world or local']];
-document.getElementById('keys').innerHTML=KEYS.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
-const CO=[['Props, structures, plants',1],['Bells, trees, stone lanterns',2],['Statues, shrines, fountains, sand gardens, trophies',3],['Beacon',5],['Fireflies, Butterflies, Falling Leaves, Bubbles',10],['Sentient Monolith and Totem',10],['Fog, Steam, Fire, Light Rays and other effects',20],['Visitors (separate 300 pool)',25]];
+document.getElementById('figs').innerHTML=[[GEO.length,'rooms, every one designed'],[T.p.toLocaleString(),'pieces placed'],[T.u.toLocaleString()+' / '+T.c.toLocaleString(),'capacity used'],[T.p1.toLocaleString(),'phase 1 pieces'],['≥ '+(T.b*.05).toLocaleString(undefined,{maximumFractionDigits:0})+'M','credits to fund']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+// position tables fill in when opened
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.pos')||!d.open||d.dataset.done)return;d.dataset.done=1;const i=+d.dataset.i,E=expand(i);
+ d.querySelector('.tw').innerHTML=`<table><thead><tr><th>Step</th><th>Piece</th><th>Across</th><th>Deep</th><th>Height</th><th>Rotation</th><th>Scale</th></tr></thead><tbody>${E.P.map(p=>`<tr><td>${p.st}</td><td>${esc(p.n)}${p.text?' <q>'+esc(p.text)+'</q>':''}</td><td>${lr(p.a)}</td><td>${fm(p.b+E.F.hv)}</td><td>${fm(p.y)}</td><td>${p.deg<0?p.deg+360:p.deg}°</td><td>${p.s.toFixed(2)}</td></tr>`).join('')}</tbody></table>`},true);
+// example diagram in "How to read a position"
+document.getElementById('howdia').innerHTML=`<rect x="-18" y="-20" width="36" height="40" fill="none" stroke="var(--mute)" stroke-width=".4"/><rect class="door" x="-2" y="18.4" width="4" height="3.2" rx=".6"/>
+<line x1="0" y1="-20" x2="0" y2="20" stroke="var(--line)" stroke-width=".4" stroke-dasharray="1 1"/><circle cx="8" cy="-4" r="1.6" fill="${CATCOL.statue}"/><path d="M8 -4 L8 -.6" stroke="${CATCOL.statue}" stroke-width=".5"/>
+<path d="M0 12 H8" stroke="var(--teal)" stroke-width=".5" marker-end="none"/><text x="4" y="10.4" font-size="2.2" fill="var(--teal)">across 8 R</text>
+<path d="M11 20 V-4" stroke="var(--acc)" stroke-width=".5"/><text x="15" y="8" font-size="2.2" fill="var(--acc)">deep 24</text>
+<text x="8" y="-7.6" font-size="2">faces 0°</text><text x="0" y="24" font-size="2.6">▲ Entrance (you stand here)</text><text x="0" y="-23" font-size="2.4">Far wall</text>`;
+const KEYS=[['Advanced mode','Tab','Full 3-axis rotation, push and pull, free scale'],['Duplicate','F','Rows and circles from the build lists: same scale and rotation each time'],['Rotate axis','Z (advanced)','Cycle yaw, pitch and roll: tilt the crashed drop pod on floor 6'],['Push / pull','Hold X','Set statues into alcoves on floor 2'],['Scale','C / V, or hold R and drag','Match the scale column in the position tables'],['Surface snap','F (advanced)','Turn off to float pieces in mid-air (Void overlook, Orokin tower)'],['Grid snap','Shift','Cycle 0.10 m, 0.25 m, 1.00 m, off: use 1.00 m with the position tables'],['Rotation snap','Shift + hold right-click','15° or 45° steps: every rotation in this plan is a multiple of 15°'],['Constrained move','R, then R / F / X','Slide along one axis to step out a row; Z switches world or local']];
+document.getElementById('keys').innerHTML=KEYS.map(r=>'<tr>'+r.map((c,j)=>`<td data-l="${['Action','Key','Use it for'][j]}">${esc(c)}</td>`).join('')+'</tr>').join('');
+const CO=[['Props, structures, plants',1],['Bells, trees, stone lanterns',2],['Statues, shrines, fountains, sand gardens, trophies, medallions',3],['Beacon',5],['Fireflies, Butterflies, Falling Leaves, Bubbles',10],['Sentient Monolith and Totem',10],['Fog, Steam, Fire, Light Rays and other effects',20],['Visitors (separate 300 pool)',25]];
 document.getElementById('costs').innerHTML=CO.map(([n,v])=>`<div style="display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;padding:4px 0;font-size:15px"><span>${esc(n)}</span><span style="height:10px;border-radius:5px;background:var(--acc);width:${v*4}%"></span><b>${v}</b></div>`).join('');
 const fit=()=>document.querySelectorAll('svg.plan').forEach(s=>{const k=(+s.dataset.w)/(s.clientWidth||600),fs=14*k;s.querySelectorAll('text').forEach(t=>{t.setAttribute('font-size',fs);const full=t.dataset.name;t.textContent=full.length*fs*.55<(+t.dataset.bw)*.92?full:full.split(' ')[0]})});
 const ro=new ResizeObserver(fit);document.querySelectorAll('svg.plan').forEach(s=>ro.observe(s));fit();
@@ -88,6 +119,12 @@ const ro=new ResizeObserver(fit);document.querySelectorAll('svg.plan').forEach(s
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script>
 /*VIEWER*/
 </script>

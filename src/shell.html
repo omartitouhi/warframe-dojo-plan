@@ -89,6 +89,44 @@ th{font-weight:600;color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:reduce){.shot img{transition:none}}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 28px;align-items:start}
+.card.big>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.card.big .shot{margin:0 0 8px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:900px){.card.big{grid-template-columns:minmax(0,1fr)}}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-top:16px}
+.sub{font:600 22px var(--f-d);margin:40px 0 0}
+.dia{width:100%;height:auto;max-height:560px;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.floor:nth-child(even) .card .dia{background:var(--bg)}
+.dia .room{fill:none;stroke:var(--mute);stroke-width:var(--sw)}
+.dia text{font-family:var(--f-d);font-weight:600;fill:var(--mute);text-anchor:middle;dominant-baseline:central}
+.dia .door{fill:var(--acc)}
+.dia .walk{fill:none;stroke:var(--line);stroke-dasharray:var(--dash)}
+.dia .p2{opacity:.55}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:2px 0 6px}
+.leg i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.leg i::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cap2{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.cap2 .bar{display:flex;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.cap2 .bar b{display:block;height:100%}
+.cap2 .bar b+b{opacity:.55}
+.card ol.build{list-style:none;padding:0;margin:4px 0 0}
+.card ol.build li{grid-template-columns:2.4em minmax(0,1fr);gap:10px}
+.card ol.build li::before{content:attr(data-n);font:700 18px/1.35 var(--f-d);color:var(--acc);text-align:right}
+.card ol.build li.ph{display:block;border-top:2px solid var(--acc);font:700 15px var(--f-d);color:var(--acc);padding-top:10px;margin-top:6px}
+.card ol.build li.ph::before{content:none}
+.card ol.build li.nt::before{content:'!';color:var(--teal)}
+.build q{display:block;font:600 14px var(--f-d);color:var(--teal);quotes:none}
+.build .ct{color:var(--mute);font-size:13px;white-space:nowrap}
+details.pos{margin-top:8px;border-top:1px solid var(--line)}
+details.pos summary{cursor:pointer;font:600 15px var(--f-d);color:var(--acc);min-height:44px;display:flex;align-items:center}
+details.pos .tw{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+details.pos table{font-size:13px;font-variant-numeric:tabular-nums;width:100%}
+details.pos th{position:sticky;top:0;background:var(--panel)}
+details.pos td,details.pos th{padding:4px 8px}
+.howto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;align-items:start;margin-top:32px}
+@media(max-width:760px){.howto{grid-template-columns:minmax(0,1fr)}}
+.howto ul{padding-left:1.1em;margin:8px 0}
+.howto li{margin:4px 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
