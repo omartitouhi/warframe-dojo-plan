@@ -4,6 +4,11 @@ A room-by-room decoration plan for our clan dojo, with a 3D model you can rotate
 
 **Open it:** https://omartitouhi.github.io/warframe-dojo-plan/
 
+The site has two pages, switched with the tabs at the top:
+
+- **Decoration plan** (`index.html`): the decoration design for every room.
+- **Blueprint atlas** (`atlas/`): the dojo blueprint planner and validator, opening on our moon layout. Room artwork in the atlas is from [DojoCAD](https://github.com/buff0000n/dojocad) (MIT License).
+
 ## What's inside
 
 - 11 floors (B1 to 10), 112 rooms, laid out exactly as our blueprint.
@@ -24,9 +29,17 @@ The page is built from the files in `src/`:
 | `viewer.js` | The 3D viewer and room pictures. |
 | `body.html`, `shell.html` | Page layout and styles. |
 | `geo.json` | Room footprints taken from the blueprint. |
+| `atlas.js` | Copies the blueprint atlas into `atlas/index.html` and adds the page tabs. |
 
-After editing, rebuild `index.html` with Node.js. The build reads the rooms from the blueprint file `Dojo_Atlas_10.html`, which is not in this repo:
+After editing, rebuild `index.html` with Node.js. The build reads the rooms from `atlas/index.html`:
 
 ```
-node src/build.js path/to/Dojo_Atlas_10.html
+node src/build.js
+```
+
+If the blueprint changes, copy the new atlas in first, then rebuild:
+
+```
+node src/atlas.js path/to/Dojo_Atlas_10.html
+node src/build.js
 ```

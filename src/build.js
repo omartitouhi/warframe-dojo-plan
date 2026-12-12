@@ -2,7 +2,7 @@
 // Reads the "moon" layout from the blueprint, computes room footprints, heights, doors, door neighbours
 // and each room's entrance (the door you arrive through walking from the spawn), then inlines everything.
 const fs=require('fs'),P=require('path');
-const dir=__dirname,atlas=process.argv[2],out=P.join(dir,'..','index.html');
+const dir=__dirname,atlas=process.argv[2]||P.join(dir,'..','atlas','index.html'),out=P.join(dir,'..','index.html');
 if(!atlas){console.error('Give the path to Dojo_Atlas_10.html');process.exit(1)}
 const lines=fs.readFileSync(atlas,'utf8').split('\n');
 const grab=k=>JSON.parse(lines.find(l=>l.trim().startsWith('const '+k+'=')).trim().replace('const '+k+'=','').replace(/;\s*$/,''));
