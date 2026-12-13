@@ -14,6 +14,9 @@ const funded=n=>!isVault(n)&&!isVisitor(n)&&!isEarned(n);
 function catOf(n){return n in FXC?'fx':/Tributa|Sign|Arrow/.test(n)?'sign':/Lantern|Lamp|Light|Sconce|Torch|Fixture|Glow/.test(n)?'light':/Tree|Bush|Plant|Flower|Fern|Reed|Pods|Ivy|Vine|Bamboo|Topiary|Planter|Prototaxite|Coral|Gogalla|Kathini|Dragonlily|Jadeleaf/.test(n)?'plant':/Fountain|Pond|Coolant|Water|Sand Garden|Garden Island|Yin-Yang|Lake/.test(n)?'water':/Statue|Bust|Throne|Shrine|Altar|Totem|Monolith|Noggle|Ayatan|Bell|Drum|Orb|Clock|Eye|Holographic Projection|Icon/.test(n)?'statue':/Troph|troph|Floof|Monument|Prex/.test(n)?'trophy':/Banner|Flag|Poster/.test(n)?'banner':/Bench|Table|Chair|Stool|Couch|Mattress|Seat|Rug/.test(n)?'furniture':/Ostron Explorer|Gatherer|Relaxed|Trader|Foreman|Hazard|Rig Jockey|Dummy/.test(n)?'figure':/Pillar|Column|Tower|Arch|Gate|Door|Frame|Trim|Wall|Bridge|Pergola|Medallion|Spire|Post|Pole/.test(n)?'structure':'prop'}
 const CATCOL={fx:'#8a7ad8',sign:'#0d9488',light:'#e0a91a',plant:'#3f9a52',water:'#2f86c8',statue:'#a8742a',trophy:'#c9a227',banner:'#c0392b',furniture:'#8a5a3a',figure:'#d0662a',structure:'#6b7686',prop:'#5a6470'};
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// true room outline (traced from the Dojo Planner / in-game map): even-odd test over its loops
+function inShape(g,x,z){if(!g._bb)g._bb=g.o.map(l=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let k=0;k<l.length;k+=2){a=Math.min(a,l[k]);c=Math.max(c,l[k]);b=Math.min(b,l[k+1]);d=Math.max(d,l[k+1])}return[a,b,c,d]});
+ let ins=false;g.o.forEach((l,j)=>{const B=g._bb[j];if(x<B[0]||x>B[2]||z<B[1]||z>B[3])return;for(let k=0,n=l.length,p=n-2;k<n;p=k,k+=2){const xi=l[k],zi=l[k+1],xj=l[p],zj=l[p+1];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)ins=!ins}});return ins}
 const FRC={};
 function frame(i){if(FRC[i])return FRC[i];const g=GEO[i],ar=b=>(b[2]-b[0])*(b[3]-b[1]),big=Math.max(...g.b.map(ar)),kb=g.b.filter(b=>ar(b)>=big*.25);
  const x1=Math.min(...kb.map(b=>b[0])),z1=Math.min(...kb.map(b=>b[1])),x2=Math.max(...kb.map(b=>b[2])),z2=Math.max(...kb.map(b=>b[3])),cx=(x1+x2)/2,cz=(z1+z2)/2;
@@ -79,17 +82,18 @@ const EXC={};
 function expand(i){if(EXC[i])return EXC[i];const F=frame(i),D=design(i),g=GEO[i],P=[],S=[],rs=rng(i*7919+11);let ph=1;
  const doors=g.d.map(p=>toL(F,p[0],p[1]));
  const nearDoor=(a,b,r)=>doors.some(d=>Math.hypot(d[0]-a,d[1]-b)<r);
- const inAny=(x,z)=>g.b.some(b=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3]);
+ const inAny=g.o?(x,z)=>inShape(g,x,z):(x,z)=>g.b.some(b=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3]);
  const cover=(x,z,m)=>inAny(x,z)&&inAny(x-m,z)&&inAny(x+m,z)&&inAny(x,z-m)&&inAny(x,z+m);
- const clampIn=(x,z,m)=>{let best=null,bd=1e9;g.b.forEach(b=>{if(b[2]-b[0]<2*m||b[3]-b[1]<2*m)return;const cx=Math.min(Math.max(x,b[0]+m),b[2]-m),cz=Math.min(Math.max(z,b[1]+m),b[3]-m),d=Math.hypot(cx-x,cz-z);if(d<bd&&cover(cx,cz,Math.min(m,1)*.99)){bd=d;best=[cx,cz]}});return best};
+ // nearest spot inside the room's true outline, searched in widening rings
+ const clampIn=(x,z,m,maxD=40)=>{for(let r=.5;r<=maxD;r+=.5){const n=Math.max(8,Math.round(r*6));for(let k=0;k<n;k++){const t=k/n*Math.PI*2,cx=x+Math.cos(t)*r,cz=z+Math.sin(t)*r;if(cover(cx,cz,m))return[cx,cz]}}return null};
  const dirOf=(face,a,b)=>{if(typeof face==='number'){const t=face*Math.PI/180;return[Math.sin(t),-Math.cos(t)]}
   if(face==='rand'){const t=Math.round(rs()*24)*Math.PI/12;return[Math.sin(t),-Math.cos(t)]}
   if(face==='in'||face==='out'){const l=Math.hypot(a,b);if(l<.01)return[0,-1];return face==='in'?[-a/l,-b/l]:[a/l,b/l]}
   return{ent:[0,-1],far:[0,1],l:[-1,0],r:[1,0]}[face]||[0,-1]};
- const kitL=D.k?[].concat(...D.k.split(' ').map(k=>KITS[k](4*F.hu*F.hv*(D.kd||1)).map(r=>r[0]==='scatter'?[...r,-.92,-.92,.92,.92,1,'kit']:r))):[];
+ const kitL=D.k?[].concat(...D.k.split(' ').map(k=>KITS[k]((g.A||4*F.hu*F.hv)*(D.kd||1)).map(r=>r[0]==='scatter'?[...r,-.92,-.92,.92,.92,1,'kit']:r))):[];
  [...(D.L||[]),...(kitL.length?['P2',['note','Fill-out kit ('+D.k+'): spread to fill the room, keeping a cross-shaped walkway through the middle and the door areas clear.'],...kitL]:[])].forEach((rc,ri)=>{if(rc==='P2'){ph=2;return}const t=rc[0];if(t==='P2'){ph=2;return}if(t==='note'){S.push({note:rc[1],ph});return}
   const st={n:t==='sign'||t==='doorsign'?'Tributa Statue':rc[1],ph,how:'',ps:[],texts:[]};S.push(st);const sn=S.length;
-  const add=(a,b,dir,s=1,y=0,text)=>{let[x,z]=toW(F,a,b);if(!cover(x,z,t==='wall'?.3:1)){if(t==='wall'||t==='scatter'||t==='air')return false;const c=clampIn(x,z,1.5);if(!c)return false;[x,z]=c;[a,b]=toL(F,x,z)}const wx=dir[0]*F.rx+dir[1]*F.fx,wz=dir[0]*F.rz+dir[1]*F.fz;
+  const add=(a,b,dir,s=1,y=0,text)=>{let[x,z]=toW(F,a,b);if(!cover(x,z,t==='wall'?.3:1)){if(t==='scatter'||t==='air')return false;const c=t==='wall'?clampIn(x,z,.4,5):clampIn(x,z,1.5);if(!c)return false;[x,z]=c;[a,b]=toL(F,x,z)}const wx=dir[0]*F.rx+dir[1]*F.fx,wz=dir[0]*F.rz+dir[1]*F.fz;
    let deg=Math.round(Math.atan2(dir[0],-dir[1])*180/Math.PI/15)*15;if(deg<=-180)deg+=360;
    const p={n:st.n,st:sn,ph,x,z,y,a,b,deg,yaw:Math.atan2(wx,wz),s,text};st.ps.push(p);P.push(p);return true};
   const U=u=>u*F.hu,V=v=>v*F.hv,sc=(x,d)=>x===undefined?d:x;
@@ -104,8 +108,8 @@ function expand(i){if(EXC[i])return EXC[i];const F=frame(i),D=design(i),g=GEO[i]
   else if(t==='stack'){const[, ,n,u,v,dy,s=1]=rc;for(let k=0;k<n;k++)add(U(u),V(v),[0,-1],s,dy*(k+1));st.how=`stacked at ${where(F,U(u),V(v))}, at heights ${Array.from({length:n},(_,k)=>fm(dy*(k+1))).join(', ')}`}
   else if(t==='wall'){const[, ,every,inset,sides='lrf',s=1,y=0,face='wall',shift=0]=rc;const SD={l:[-1,0],r:[1,0],f:[0,1],b:[0,-1]},names={l:'left',r:'right',f:'far',b:'entrance'};let skipped=0;
    for(const c of sides){const[nx,ny]=SD[c],half=nx?F.hv:F.hu,len=2*(half-inset-1);if(len<=0)continue;const n=Math.floor(len/every)+1,off=(len-(n-1)*every)/2;
-    for(let k=0;k<n;k++){let tt=-half+inset+1+off+k*every+shift;if(tt>half-inset-.5)tt-=every;if(tt<-half+inset+.5)continue;const a=nx?nx*(F.hu-inset):tt,b=nx?tt:ny*(F.hv-inset);
-     if(nearDoor(nx?nx*F.hu:a,nx?b:ny*F.hv,4)){skipped++;continue}add(a,b,face==='wall'?[-nx,-ny]:dirOf(face,a,b),s,y)}}
+    for(let k=0;k<n;k++){let tt=-half+inset+1+off+k*every+shift;if(tt>half-inset-.5)tt-=every;if(tt<-half+inset+.5)continue;let a=nx?nx*F.hu:tt,b=nx?tt:ny*F.hv;{const lim=nx?F.hu:F.hv;let d=0;while(d<lim&&!cover(...toW(F,a-nx*d,b-ny*d),.3))d+=.5;if(d>=lim)continue;a-=nx*(d+inset);b-=ny*(d+inset)}
+     if(nearDoor(a+nx*inset,b+ny*inset,4)){skipped++;continue}add(a,b,face==='wall'?[-nx,-ny]:dirOf(face,a,b),s,y)}}
    st.how=`along the ${[...sides].map(c=>names[c]).join(', ').replace(/, ([^,]*)$/,' and $1')} wall${sides.length>1?'s':''}, one every ${fm(every)}, ${fm(inset)} off the wall${y?', '+fm(y)+' up':''}, ${face==='wall'?'facing into the room':FACE[face]}${skipped?'; door gaps left clear':''}`}
   else if(t==='corner'){const[, ,inset,s=1,face='in']=rc;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([p,q])=>{const a=p*(F.hu-inset),b=q*(F.hv-inset);if(!nearDoor(a,b,3))add(a,b,dirOf(face,a,b),s)});st.how=`one in each corner, ${fm(inset)} from both walls, ${FACE[face]}`}
   else if(t==='flank'||t==='doorsign'){const off=t==='doorsign'?4.6:rc[2],dep=t==='doorsign'?2.6:rc[3],s=t==='doorsign'?1:sc(rc[4],1);
@@ -115,7 +119,7 @@ function expand(i){if(EXC[i])return EXC[i];const F=frame(i),D=design(i),g=GEO[i]
    st.how=t==='doorsign'?`one beside each exit, ${fm(dep)} in from the doorway and ${fm(off)} to its side, facing into the room, reading:`:`a pair at every door, ${fm(rc[3])} in from the doorway and ${fm(off)} either side of it, facing into the room`}
   else if(t==='scatter'){const[, ,n,u1,v1,u2,v2,s=1,kit]=rc;let tries=0;while(st.ps.length<n&&tries++<n*60){const a=U(u1+(u2-u1)*rs()),b=V(v1+(v2-v1)*rs());if(nearDoor(a,b,kit?6:4.5)||(kit&&(Math.abs(a)<3||Math.abs(b)<3))||P.some(p=>Math.hypot(p.a-a,p.b-b)<(kit?2.4:2)))continue;add(a,b,dirOf('rand'),s*(.85+rs()*.3))}
    st.how=kit?`spread over the whole floor, at least 2.4 from any other piece, turned at random (exact spots in the table)`:`spread loosely between ${where(F,U(u1),V(v1))} and ${where(F,U(u2),V(v2))}, clear of other pieces, turned at random (exact spots in the table)`}
-  else if(t==='air'){const[, ,n,y1,y2,s=1]=rc;for(let k=0;k<n;k++){const a=U(-.75+1.5*rs()),b=V(-.75+1.5*rs());add(a,b,dirOf('rand'),s,y1+(y2-y1)*rs())}st.how=`floating ${fm(y1)} to ${fm(y2)} up over the room (switch surface snap off), turned at random`}
+  else if(t==='air'){const[, ,n,y1,y2,s=1]=rc;let tries=0;while(st.ps.length<n&&tries++<n*30){const a=U(-.75+1.5*rs()),b=V(-.75+1.5*rs());add(a,b,dirOf('rand'),s,y1+(y2-y1)*rs())}st.how=`floating ${fm(y1)} to ${fm(y2)} up over the room (switch surface snap off), turned at random`}
   else if(t==='fx'){const[, ,u=0,v=0,y=0]=rc;add(U(u),V(v),[0,-1],1,y);st.how=`effect placed at ${where(F,U(u),V(v))}`}
   else if(t==='sign'){const[,text,u,v,face='ent']=rc;add(U(u),V(v),dirOf(face,U(u),V(v)),1,0,text);st.texts.push(text);st.how=`at ${where(F,U(u),V(v))}, ${FACE[face]}, reading:`}
  });

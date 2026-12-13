@@ -10,12 +10,15 @@ const DATA=grab('DATA'),V4=grab('V4');
 const M={};DATA.rooms.forEach(r=>M[r.id]=r);
 const rot=(x,y,r)=>r===0?[x,y]:r===1?[-y,x]:r===2?[-x,-y]:[y,-x];
 const items=V4.moon.split('_').map((s,i)=>{const p=s.split(',');return{i,id:p[0],x:+p[1],y:+p[2],f:+p[3],r:+p[4]}});
-const r1=v=>Math.round(v*10)/10;
+const r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100;
+const SH=fs.existsSync(P.join(dir,'shapes.json'))?JSON.parse(fs.readFileSync(P.join(dir,'shapes.json'),'utf8')):{};
 const allDoors=[];
 const GEO=items.map(it=>{const m=M[it.id];
  const b=m.b.filter(q=>!(q[6]&3)).map(q=>{const a=rot(q[0],q[1],it.r),c=rot(q[2],q[3],it.r);return[Math.min(a[0],c[0])+it.x,Math.min(a[1],c[1])+it.y,Math.max(a[0],c[0])+it.x,Math.max(a[1],c[1])+it.y,q[4],q[5]].map(r1)});
  const d=[];m.doors.forEach(q=>{const p=rot(q[0],q[1],it.r);const D={i:it.i,x:r1(p[0]+it.x),z:r1(p[1]+it.y),f:it.f+q[2]};allDoors.push(D);if(q[2]===0)d.push([D.x,D.z])});
- return{k:it.id,f:it.f,b,d}});
+ // true outline (src/shapes.json, made by src/shapes.js): loops turned and moved like the boxes
+ const S=SH[it.id],o=S?S.loops.map(l=>{const w=[];for(let k=0;k<l.length;k+=2){const p=rot(l[k],l[k+1],it.r);w.push(r2(p[0]+it.x),r2(p[1]+it.y))}return w}):undefined;
+ return{k:it.id,f:it.f,b,d,o,A:S?S.area:undefined}});
 const meets=(a,b)=>a.f===b.f&&Math.abs(a.x-b.x)<1.5&&Math.abs(a.z-b.z)<1.5;
 const NB=items.map(it=>[...new Set(allDoors.filter(d=>d.i===it.i).flatMap(d=>allDoors.filter(e=>e.i!==it.i&&meets(d,e)).map(e=>e.i)))]);
 // neighbour behind each same-floor door

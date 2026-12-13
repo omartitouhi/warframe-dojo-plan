@@ -40,8 +40,8 @@ nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--acc)}
 @media(max-width:860px){.fhead{grid-template-columns:minmax(0,1fr)}}
 .tag{font:600 16px var(--f-d);color:var(--acc)}
 .plan{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
-.plan .r rect{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.2;vector-effect:non-scaling-stroke}
-.plan a:hover rect,.plan a:focus rect{fill:color-mix(in srgb,var(--c) 45%,transparent)}
+.plan .r rect,.plan .r path{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.plan a:hover rect,.plan a:focus rect,.plan a:hover path,.plan a:focus path{fill:color-mix(in srgb,var(--c) 45%,transparent)}
 .plan text{font-family:var(--f-d);font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .plan .n{font-size:12px;fill:var(--mute)}
 .pal{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
@@ -97,7 +97,7 @@ th{font-weight:600;color:var(--mute);font-size:14px}
 .sub{font:600 22px var(--f-d);margin:40px 0 0}
 .dia{width:100%;height:auto;max-height:560px;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
 .floor:nth-child(even) .card .dia{background:var(--bg)}
-.dia .room{fill:none;stroke:var(--mute);stroke-width:var(--sw)}
+.dia .room{fill:color-mix(in srgb,var(--mute) 9%,transparent);stroke:var(--mute);stroke-width:var(--sw)}
 .dia text{font-family:var(--f-d);font-weight:600;fill:var(--mute);text-anchor:middle;dominant-baseline:central}
 .dia .door{fill:var(--acc)}
 .dia .walk{fill:none;stroke:var(--line);stroke-dasharray:var(--dash)}

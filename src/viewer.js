@@ -169,13 +169,38 @@ const floors={},roomInfo={};FLOORS.forEach(F=>{const g=new THREE.Group();floors[
 const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),SC=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
 const bucket={};FLOORS.forEach(F=>bucket[F.f]=new Map());
 const PIECES=[],BLK={},PICK={};FLOORS.forEach(F=>{BLK[F.f]=[];PICK[F.f]=[]});
+// floor, walls and fixed structures from the room's true outline (loops; floor is inside an odd number of them)
+function outlineRoom(G0,grp,fc,wc){const h=Math.min(26,Math.max(6,...G0.b.map(b=>b[5]))),L=G0.o;G0._h=h;
+ const inL=(l,x,z)=>{let c=false;for(let k=0,p=l.length-2;k<l.length;p=k,k+=2){const xi=l[k],zi=l[k+1],xj=l[p],zj=l[p+1];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c}return c};
+ const area=l=>{let a=0;for(let k=0,p=l.length-2;k<l.length;p=k,k+=2)a+=l[p]*l[k+1]-l[k]*l[p+1];return Math.abs(a/2)};
+ // depth of each loop = how many bigger loops contain it; even = an outer edge of floor, odd = a hole (pit, pillar, fixed structure)
+ const probe=l=>[(l[0]+l[2])/2,(l[1]+l[3])/2];
+ const dep=L.map((l,j)=>{const[x,z]=probe(l);return L.reduce((c,o,k)=>c+(k!==j&&area(o)>area(l)&&inL(o,x,z)?1:0),0)});
+ const v2=l=>{const a=[];for(let k=0;k<l.length;k+=2)a.push(new THREE.Vector2(l[k],-l[k+1]));return a};
+ const shapes=[],holes=[];L.forEach((l,j)=>{if(dep[j]%2===0){const S=new THREE.Shape(v2(l));S._l=l;S._d=dep[j];shapes.push(S)}});
+ L.forEach((l,j)=>{if(dep[j]%2===0)return;const[x,z]=probe(l);const par=shapes.filter(S=>S._d===dep[j]-1&&inL(S._l,x,z)).sort((a,b)=>area(a._l)-area(b._l))[0];if(par)par.holes.push(new THREE.Path(v2(l)));holes.push(l)});
+ const fg=new THREE.ShapeGeometry(shapes);fg.rotateX(-Math.PI/2);const fm=new THREE.Mesh(fg,mat(fc));fm.receiveShadow=true;grp.add(fm);BLK[G0.f].push(fm);
+ // fixed structures (holes in the floor plan): dark blocks you can't build on
+ if(holes.length){const hg=new THREE.ExtrudeGeometry(holes.map(l=>new THREE.Shape(v2(l))),{depth:2.5,bevelEnabled:false});hg.rotateX(-Math.PI/2);
+  const hm=new THREE.Mesh(hg,mat(mix(wc,'#101010',.55)));hm.castShadow=true;hm.receiveShadow=true;grp.add(hm);BLK[G0.f].push(hm)}
+ // walls along every outer edge, facing the floor, with gaps at the doors
+ const pos=[],edge=[],doorAt=(x,z)=>G0.d.some(d=>Math.hypot(d[0]-x,d[1]-z)<3.4);
+ L.forEach((l,j)=>{if(dep[j]%2)return;for(let k=0,p=l.length-2;k<l.length;p=k,k+=2){const ax=l[p],az=l[p+1],bx=l[k],bz=l[k+1],len=Math.hypot(bx-ax,bz-az);if(len<.01)continue;
+  const nx=-(bz-az)/len,nz=(bx-ax)/len,mx=(ax+bx)/2,mz=(az+bz)/2,sg=inShape(G0,mx+nx*.3,mz+nz*.3)?1:-1;// sg: which side is floor
+  const m=Math.max(1,Math.ceil(len/2));for(let t=0;t<m;t++){const x0=ax+(bx-ax)*t/m,z0=az+(bz-az)*t/m,x1=ax+(bx-ax)*(t+1)/m,z1=az+(bz-az)*(t+1)/m;if(doorAt((x0+x1)/2,(z0+z1)/2))continue;
+   let A=[x0,0,z0],B=[x1,0,z1],C=[x1,h,z1],D2=[x0,h,z0];const cx=-(B[2]-A[2])*h,cz=(B[0]-A[0])*h;if(cx*nx*sg+cz*nz*sg<0){[A,B]=[B,A];[C,D2]=[D2,C]}
+   pos.push(...A,...B,...C,...A,...C,...D2);edge.push(x0,h,z0,x1,h,z1)}}});
+ const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));wg.computeVertexNormals();
+ const wm=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({color:wc,roughness:.85,side:THREE.FrontSide}));wm.receiveShadow=true;grp.add(wm);BLK[G0.f].push(wm);
+ const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.Float32BufferAttribute(edge,3));const el=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:mix(wc,'#ffffff',.35)}));grp.add(el);G0._w=[wm,el]}
 GEO.forEach((G0,i)=>{const F=floorOf(G0.f),D=design(i),pal=D.p||F.pal,link=LINKS.has(G0.k),fl=floors[G0.f],E=expand(i),FR=E.F;
  const fc=link?mix(F.pal[0],'#808080',.35):pal[0],wc=link?mix(F.pal[1],'#808080',.3):pal[1];
  const grp=new THREE.Group();fl.add(grp);
+ if(G0.o)outlineRoom(G0,grp,fc,wc);else{
  // floor slabs
  G0.b.forEach(b=>{const s=new THREE.Mesh(G.box,mat(fc));s.scale.set(b[2]-b[0],1,b[3]-b[1]);s.position.set((b[0]+b[2])/2,-.5,(b[1]+b[3])/2);s.receiveShadow=true;grp.add(s);BLK[G0.f].push(s)});
  // inward-facing walls (merged), real height capped
- const pos=[],edge=[],hmax=Math.min(26,Math.max(6,...G0.b.map(b=>b[5])));
+ const pos=[],edge=[];G0._h=Math.min(26,Math.max(6,...G0.b.map(b=>b[5])));
  G0.b.forEach(b=>{const h=Math.min(26,Math.max(6,b[5])),in1=(x,z)=>G0.b.some(o=>o!==b&&x>o[0]&&x<o[2]&&z>o[1]&&z<o[3]);
   const wall=(ax,az,bx,bz,nx,nz)=>{const len=Math.hypot(bx-ax,bz-az),k=Math.max(1,Math.ceil(len/4));for(let t=0;t<k;t++){const f0=t/k,f1=(t+1)/k,px=ax+(bx-ax)*(f0+f1)/2,pz=az+(bz-az)*(f0+f1)/2;
    if(in1(px-nx*.6,pz-nz*.6)||in1(px+nx,pz+nz))continue;const x0=ax+(bx-ax)*f0,z0=az+(bz-az)*f0,x1=ax+(bx-ax)*f1,z1=az+(bz-az)*f1;
@@ -185,7 +210,8 @@ GEO.forEach((G0,i)=>{const F=floorOf(G0.f),D=design(i),pal=D.p||F.pal,link=LINKS
   wall(b[0],b[1],b[2],b[1],0,-1);wall(b[0],b[3],b[2],b[3],0,1);wall(b[0],b[1],b[0],b[3],-1,0);wall(b[2],b[1],b[2],b[3],1,0)});
  const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));wg.computeVertexNormals();
  const wm=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({color:wc,roughness:.85,side:THREE.FrontSide}));wm.receiveShadow=true;grp.add(wm);BLK[G0.f].push(wm);
- const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.Float32BufferAttribute(edge,3));const el=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:mix(wc,'#ffffff',.35)}));grp.add(el);
+ const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.Float32BufferAttribute(edge,3));const el=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:mix(wc,'#ffffff',.35)}));grp.add(el);G0._w=[wm,el]}
+ const [wm,el]=G0._w,hmax=G0._h;
  G0.d.forEach(p=>{const s=new THREE.Mesh(G.box,mat(F.pal[4],.8));s.scale.set(3.2,.12,3.2);s.position.set(p[0],.06,p[1]);grp.add(s)});
  roomInfo[i]={grp,walls:[wm,el],hmax,FR,pal,fog:D.fog||'none',lights:[]};
  const rnd=rng(i*977+13);

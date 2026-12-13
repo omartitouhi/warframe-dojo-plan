@@ -39,7 +39,7 @@
 <div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Key</th><th>Use it for</th></tr></thead><tbody id="keys"></tbody></table></div>
 <h3 style="margin-top:32px">Capacity cost per piece</h3>
 <div id="costs" style="margin-top:12px"></div>
-<p class="small mute" style="margin-top:20px">Sources: wiki.warframe.com pages Dojo Decorations, Decorations/DojoDecorations (Tenno, Grineer, Corpus, Infested, Orokin, Ostron, Sentient, Duviri, Solaris, Natural, Atmospherics, Trophies, Festive, Obstacle Course, 1999, Visitors), Decorations, Clan Dojo, Organization Rooms, Interactive Rooms, Clan Vault, Research. Room shapes, doors and heights come from Dojo_Atlas_10.html (moon layout). The wiki gives the Observatory 800 on one page and 640 on another; this plan uses the blueprint's 800. A piece whose exact in-game name differs slightly is listed under its closest wiki name: search the first word in Decoration Mode.</p>
+<p class="small mute" style="margin-top:20px">Sources: wiki.warframe.com pages Dojo Decorations, Decorations/DojoDecorations (Tenno, Grineer, Corpus, Infested, Orokin, Ostron, Sentient, Duviri, Solaris, Natural, Atmospherics, Trophies, Festive, Obstacle Course, 1999, Visitors), Decorations, Clan Dojo, Organization Rooms, Interactive Rooms, Clan Vault, Research. Room positions, doors and heights come from Dojo_Atlas_10.html (moon layout). Room outlines are traced from the Warframe Dojo Planner (dojoplanner.stom66.co.uk) room drawings, checked against the in-game map art in DojoCAD; rooms the planner lacks use the map art. The wiki gives the Observatory 800 on one page and 640 on another; this plan uses the blueprint's 800. A piece whose exact in-game name differs slightly is listed under its closest wiki name: search the first word in Decoration Mode.</p>
 </div></section>
 <script>
 /*DATA*/
@@ -55,7 +55,8 @@ const tag=n=>isVault(n)?' <span class="ct">vault</span>':isVisitor(n)?' <span cl
 // top-down diagram in the room's own frame: entrance at the bottom
 function diagram(i,E){const F=E.F,g=GEO[i],m=Math.max(F.hu,F.hv),pad=m*.12+2,sz=m/60,L=(x,z)=>toL(F,x,z);
  const W=2*F.hu+2*pad,H=2*F.hv+2*pad+m*.1;
- const boxes=g.b.map(b=>{const c=[L(b[0],b[1]),L(b[2],b[1]),L(b[2],b[3]),L(b[0],b[3])];return`<polygon class="room" points="${c.map(([a,d])=>a.toFixed(1)+','+(-d).toFixed(1)).join(' ')}"/>`}).join('');
+ const boxes=g.o?`<path class="room" fill-rule="evenodd" d="${g.o.map(l=>{let d='M';for(let k=0;k<l.length;k+=2){const[a,b]=L(l[k],l[k+1]);d+=a.toFixed(1)+' '+(-b).toFixed(1)+' '}return d+'Z'}).join('')}"/>`
+  :g.b.map(b=>{const c=[L(b[0],b[1]),L(b[2],b[1]),L(b[2],b[3]),L(b[0],b[3])];return`<polygon class="room" points="${c.map(([a,d])=>a.toFixed(1)+','+(-d).toFixed(1)).join(' ')}"/>`}).join('');
  const doors=g.d.map((p,k)=>{const[a,d]=L(p[0],p[1]);return`<rect class="door" x="${(a-1.6).toFixed(1)}" y="${(-d-1.6).toFixed(1)}" width="3.2" height="3.2" rx=".6"${k===g.e?'':' opacity=".55"'}/>`}).join('');
  const ent=g.e>=0?L(...g.d[g.e]):[0,-F.hv];
  const dots=E.P.map(p=>{const c=CATCOL[catOf(p.n)],r=(catOf(p.n)==='fx'?2.2:1.1)*Math.max(.7,Math.min(2.4,sz*1.6))*Math.sqrt(p.s);
@@ -90,7 +91,7 @@ const fl=FLOORS.map(F=>{
  const bs=ids.flatMap(i=>GEO[i].b),x0=Math.min(...bs.map(b=>b[0]))-6,y0=Math.min(...bs.map(b=>b[1]))-6,w=Math.max(...bs.map(b=>b[2]))-x0+6,h=Math.max(...bs.map(b=>b[3]))-y0+6;
  const svg=`<svg class="plan" viewBox="${x0} ${y0} ${w} ${h}" data-w="${w}" role="img" aria-label="Plan of floor ${esc(F.code)}">${ids.map(i=>{const g=GEO[i],m=META[g.k];
   const xs=g.b.flatMap(b=>[b[0],b[2]]),ys=g.b.flatMap(b=>[b[1],b[3]]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,bw=Math.max(...xs)-Math.min(...xs);
-  const rects=g.b.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}"/>`).join('');
+  const rects=g.o?`<path fill-rule="evenodd" d="${g.o.map(l=>'M'+l.join(' ')+'Z').join('')}"/>`:g.b.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}"/>`).join('');
   const t=num[i]?`<text x="${cx}" y="${cy}" data-bw="${bw}" data-name="${esc(num[i]+' '+m.n)}">${num[i]}</text>`:'';
   return `<a href="#r${i}" class="r" style="--c:var(${CATV[m.cat]})" aria-label="${esc(title(i))}">${rects}${t}</a>`}).join('')}</svg>`;
  const fp=ids.reduce((a,i)=>a+expand(i).P.length,0);

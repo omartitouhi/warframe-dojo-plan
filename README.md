@@ -13,7 +13,8 @@ The site has two pages, switched with the tabs at the top:
 
 - 11 floors (B1 to 10), 112 rooms, laid out exactly as our blueprint.
 - Each floor has one theme. Every room, corridors, lifts and reactors included, has its own design: colours, lighting, and a numbered build list of real in-game decorations.
-- Exact placement for every piece (about 11,000 in total): across and deep from the room's entrance, height, rotation in 15° steps and scale, shown as a top-down diagram and a full position table.
+- True room shapes: every room is drawn with its real floor outline, traced from the [Warframe Dojo Planner](https://dojoplanner.stom66.co.uk/) room drawings and checked against the in-game map art. Pits, pillars and fixed structures are marked, and no piece sits outside the walls.
+- Exact placement for every piece (about 10,000 in total): across and deep from the room's entrance, height, rotation in 15° steps and scale, shown as a top-down diagram and a full position table.
 - Each room is split into Phase 1 (the pieces that give it its identity) and Phase 2 (fill-out), with capacity and credit estimates.
 - The 3D shapes are simple stand-ins that show placement and colour, not the in-game models.
 - Decoration names and capacity costs come from the official wiki: https://wiki.warframe.com/w/Dojo_Decorations
@@ -29,6 +30,8 @@ The page is built from the files in `src/`:
 | `viewer.js` | The 3D viewer and room pictures. |
 | `body.html`, `shell.html` | Page layout and styles. |
 | `geo.json` | Room footprints taken from the blueprint. |
+| `shapes.json` | The true floor outline of each room type (made by `shapes.js`). |
+| `shapes.js` | Traces the room outlines. See "Room shapes" below. |
 | `atlas.js` | Copies the blueprint atlas into `atlas/index.html` and adds the page tabs. |
 
 After editing, rebuild `index.html` with Node.js. The build reads the rooms from `atlas/index.html`:
@@ -43,3 +46,12 @@ If the blueprint changes, copy the new atlas in first, then rebuild:
 node src/atlas.js path/to/Dojo_Atlas_10.html
 node src/build.js
 ```
+
+## Room shapes
+
+`src/shapes.json` holds the real outline of every room type. It was made like this:
+
+1. Download the room drawings from the Warframe Dojo Planner (`https://dojoplanner.stom66.co.uk/img/tiles/<name>.svg`; the names are listed in `src/shapes.js`) into a folder.
+2. Run `node src/shapes.js path/to/that/folder`. It needs Chrome or Edge installed, which it runs headless to draw the shapes.
+
+Each planner drawing is turned and scaled until it best matches the in-game map art that DojoCAD bundles in the atlas, and is used when the two agree (80% overlap or more). Rooms the planner doesn't have (newer chambers such as Duviri Cave, Kuva Asteroid and Ostron Cove), and the barracks, whose planner drawing is out of date, use the map art instead. Both maps draw the Dry Dock and the Obstacle Course only as walkway outlines, so those two are treated as one open floor.
