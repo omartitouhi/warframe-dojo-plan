@@ -131,6 +131,11 @@ details.pos td,details.pos th{padding:4px 8px}
 .sitetabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;font:600 16px var(--f-d);color:var(--mute);text-decoration:none;border-bottom:3px solid transparent}
 .sitetabs a:hover{color:var(--ink)}
 .sitetabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+#v3dtip{position:absolute;z-index:3;max-width:min(320px,80%);pointer-events:none;display:grid;gap:2px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--acc);border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.35;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#v3dtip[hidden]{display:none}
+#v3dtip b{font:700 17px/1.15 var(--f-d)}
+#v3dtip .k{color:var(--mute);font-size:13px}
+#v3dtip q{font:600 13px var(--f-d);color:var(--teal);quotes:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -141,7 +146,7 @@ details.pos td,details.pos th{padding:4px 8px}
 <div class="figs" id="figs"></div>
 <p class="small mute">Capacity uses the wiki's per-piece costs. Credits are a floor: about 50,000 per 1-capacity piece at Moon tier, and statues cost far more. Vault donations, visitors and earned trophies need no funding.</p>
 </div></header>
-<section id="v3d" aria-label="3D view of the dojo"><div class="v3dbar"><div id="v3dfl" role="group" aria-label="Choose a floor"></div><span class="mute small">Drag to turn · scroll or pinch to zoom · right-drag to pan</span></div>
+<section id="v3d" aria-label="3D view of the dojo"><div class="v3dbar"><div id="v3dfl" role="group" aria-label="Choose a floor"></div><span class="mute small">Point at a piece to see what it is (tap on touch screens) · drag to turn · scroll or pinch to zoom · right-drag to pan</span></div>
 <div class="v3dstage"><canvas id="v3dc"></canvas><div id="v3dlbl"></div></div><p id="v3dcap"></p>
 <p class="nogl">The 3D view needs WebGL, which this browser has turned off. The diagrams and position tables below still cover everything.</p></section>
 <nav class="scroll" id="nav" aria-label="Floors"></nav>
@@ -925,11 +930,12 @@ const cam=new THREE.PerspectiveCamera(42,1,1,8000);const ctl=new THREE.OrbitCont
 const floors={},roomInfo={};FLOORS.forEach(F=>{const g=new THREE.Group();floors[F.f]=g;scene.add(g)});
 const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),SC=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
 const bucket={};FLOORS.forEach(F=>bucket[F.f]=new Map());
+const PIECES=[],BLK={},PICK={};FLOORS.forEach(F=>{BLK[F.f]=[];PICK[F.f]=[]});
 GEO.forEach((G0,i)=>{const F=floorOf(G0.f),D=design(i),pal=D.p||F.pal,link=LINKS.has(G0.k),fl=floors[G0.f],E=expand(i),FR=E.F;
  const fc=link?mix(F.pal[0],'#808080',.35):pal[0],wc=link?mix(F.pal[1],'#808080',.3):pal[1];
  const grp=new THREE.Group();fl.add(grp);
  // floor slabs
- G0.b.forEach(b=>{const s=new THREE.Mesh(G.box,mat(fc));s.scale.set(b[2]-b[0],1,b[3]-b[1]);s.position.set((b[0]+b[2])/2,-.5,(b[1]+b[3])/2);s.receiveShadow=true;grp.add(s)});
+ G0.b.forEach(b=>{const s=new THREE.Mesh(G.box,mat(fc));s.scale.set(b[2]-b[0],1,b[3]-b[1]);s.position.set((b[0]+b[2])/2,-.5,(b[1]+b[3])/2);s.receiveShadow=true;grp.add(s);BLK[G0.f].push(s)});
  // inward-facing walls (merged), real height capped
  const pos=[],edge=[],hmax=Math.min(26,Math.max(6,...G0.b.map(b=>b[5])));
  G0.b.forEach(b=>{const h=Math.min(26,Math.max(6,b[5])),in1=(x,z)=>G0.b.some(o=>o!==b&&x>o[0]&&x<o[2]&&z>o[1]&&z<o[3]);
@@ -940,7 +946,7 @@ GEO.forEach((G0,i)=>{const F=floorOf(G0.f),D=design(i),pal=D.p||F.pal,link=LINKS
    pos.push(...A,...B,...C,...A,...C,...D2);edge.push(x0,h,z0,x1,h,z1)}};
   wall(b[0],b[1],b[2],b[1],0,-1);wall(b[0],b[3],b[2],b[3],0,1);wall(b[0],b[1],b[0],b[3],-1,0);wall(b[2],b[1],b[2],b[3],1,0)});
  const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));wg.computeVertexNormals();
- const wm=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({color:wc,roughness:.85,side:THREE.FrontSide}));wm.receiveShadow=true;grp.add(wm);
+ const wm=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({color:wc,roughness:.85,side:THREE.FrontSide}));wm.receiveShadow=true;grp.add(wm);BLK[G0.f].push(wm);
  const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.Float32BufferAttribute(edge,3));const el=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:mix(wc,'#ffffff',.35)}));grp.add(el);
  G0.d.forEach(p=>{const s=new THREE.Mesh(G.box,mat(F.pal[4],.8));s.scale.set(3.2,.12,3.2);s.position.set(p[0],.06,p[1]);grp.add(s)});
  roomInfo[i]={grp,walls:[wm,el],hmax,FR,pal,fog:D.fog||'none',lights:[]};
@@ -951,9 +957,10 @@ GEO.forEach((G0,i)=>{const F=floorOf(G0.f),D=design(i),pal=D.p||F.pal,link=LINKS
   const y=p.y+(T.hang&&!p.y?Math.min(hmax-2,9):0);
   if(catOf(p.n)==='light'&&roomInfo[i].lights.length<6)roomInfo[i].lights.push([p.x,y+3,p.z]);
   Q.setFromAxisAngle(UP,p.yaw);SC.setScalar(p.s*PS);V.set(p.x,y,p.z);M4.compose(V,Q,SC);
-  T.list.forEach(([geo,mt,lm])=>{const k=geo.uuid+mt.uuid,B=bucket[G0.f];if(!B.has(k))B.set(k,{geo,mt,m:[]});B.get(k).m.push(new THREE.Matrix4().multiplyMatrices(M4,lm))})});
+  const pid=PIECES.push({p,i,M:M4.clone(),T})-1;
+  T.list.forEach(([geo,mt,lm])=>{const k=geo.uuid+mt.uuid,B=bucket[G0.f];if(!B.has(k))B.set(k,{geo,mt,m:[],ids:[]});const e=B.get(k);e.m.push(new THREE.Matrix4().multiplyMatrices(M4,lm));e.ids.push(pid)})});
 });
-let inst=0;FLOORS.forEach(F=>bucket[F.f].forEach(({geo,mt,m})=>{const im=new THREE.InstancedMesh(geo,mt,m.length);m.forEach((x,k)=>im.setMatrixAt(k,x));im.castShadow=!mt.transparent;im.receiveShadow=true;floors[F.f].add(im);inst+=m.length}));
+let inst=0;FLOORS.forEach(F=>bucket[F.f].forEach(({geo,mt,m,ids})=>{const im=new THREE.InstancedMesh(geo,mt,m.length);m.forEach((x,k)=>im.setMatrixAt(k,x));im.userData.ids=ids;if(!(mt.transparent&&mt.opacity<.5))PICK[F.f].push(im);im.castShadow=!mt.transparent;im.receiveShadow=true;floors[F.f].add(im);inst+=m.length}));
 // ---------- post-processing ----------
 const mkComp=(r,w,h)=>{if(!BLOOM)return null;const c=new THREE.EffectComposer(r);c.addPass(new THREE.RenderPass(scene,null));const b=new THREE.UnrealBloomPass(new THREE.Vector2(w,h),.5,.4,1);c.addPass(b);return c};
 const comp=mkComp(R3,800,500);
@@ -981,7 +988,7 @@ function light(i,box){// shadows fitted to the view, room lights and fog for a f
 function setWalls(cap,keep){GEO.forEach((g,i)=>{const RI=roomInfo[i];RI.walls.forEach(w=>w.scale.y=i===keep?1:Math.min(1,cap/RI.hmax))})}
 function frameCam(box,k,y=0){const[x1,z1,x2,z2]=box,cx=(x1+x2)/2,cz=(z1+z2)/2,s=Math.max(x2-x1,z2-z1,30);ctl.target.set(cx,y,cz);cam.position.set(cx+s*.38*k,y+s*.62*k,cz+s*.72*k);cam.near=Math.max(.5,s/200);cam.far=s*40;cam.updateProjectionMatrix();ctl.update();req()}
 const roomBox=i=>{const F=frame(i);return[F.x1,F.z1,F.x2,F.z2]};
-function show(f,i){mode={f,i};FLOORS.forEach(F=>{floors[F.f].visible=f===null||F.f===f;floors[F.f].position.y=f===null?F.f*SP:0});setWalls(f===null?5:i===null?9:2.5,i);
+function show(f,i){hideTip();mode={f,i};FLOORS.forEach(F=>{floors[F.f].visible=f===null||F.f===f;floors[F.f].position.y=f===null?F.f*SP:0});setWalls(f===null?5:i===null?9:2.5,i);
  document.querySelectorAll('#v3dfl button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===(f===null?'all':String(f)))));
  if(f===null){light(null,[-320,-380,360,200]);ctl.target.set(20,5*SP-20,-90);cam.position.set(660,5*SP+430,820);cam.near=2;cam.far=9000;cam.updateProjectionMatrix();ctl.update();req();cap.textContent='The whole dojo, B1 at the bottom to floor 10 at the top. Pick a floor, or click a room picture below, to look inside.';return}
  const F=floorOf(f);
@@ -991,6 +998,30 @@ $('#v3dfl').innerHTML='<button data-f="all">Whole dojo</button>'+FLOORS.map(F=>`
 $('#v3dfl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.f==='all'?null:+b.dataset.f,null)});
 lb.addEventListener('click',e=>{const s=e.target.closest('span[data-i]');if(s){const i=+s.dataset.i;show(GEO[i].f,i)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-3d]');if(!b)return;const v=b.dataset['3d'];if(v.startsWith('f'))show(+v.slice(1),null);else show(GEO[+v].f,+v);host.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+
+// ---------- hover / tap: name the decoration under the pointer ----------
+const CATL={structure:'Structure',light:'Light',plant:'Plant',water:'Water feature',statue:'Statue / centrepiece',trophy:'Trophy',banner:'Banner',furniture:'Furniture',figure:'Visitor / figure',sign:'Sign',fx:'Effect',prop:'Prop'};
+const tip=document.createElement('div');tip.id='v3dtip';tip.hidden=true;tip.setAttribute('role','status');host.querySelector('.v3dstage').appendChild(tip);
+const hl=new THREE.Group();hl.matrixAutoUpdate=false;hl.visible=false;const hlBox=new THREE.Box3Helper(new THREE.Box3(),new THREE.Color(0xffc24a));hlBox.material.depthTest=false;hlBox.renderOrder=9;hl.add(hlBox);scene.add(hl);
+const boxOf=T=>{if(!T.box){T.box=new THREE.Box3();T.list.forEach(([geo,,lm])=>{if(!geo.boundingBox)geo.computeBoundingBox();T.box.union(geo.boundingBox.clone().applyMatrix4(lm))});T.box.expandByScalar(.15)}return T.box};
+const rc=new THREE.Raycaster(),ndc=new THREE.Vector2(),e3=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let hov=-1,pend=null,down=null;
+function hideTip(){hov=-1;tip.hidden=true;if(hl.visible){hl.visible=false;req()}cv.style.cursor=''}
+function pick(cx,cy){const r=cv.getBoundingClientRect();ndc.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);rc.setFromCamera(ndc,cam);
+ const objs=[];FLOORS.forEach(F=>{if(floors[F.f].visible)objs.push(...PICK[F.f],...BLK[F.f])});
+ const hit=rc.intersectObjects(objs,false)[0];if(!hit||hit.instanceId===undefined||!hit.object.userData.ids)return -1;return hit.object.userData.ids[hit.instanceId]}
+function showTip(pid,cx,cy){const r=host.querySelector('.v3dstage').getBoundingClientRect();
+ if(pid<0){hideTip();return}
+ if(pid!==hov){hov=pid;const{p,i,M,T}=PIECES[pid],g=GEO[i],F=floorOf(g.f),E=expand(i),c=catOf(p.n),cap=cost(p.n);
+  const extra=isVault(p.n)?' · from the clan vault':isVisitor(p.n)?' · visitor pool':isEarned(p.n)?' · if earned':'';
+  tip.innerHTML=`<b>${e3(p.n)}</b><span class="k">${CATL[c]} · ${cap} capacity${extra}</span>${p.text?`<q>${e3(p.text)}</q>`:''}<span>${e3(nameOf(i))} · floor ${e3(F.code)} · step ${p.st}, phase ${p.ph}</span><span class="k">${Math.abs(p.a)<.25?'centre line':fm(Math.abs(p.a))+(p.a<0?' left':' right')} · ${fm(p.b+E.F.hv)} in · ${p.deg<0?p.deg+360:p.deg}°${p.y?' · '+fm(p.y)+' up':''}</span>`;
+  hlBox.box.copy(boxOf(T));hl.matrix.multiplyMatrices(floors[g.f].matrixWorld,M);hl.matrixWorldNeedsUpdate=true;hl.visible=true;tip.hidden=false;cv.style.cursor='help';req()}
+ const x=cx-r.left,y=cy-r.top,w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(r.width-w-6,x+14))+'px';tip.style.top=(y-h-14<6?y+18:y-h-14)+'px'}
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(e.buttons){hideTip();return}const q=!pend;pend=[e.clientX,e.clientY];if(!q)return;requestAnimationFrame(()=>{if(!pend)return;const[x,y]=pend;pend=null;showTip(pick(x,y),x,y)})});
+cv.addEventListener('pointerleave',()=>{pend=null;hideTip()});
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||!down)return;if(Math.hypot(e.clientX-down[0],e.clientY-down[1])<8){const pid=pick(e.clientX,e.clientY);if(pid===hov&&pid>=0)hideTip();else showTip(pid,e.clientX,e.clientY)}down=null});
+ctl.addEventListener('start',()=>{if(hov>=0&&!down)hideTip()});
 // ---------- room pictures ----------
 const TR=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});TR.setSize(640,360,false);TR.shadowMap.enabled=true;TR.shadowMap.type=THREE.PCFSoftShadowMap;TR.outputEncoding=THREE.sRGBEncoding;TR.toneMapping=THREE.ACESFilmicToneMapping;TR.toneMappingExposure=.95;
 const tcomp=mkComp(TR,640,360),tc=new THREE.PerspectiveCamera(40,16/9,.5,3000);
@@ -998,7 +1029,7 @@ const q=[];let busy=false;
 function shoot(){if(busy||!q.length)return;busy=true;requestAnimationFrame(()=>{const img=q.shift(),i=+img.dataset.i,f=GEO[i].f,FR=frame(i);
  const vis=FLOORS.map(F=>[floors[F.f].visible,floors[F.f].position.y]),m0=mode;FLOORS.forEach(F=>{floors[F.f].visible=F.f===f;floors[F.f].position.y=0});setWalls(2.5,i);mode={f,i};light(i,roomBox(i));
  const s=Math.max(FR.x2-FR.x1,FR.z2-FR.z1),bx=FR.cx-FR.fx*s*.55+FR.rx*s*.35,bz=FR.cz-FR.fz*s*.55+FR.rz*s*.35;tc.position.set(bx,s*.7,bz);tc.lookAt(FR.cx+FR.fx*s*.05,0,FR.cz+FR.fz*s*.05);
- render(TR,tcomp,tc);img.src=TR.domElement.toDataURL('image/jpeg',.84);img.closest('.shot').classList.add('done');
+ const hv=hl.visible;hl.visible=false;render(TR,tcomp,tc);hl.visible=hv;img.src=TR.domElement.toDataURL('image/jpeg',.84);img.closest('.shot').classList.add('done');
  FLOORS.forEach((F,k)=>{floors[F.f].visible=vis[k][0];floors[F.f].position.y=vis[k][1]});mode=m0;setWalls(m0.f===null?5:m0.i===null?9:2.5,m0.i);if(m0.f===null)light(null,[-320,-380,360,200]);else if(m0.i===null){show(m0.f,null)}else light(m0.i,roomBox(m0.i));busy=false;req();shoot()})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);q.push(e.target.querySelector('img'));shoot()}}),{rootMargin:'500px'});
 document.querySelectorAll('.shot').forEach(b=>io.observe(b));
