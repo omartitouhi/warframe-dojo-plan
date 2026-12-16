@@ -66,6 +66,19 @@ function prop(n,pal){
  const cush=(w,d,h,y,z=0,c=cloth,x=0)=>{part(g,'box',c,[w,h,d],[x,y,z]);part(g,'box',mix(c,'#000',.25),[w*1.01,h*.18,d*1.01],[x,y-h*.3,z])};
  let m;
  if(m=PARTS[n])return{particles:m};
+ // working (interactive) pieces
+ if(n==='Ascension Altar'){const st='#e8e2d2',gd='#d4a849';part(g,'disc',mix(st,'#000',.15),[3.4,.3,3.4],[0,.15,0]);part(g,'disc',st,[2.8,.3,2.8],[0,.45,0]);part(g,'disc',mix(st,'#fff',.2),[2.2,.3,2.2],[0,.75,0]);part(g,'tor',gd,[2.25,2.25,1],[0,.9,0],.3,1,[Math.PI/2,0,0]);
+  for(let k=0;k<4;k++){const t=k*Math.PI/2+Math.PI/4,x=Math.cos(t)*2.6,z=Math.sin(t)*2.6;part(g,'box',st,[.4,2.6,.4],[x,1.6,z],0,1,[0,-t,0]);part(g,'cone',gd,[.3,.6,.3],[x,3.2,z],.3);part(g,'sph',L,[.14,.14,.14],[x,2.4,z],1.4)}
+  part(g,'cyl',gd,[.5,.5,.5],[0,1.15,0],.25);part(g,'lo',A,[.55,.9,.55],[0,2.6,0],1.3);part(g,'tor',A,[.9,.9,.6],[0,2.6,0],1.2,1,[Math.PI/2,0,0]);part(g,'cone',A,[1.1,2.2,1.1],[0,2,0],.6,.12,[Math.PI,0,0]);return{g}}
+ if(n==='Treasury'){const mt='#3a3f48',gd='#d4a849';part(g,'cyl6',mix(mt,'#000',.2),[1.6,.3,1.6],[0,.15,0]);part(g,'cyl6',mt,[1.25,3.4,1.25],[0,2,0]);for(const y of[.6,1.9,3.2])part(g,'cyl6',gd,[1.32,.18,1.32],[0,y,0],.25);
+  part(g,'cyl6',mix(mt,'#fff',.15),[1.45,.3,1.45],[0,3.85,0]);part(g,'cone',gd,[1,.8,1],[0,4.4,0],.3,1,[0,Math.PI/6,0]);part(g,'sph',L,[.25,.25,.25],[0,4.95,0],1.4);
+  part(g,'box','#1a1d22',[.9,.12,.2],[0,2.6,1.12]);part(g,'box',A,[.7,.05,.22],[0,2.6,1.14],1.4);part(g,'disc',gd,[.42,.08,.42],[0,1.25,1.13],.3,1,[Math.PI/2,0,0]);part(g,'tor',gd,[.42,.42,.5],[0,1.25,1.15],.3);return{g}}
+ if(n==='Trading Post'){const mt='#d8dde2',dk='#3a3f48';part(g,'disc',dk,[3,.2,3],[0,.1,0]);part(g,'tor',A,[2.9,2.9,.8],[0,.2,0],1.1,1,[Math.PI/2,0,0]);
+  for(const z of[-1.3,1.3]){const f2=z<0?1:-1;part(g,'box',mt,[1.5,1.2,.8],[0,.8,z]);part(g,'box',dk,[1.3,.08,.6],[0,1.44,z]);part(g,'box','#6ad0ff',[1.1,.6,.05],[0,1.75,z+f2*.1],1.2,1,[f2*.45,0,0])}
+  part(g,'cyl',dk,[.22,2.6,.22],[0,1.3,0]);part(g,'sph',A,[.45,.45,.45],[0,2.85,0],1.3);part(g,'tor',A,[.8,.8,.5],[0,2.85,0],1.2,1,[Math.PI/2,0,0]);part(g,'tor',A,[.8,.8,.5],[0,2.85,0],1.2,1,[0,0,Math.PI/2]);return{g}}
+ if(n==='Transporter'){const mt='#c8d0d8',dk='#2a2f36';part(g,'disc',dk,[2.4,.25,2.4],[0,.12,0]);part(g,'disc',mt,[2,.15,2],[0,.3,0]);part(g,'tor',A,[1.75,1.75,1],[0,.4,0],1.4,1,[Math.PI/2,0,0]);
+  for(let k=0;k<3;k++){const t=k*2.094;part(g,'box',mt,[.25,2.8,.35],[Math.cos(t)*2.15,1.5,Math.sin(t)*2.15],0,1,[0,-t,0]);part(g,'box',A,[.08,2.2,.37],[Math.cos(t)*2.12,1.5,Math.sin(t)*2.12],1.2,1,[0,-t,0])}
+  part(g,'tor',mt,[2.15,2.15,1.2],[0,2.95,0],0,1,[Math.PI/2,0,0]);part(g,'cyl',A,[1.5,3,1.5],[0,1.8,0],.8,.16);return{g}}
  if(/^(Fog|Steam)$/.test(n)){if(n==='Steam')for(let i=0;i<4;i++)part(g,'sph','#ffffff',[.8+i*.35,1.4,.8+i*.35],[i*.5-.7,1.5+i*1.6,0],0,.16);return{g,haze:n==='Fog'}}
  if(/Light Rays|Light Cone/.test(n)){part(g,'cone',L,[4.5,16,4.5],[0,8,0],.7,.12,[Math.PI,0,0]);return{g}}
  if(/Energy Beam|Beacon/.test(n)){part(g,'cyl',L,[.35,26,.35],[0,13,0],1.2);part(g,'cyl',L,[.9,26,.9],[0,13,0],.6,.18);part(g,'disc','#3a4656',[1.6,.5,1.6],[0,.25,0]);return{g}}
@@ -359,7 +372,7 @@ lb.addEventListener('click',e=>{const s=e.target.closest('span[data-i]');if(s){c
 document.addEventListener('click',e=>{const b=e.target.closest('[data-3d]');if(!b)return;const v=b.dataset['3d'];if(v.startsWith('f'))show(+v.slice(1),null);else show(GEO[+v].f,+v);host.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 
 // ---------- hover / tap: name the decoration under the pointer ----------
-const CATL={structure:'Structure',light:'Light',plant:'Plant',water:'Water feature',statue:'Statue / centrepiece',trophy:'Trophy',banner:'Banner',furniture:'Furniture',figure:'Visitor / figure',sign:'Sign',fx:'Effect',prop:'Prop'};
+const CATL={work:'Working piece (interactive)',structure:'Structure',light:'Light',plant:'Plant',water:'Water feature',statue:'Statue / centrepiece',trophy:'Trophy',banner:'Banner',furniture:'Furniture',figure:'Visitor / figure',sign:'Sign',fx:'Effect',prop:'Prop'};
 const tip=document.createElement('div');tip.id='v3dtip';tip.hidden=true;tip.setAttribute('role','status');host.querySelector('.v3dstage').appendChild(tip);
 const hl=new THREE.Group();hl.matrixAutoUpdate=false;hl.visible=false;const hlBox=new THREE.Box3Helper(new THREE.Box3(),new THREE.Color(0xffc24a));hlBox.material.depthTest=false;hlBox.renderOrder=9;hl.add(hlBox);scene.add(hl);
 const boxOf=T=>{if(!T.box){T.box=new THREE.Box3();T.list.forEach(([geo,,lm])=>{if(!geo.boundingBox)geo.computeBoundingBox();T.box.union(geo.boundingBox.clone().applyMatrix4(lm))});T.box.expandByScalar(.15)}return T.box};

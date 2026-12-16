@@ -325,7 +325,7 @@ const ROOMS={
  L:[['ring','Autumn Maple Tree',3,0,.15,.65,'in',1.2,0,60],['at','Maho Zen Sand Garden',0,.1,'ent',1.3],['row','Soru Stone Lantern',2,-.4,-.7,.4,-.7,'far'],['at','Bronze Incense Burner Statue',0,-.35,'far'],['fx','Falling Leaves',0,0],
   ['P2'],['scatter','Pruned Bush',6,-.9,-.9,.9,.9],['corner','Cairn',2]]},
 // ===================== 10 =====================
-105:{k:'corpus',c:'The summit opens on a Corpus market. Use it as the clan\'s real trading floor: an auction platform in the centre, stalls in a ring and screens overhead.',
+105:{k:'corpus',c:'The summit opens on a Corpus market. A market for show: an auction platform in the centre, stalls in a ring and screens overhead. The working Trading Post is on G, in the Crimson Branch.',
  p:['#0f1420','#2f3d5c','#9aa6c4','#f0c75e','#cfe2ff'],l:'Key cool white, accent gold.',fog:'none',
  L:[['at','Auction Platform',0,0,'ent',1.8],['at','Command Podium',0,.12,'ent'],['ring','Commerce Display Case',12,0,0,.45,'in'],['ring','Transaction Interface',4,0,0,.3,'in',1,0,45],
   ['wall','Display Billboard',14,.5,'lrf',1,4],['row','Holo Screen (Profit Meter)',1,-.4,.85,-.4,.85,'ent'],['row','Holo Screen (Top Accounts)',1,0,.88,0,.88,'ent'],['row','Holo Screen (System Graph)',1,.4,.85,.4,.85,'ent'],
@@ -362,3 +362,14 @@ const ROOMS={
   ['air','Orokin Column',8,10,40,1.3],['air','Orokin Entrati Gold Orb',8,8,36,1.3],['air','Lua Shard Cluster',12,6,40,1.4],['at','Beacon',0,.9,'ent'],['fx','Sunburst',0,.2],['fx','Cosmic Dust',0,.2],
   ['P2'],['air','Lua Rock',10,4,30,1.5],['ring','Orokin Column',8,0,.2,.6,'in',1.4],['air','Orokin Entrati Ancient Orb',4,12,30,1.4]]}
 };
+
+// ---------- working pieces, built before any decoration: placed first in their rooms ----------
+// Clan Hall (spawn): Ascension Altar and Treasury. Crimson Branch (G, the trade room): Trading Post.
+// A Transporter on every floor, in the first main room you reach from the lift.
+const WORK={
+ 0:[['note','Build these working pieces first: the Ascension Altar (clan rank-ups) and the Treasury (members put credits into the clan vault), plus this floor\'s Transporter. Each keeps a clear zone round it, so nothing else is placed there.'],['at','Ascension Altar',-.55,.05,'r'],['at','Treasury',.55,.05,'l'],['at','Transporter',0.55,-0.35,'l']],
+ 28:[['note','Build first: the Trading Post, where members trade inside the dojo. Set the clan trade tax at its console.'],['at','Trading Post',0,-.38,'ent']],
+ 32:[['at','Transporter',0.5,-0.5,'l']],20:[['at','Transporter',0.45,-0.45,'l']],40:[['at','Transporter',0.5,-0.5,'l']],54:[['at','Transporter',0.5,-0.45,'l']],61:[['at','Transporter',0.5,-0.5,'l']],67:[['at','Transporter',0.5,-0.5,'l']],
+ 74:[['at','Transporter',0.5,-0.5,'l']],82:[['at','Transporter',0.5,-0.5,'l']],88:[['at','Transporter',0.5,-0.5,'l']],98:[['at','Transporter',0.5,-0.5,'l']],105:[['at','Transporter',0.5,-0.5,'l']]};
+Object.entries(WORK).forEach(([i,L])=>{if(!ROOMS[i])throw new Error('no room '+i);ROOMS[i].L=[...L,...(ROOMS[i].L||[])]});
+

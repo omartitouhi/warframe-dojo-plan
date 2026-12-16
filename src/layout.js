@@ -7,12 +7,14 @@ const FXC={Fireflies:10,Butterflies:10,'Falling Leaves':10,Bubbles:10,Fog:20,Ste
 const isVault=n=>/Noggle|Ayatan|Zariman|Floof|Fishing troph|Prex|Lua Planter|Steel Path|Domestik|Spider Plant|Palm Plant|Broadleaf/.test(n);
 const isVisitor=n=>/^Ostron (Explorer|Gatherer|Relaxed|Trader)|^Solaris (Foreman|Hazard|Rig)/.test(n);
 const isEarned=n=>/[Tt]roph|Railjack Monument|Sling Stone/.test(n)&&!/Fishing/.test(n);
-function cost(n){if(n in FXC)return FXC[n];if(isVisitor(n))return 0;if(/^(Sentient|Ossified Sentient) (Monolith|Totem)/.test(n))return 10;
+// working (interactive) pieces: Ascension Altar, Treasury, Trading Post, Transporter. Each keeps a clear zone around it.
+const isWork=n=>/^(Trading Post|Treasury|Ascension Altar|Transporter)$/.test(n);
+function cost(n){if(isWork(n))return 3;if(n in FXC)return FXC[n];if(isVisitor(n))return 0;if(/^(Sentient|Ossified Sentient) (Monolith|Totem)/.test(n))return 10;
  if(/Statue|Shrine(?! Base)|Fountain|Koi Pond|Zen Sand Garden|Zen Garden Island|Yin-Yang|Tributa|Arrival Gate|Monument|Festive|Trophy|Medallion/.test(n))return 3;
  if(/Bell\b|bells|Maple Tree|Cherry Blossom|Stone Lantern|^Aru|^Soru/.test(n))return 2;return 1}
 const funded=n=>!isVault(n)&&!isVisitor(n)&&!isEarned(n);
-function catOf(n){return n in FXC?'fx':/Tributa|Sign|Arrow/.test(n)?'sign':/Lantern|Lamp|Light|Sconce|Torch|Fixture|Glow/.test(n)?'light':/Tree|Bush|Plant|Flower|Fern|Reed|Pods|Ivy|Vine|Bamboo|Topiary|Planter|Prototaxite|Coral|Gogalla|Kathini|Dragonlily|Jadeleaf/.test(n)?'plant':/Fountain|Pond|Coolant|Water|Sand Garden|Garden Island|Yin-Yang|Lake/.test(n)?'water':/Statue|Bust|Throne|Shrine|Altar|Totem|Monolith|Noggle|Ayatan|Bell|Drum|Orb|Clock|Eye|Holographic Projection|Icon/.test(n)?'statue':/Troph|troph|Floof|Monument|Prex/.test(n)?'trophy':/Banner|Flag|Poster/.test(n)?'banner':/Bench|Table|Chair|Stool|Couch|Mattress|Seat|Rug/.test(n)?'furniture':/Ostron Explorer|Gatherer|Relaxed|Trader|Foreman|Hazard|Rig Jockey|Dummy/.test(n)?'figure':/Pillar|Column|Tower|Arch|Gate|Door|Frame|Trim|Wall|Bridge|Pergola|Medallion|Spire|Post|Pole/.test(n)?'structure':'prop'}
-const CATCOL={fx:'#8a7ad8',sign:'#0d9488',light:'#e0a91a',plant:'#3f9a52',water:'#2f86c8',statue:'#a8742a',trophy:'#c9a227',banner:'#c0392b',furniture:'#8a5a3a',figure:'#d0662a',structure:'#6b7686',prop:'#5a6470'};
+function catOf(n){return isWork(n)?'work':n in FXC?'fx':/Tributa|Sign|Arrow/.test(n)?'sign':/Lantern|Lamp|Light|Sconce|Torch|Fixture|Glow/.test(n)?'light':/Tree|Bush|Plant|Flower|Fern|Reed|Pods|Ivy|Vine|Bamboo|Topiary|Planter|Prototaxite|Coral|Gogalla|Kathini|Dragonlily|Jadeleaf/.test(n)?'plant':/Fountain|Pond|Coolant|Water|Sand Garden|Garden Island|Yin-Yang|Lake/.test(n)?'water':/Statue|Bust|Throne|Shrine|Altar|Totem|Monolith|Noggle|Ayatan|Bell|Drum|Orb|Clock|Eye|Holographic Projection|Icon/.test(n)?'statue':/Troph|troph|Floof|Monument|Prex/.test(n)?'trophy':/Banner|Flag|Poster/.test(n)?'banner':/Bench|Table|Chair|Stool|Couch|Mattress|Seat|Rug/.test(n)?'furniture':/Ostron Explorer|Gatherer|Relaxed|Trader|Foreman|Hazard|Rig Jockey|Dummy/.test(n)?'figure':/Pillar|Column|Tower|Arch|Gate|Door|Frame|Trim|Wall|Bridge|Pergola|Medallion|Spire|Post|Pole/.test(n)?'structure':'prop'}
+const CATCOL={work:'#d63384',fx:'#8a7ad8',sign:'#0d9488',light:'#e0a91a',plant:'#3f9a52',water:'#2f86c8',statue:'#a8742a',trophy:'#c9a227',banner:'#c0392b',furniture:'#8a5a3a',figure:'#d0662a',structure:'#6b7686',prop:'#5a6470'};
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 // true room outline (traced from the Dojo Planner / in-game map): even-odd test over its loops
 function inShape(g,x,z){if(!g._bb)g._bb=g.o.map(l=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let k=0;k<l.length;k+=2){a=Math.min(a,l[k]);c=Math.max(c,l[k]);b=Math.min(b,l[k+1]);d=Math.max(d,l[k+1])}return[a,b,c,d]});
@@ -82,6 +84,7 @@ const EXC={};
 function expand(i){if(EXC[i])return EXC[i];const F=frame(i),D=design(i),g=GEO[i],P=[],S=[],rs=rng(i*7919+11);let ph=1;
  const doors=g.d.map(p=>toL(F,p[0],p[1]));
  const nearDoor=(a,b,r)=>doors.some(d=>Math.hypot(d[0]-a,d[1]-b)<r);
+ const ZN=[],inZone=(x,z)=>ZN.some(([zx,zz])=>Math.hypot(zx-x,zz-z)<3.6);
  const inAny=g.o?(x,z)=>inShape(g,x,z):(x,z)=>g.b.some(b=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3]);
  const cover=(x,z,m)=>inAny(x,z)&&inAny(x-m,z)&&inAny(x+m,z)&&inAny(x,z-m)&&inAny(x,z+m);
  // nearest spot inside the room's true outline, searched in widening rings
@@ -93,9 +96,11 @@ function expand(i){if(EXC[i])return EXC[i];const F=frame(i),D=design(i),g=GEO[i]
  const kitL=D.k?[].concat(...D.k.split(' ').map(k=>KITS[k]((g.A||4*F.hu*F.hv)*(D.kd||1)).map(r=>r[0]==='scatter'?[...r,-.92,-.92,.92,.92,1,'kit']:r))):[];
  [...(D.L||[]),...(kitL.length?['P2',['note','Fill-out kit ('+D.k+'): spread to fill the room, keeping a cross-shaped walkway through the middle and the door areas clear.'],...kitL]:[])].forEach((rc,ri)=>{if(rc==='P2'){ph=2;return}const t=rc[0];if(t==='P2'){ph=2;return}if(t==='note'){S.push({note:rc[1],ph});return}
   const st={n:t==='sign'||t==='doorsign'?'Tributa Statue':rc[1],ph,how:'',ps:[],texts:[]};S.push(st);const sn=S.length;
-  const add=(a,b,dir,s=1,y=0,text)=>{let[x,z]=toW(F,a,b);if(!cover(x,z,t==='wall'?.3:1)){if(t==='scatter'||t==='air')return false;const c=t==='wall'?clampIn(x,z,.4,5):clampIn(x,z,1.5);if(!c)return false;[x,z]=c;[a,b]=toL(F,x,z)}const wx=dir[0]*F.rx+dir[1]*F.fx,wz=dir[0]*F.rz+dir[1]*F.fz;
+  const add=(a,b,dir,s=1,y=0,text)=>{let[x,z]=toW(F,a,b);if(!cover(x,z,t==='wall'?.3:1)){if(t==='scatter'||t==='air')return false;const c=t==='wall'?clampIn(x,z,.4,5):clampIn(x,z,1.5);if(!c)return false;[x,z]=c;[a,b]=toL(F,x,z)}
+   // keep the clear zone round a working piece free, as the game does (it turns red when blocked)
+   if(!isWork(st.n)&&t!=='fx'&&t!=='air'&&y<3&&inZone(x,z)){if(t==='scatter'||t==='wall')return false;let ok=null;for(let r=1;r<=12&&!ok;r+=.5)for(let k=0;k<16&&!ok;k++){const cx=x+Math.cos(k*Math.PI/8)*r,cz=z+Math.sin(k*Math.PI/8)*r;if(cover(cx,cz,1)&&!inZone(cx,cz))ok=[cx,cz]}if(!ok)return false;[x,z]=ok;[a,b]=toL(F,x,z)}const wx=dir[0]*F.rx+dir[1]*F.fx,wz=dir[0]*F.rz+dir[1]*F.fz;
    let deg=Math.round(Math.atan2(dir[0],-dir[1])*180/Math.PI/15)*15;if(deg<=-180)deg+=360;
-   const p={n:st.n,st:sn,ph,x,z,y,a,b,deg,yaw:Math.atan2(wx,wz),s,text};st.ps.push(p);P.push(p);return true};
+   const p={n:st.n,st:sn,ph,x,z,y,a,b,deg,yaw:Math.atan2(wx,wz),s,text};st.ps.push(p);P.push(p);if(isWork(st.n))ZN.push([x,z]);return true};
   const U=u=>u*F.hu,V=v=>v*F.hv,sc=(x,d)=>x===undefined?d:x;
   if(t==='at'){const[, ,u,v,face='ent',s=1,y=0]=rc;add(U(u),V(v),dirOf(face,U(u),V(v)),s,y);st.how=`at ${where(F,U(u),V(v))}${y?', '+fm(y)+' up':''}, ${FACE[face]||face+'°'}`}
   else if(t==='row'){const[, ,n,u1,v1,u2,v2,face='ent',s=1,y=0]=rc;for(let k=0;k<n;k++){const f=n===1?.5:k/(n-1),a=U(u1+(u2-u1)*f),b=V(v1+(v2-v1)*f);add(a,b,dirOf(face,a,b),s,y)}

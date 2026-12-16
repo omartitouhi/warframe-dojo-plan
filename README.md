@@ -11,7 +11,7 @@ The site has two pages, switched with the tabs at the top:
 
 ## What's inside
 
-- 11 floors (B1 to 10), 112 rooms, laid out exactly as our blueprint.
+- 12 floors (B1, G and 1 to 10), 112 rooms, laid out exactly as our blueprint.
 - Each floor has one theme. Every room, corridors, lifts and reactors included, has its own design: colours, lighting, and a numbered build list of real in-game decorations.
 - True room shapes: every room is drawn with its real floor outline, traced from the [Warframe Dojo Planner](https://dojoplanner.stom66.co.uk/) room drawings and checked against the in-game map art. Pits, pillars and fixed structures are marked, and no piece sits outside the walls.
 - Exact placement for every piece (about 10,000 in total): across and deep from the room's entrance, height, rotation in 15° steps and scale, shown as a top-down diagram and a full position table.

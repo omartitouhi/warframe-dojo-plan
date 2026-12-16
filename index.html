@@ -123,6 +123,8 @@ details.pos .tw{max-height:440px;overflow:auto;border:1px solid var(--line);bord
 details.pos table{font-size:13px;font-variant-numeric:tabular-nums;width:100%}
 details.pos th{position:sticky;top:0;background:var(--panel)}
 details.pos td,details.pos th{padding:4px 8px}
+table.work{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:14px}table.work th,table.work td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}table.work th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+@media (max-width:640px){table.work,table.work tbody,table.work tr,table.work td{display:block}table.work thead{display:none}table.work tr{border-bottom:1px solid var(--line);padding:6px 0}table.work td{border:0;padding:3px 0}}
 .howto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;align-items:start;margin-top:32px}
 @media(max-width:760px){.howto{grid-template-columns:minmax(0,1fr)}}
 .howto ul{padding-left:1.1em;margin:8px 0}
@@ -151,8 +153,17 @@ details.pos td,details.pos th{padding:4px 8px}
 <p class="nogl">The 3D view needs WebGL, which this browser has turned off. The diagrams and position tables below still cover everything.</p></section>
 <nav class="scroll" id="nav" aria-label="Floors"></nav>
 <section class="band" id="start"><div class="wrap">
-<h2>Unlock colours and backdrops before placing anything</h2>
-<p>None of the labs unlock decoration families: every piece is bought straight from Decoration Mode's faction tabs. The labs only unlock what this plan leans on, so do these first.</p>
+<h2>Build the working pieces, then unlock colours and backdrops</h2>
+<p>A few pieces do a job rather than look good. Build them before any decoration: they need Forma and a day to finish, and they come first in their rooms' build lists, each with a clear zone around it that nothing else may block.</p>
+<table class="work"><thead><tr><th>Piece</th><th>What it does</th><th>Where</th><th>Cost at Moon tier</th></tr></thead><tbody>
+<tr><td><b>Ascension Altar</b></td><td>Raises the clan's rank. Members who take part in the ceremony get Endo.</td><td><a href="#r0">Clan Hall</a> (G), left side</td><td>100,000 credits, Salvage, Alloy Plate, 5 Forma</td></tr>
+<tr><td><b>Treasury</b></td><td>Lets members put credits into the clan vault.</td><td><a href="#r0">Clan Hall</a> (G), right side</td><td>100,000 credits, Nano Spores, Alloy Plate, 5 Forma</td></tr>
+<tr><td><b>Trading Post</b></td><td>Members trade with each other inside the dojo. The clan sets the trade tax (0–100%).</td><td><a href="#r28">Crimson Branch</a> (G), between the door and the deal table</td><td>Same as the Treasury</td></tr>
+<tr><td><b>Transporter</b> × 12</td><td>Fast travel between floors.</td><td>One per floor, in the first room off the lift: <a href="#r32">Galleon Chamber</a> (B1), <a href="#r0">Clan Hall</a> (G), <a href="#r20">Oracle</a> (1), <a href="#r40">Temple of Honor</a> (2), <a href="#r54">Dueling Room</a> (3), <a href="#r61">Clan Grand Hall</a> (4), <a href="#r67">Inspiration Hall</a> (5), <a href="#r74">Clan Grandest Hall</a> (6), <a href="#r82">Entrati Audience Chamber</a> (7), <a href="#r88">Caritas Water Garden</a> (8), <a href="#r98">Soleto Garden</a> (9), <a href="#r105">Starlight Market</a> (10)</td><td>50,000 credits each, plus Salvage, Circuits, Rubedo and Oxium</td></tr>
+</tbody></table>
+<p class="small mute">Each uses 3 capacity and takes 24 hours to build. The Arrival Gate (already in the Clan Hall plan) uses 1 capacity, builds at once, and only one is allowed per dojo. Prices are from the wiki and rise with clan tier.</p>
+<h3 class="sub">Then unlock colours and backdrops</h3>
+<p>None of the labs unlock decoration families: every piece is bought straight from Decoration Mode's faction tabs. The labs only unlock what this plan leans on, so do these next.</p>
 <ol class="steps">
 <li><div><b>Research Polychrome in the Tenno Lab (36 h).</b> Without it no room can take the colours and lighting given below.</div></li>
 <li><div><b>Research the Open Space backdrops at the Tenno Lab's Chromatic Research Console.</b> The plan uses Ceres (B1), Venus (5), Earth (6) and Void (10).</div></li>
@@ -513,7 +524,7 @@ const ROOMS={
  L:[['ring','Autumn Maple Tree',3,0,.15,.65,'in',1.2,0,60],['at','Maho Zen Sand Garden',0,.1,'ent',1.3],['row','Soru Stone Lantern',2,-.4,-.7,.4,-.7,'far'],['at','Bronze Incense Burner Statue',0,-.35,'far'],['fx','Falling Leaves',0,0],
   ['P2'],['scatter','Pruned Bush',6,-.9,-.9,.9,.9],['corner','Cairn',2]]},
 // ===================== 10 =====================
-105:{k:'corpus',c:'The summit opens on a Corpus market. Use it as the clan\'s real trading floor: an auction platform in the centre, stalls in a ring and screens overhead.',
+105:{k:'corpus',c:'The summit opens on a Corpus market. A market for show: an auction platform in the centre, stalls in a ring and screens overhead. The working Trading Post is on G, in the Crimson Branch.',
  p:['#0f1420','#2f3d5c','#9aa6c4','#f0c75e','#cfe2ff'],l:'Key cool white, accent gold.',fog:'none',
  L:[['at','Auction Platform',0,0,'ent',1.8],['at','Command Podium',0,.12,'ent'],['ring','Commerce Display Case',12,0,0,.45,'in'],['ring','Transaction Interface',4,0,0,.3,'in',1,0,45],
   ['wall','Display Billboard',14,.5,'lrf',1,4],['row','Holo Screen (Profit Meter)',1,-.4,.85,-.4,.85,'ent'],['row','Holo Screen (Top Accounts)',1,0,.88,0,.88,'ent'],['row','Holo Screen (System Graph)',1,.4,.85,.4,.85,'ent'],
@@ -551,6 +562,17 @@ const ROOMS={
   ['P2'],['air','Lua Rock',10,4,30,1.5],['ring','Orokin Column',8,0,.2,.6,'in',1.4],['air','Orokin Entrati Ancient Orb',4,12,30,1.4]]}
 };
 
+// ---------- working pieces, built before any decoration: placed first in their rooms ----------
+// Clan Hall (spawn): Ascension Altar and Treasury. Crimson Branch (G, the trade room): Trading Post.
+// A Transporter on every floor, in the first main room you reach from the lift.
+const WORK={
+ 0:[['note','Build these working pieces first: the Ascension Altar (clan rank-ups) and the Treasury (members put credits into the clan vault), plus this floor\'s Transporter. Each keeps a clear zone round it, so nothing else is placed there.'],['at','Ascension Altar',-.55,.05,'r'],['at','Treasury',.55,.05,'l'],['at','Transporter',0.55,-0.35,'l']],
+ 28:[['note','Build first: the Trading Post, where members trade inside the dojo. Set the clan trade tax at its console.'],['at','Trading Post',0,-.38,'ent']],
+ 32:[['at','Transporter',0.5,-0.5,'l']],20:[['at','Transporter',0.45,-0.45,'l']],40:[['at','Transporter',0.5,-0.5,'l']],54:[['at','Transporter',0.5,-0.45,'l']],61:[['at','Transporter',0.5,-0.5,'l']],67:[['at','Transporter',0.5,-0.5,'l']],
+ 74:[['at','Transporter',0.5,-0.5,'l']],82:[['at','Transporter',0.5,-0.5,'l']],88:[['at','Transporter',0.5,-0.5,'l']],98:[['at','Transporter',0.5,-0.5,'l']],105:[['at','Transporter',0.5,-0.5,'l']]};
+Object.entries(WORK).forEach(([i,L])=>{if(!ROOMS[i])throw new Error('no room '+i);ROOMS[i].L=[...L,...(ROOMS[i].L||[])]});
+
+
 // ---------- placement engine: recipes -> exact pieces ----------
 // Room frame: stand in the room's entrance door facing in. "across" = units right (+) / left (-) of the centre line,
 // "deep" = units in from the entrance wall, "height" = units above the floor, rotation 0 = facing the entrance, 90 = facing the right wall.
@@ -560,12 +582,14 @@ const FXC={Fireflies:10,Butterflies:10,'Falling Leaves':10,Bubbles:10,Fog:20,Ste
 const isVault=n=>/Noggle|Ayatan|Zariman|Floof|Fishing troph|Prex|Lua Planter|Steel Path|Domestik|Spider Plant|Palm Plant|Broadleaf/.test(n);
 const isVisitor=n=>/^Ostron (Explorer|Gatherer|Relaxed|Trader)|^Solaris (Foreman|Hazard|Rig)/.test(n);
 const isEarned=n=>/[Tt]roph|Railjack Monument|Sling Stone/.test(n)&&!/Fishing/.test(n);
-function cost(n){if(n in FXC)return FXC[n];if(isVisitor(n))return 0;if(/^(Sentient|Ossified Sentient) (Monolith|Totem)/.test(n))return 10;
+// working (interactive) pieces: Ascension Altar, Treasury, Trading Post, Transporter. Each keeps a clear zone around it.
+const isWork=n=>/^(Trading Post|Treasury|Ascension Altar|Transporter)$/.test(n);
+function cost(n){if(isWork(n))return 3;if(n in FXC)return FXC[n];if(isVisitor(n))return 0;if(/^(Sentient|Ossified Sentient) (Monolith|Totem)/.test(n))return 10;
  if(/Statue|Shrine(?! Base)|Fountain|Koi Pond|Zen Sand Garden|Zen Garden Island|Yin-Yang|Tributa|Arrival Gate|Monument|Festive|Trophy|Medallion/.test(n))return 3;
  if(/Bell\b|bells|Maple Tree|Cherry Blossom|Stone Lantern|^Aru|^Soru/.test(n))return 2;return 1}
 const funded=n=>!isVault(n)&&!isVisitor(n)&&!isEarned(n);
-function catOf(n){return n in FXC?'fx':/Tributa|Sign|Arrow/.test(n)?'sign':/Lantern|Lamp|Light|Sconce|Torch|Fixture|Glow/.test(n)?'light':/Tree|Bush|Plant|Flower|Fern|Reed|Pods|Ivy|Vine|Bamboo|Topiary|Planter|Prototaxite|Coral|Gogalla|Kathini|Dragonlily|Jadeleaf/.test(n)?'plant':/Fountain|Pond|Coolant|Water|Sand Garden|Garden Island|Yin-Yang|Lake/.test(n)?'water':/Statue|Bust|Throne|Shrine|Altar|Totem|Monolith|Noggle|Ayatan|Bell|Drum|Orb|Clock|Eye|Holographic Projection|Icon/.test(n)?'statue':/Troph|troph|Floof|Monument|Prex/.test(n)?'trophy':/Banner|Flag|Poster/.test(n)?'banner':/Bench|Table|Chair|Stool|Couch|Mattress|Seat|Rug/.test(n)?'furniture':/Ostron Explorer|Gatherer|Relaxed|Trader|Foreman|Hazard|Rig Jockey|Dummy/.test(n)?'figure':/Pillar|Column|Tower|Arch|Gate|Door|Frame|Trim|Wall|Bridge|Pergola|Medallion|Spire|Post|Pole/.test(n)?'structure':'prop'}
-const CATCOL={fx:'#8a7ad8',sign:'#0d9488',light:'#e0a91a',plant:'#3f9a52',water:'#2f86c8',statue:'#a8742a',trophy:'#c9a227',banner:'#c0392b',furniture:'#8a5a3a',figure:'#d0662a',structure:'#6b7686',prop:'#5a6470'};
+function catOf(n){return isWork(n)?'work':n in FXC?'fx':/Tributa|Sign|Arrow/.test(n)?'sign':/Lantern|Lamp|Light|Sconce|Torch|Fixture|Glow/.test(n)?'light':/Tree|Bush|Plant|Flower|Fern|Reed|Pods|Ivy|Vine|Bamboo|Topiary|Planter|Prototaxite|Coral|Gogalla|Kathini|Dragonlily|Jadeleaf/.test(n)?'plant':/Fountain|Pond|Coolant|Water|Sand Garden|Garden Island|Yin-Yang|Lake/.test(n)?'water':/Statue|Bust|Throne|Shrine|Altar|Totem|Monolith|Noggle|Ayatan|Bell|Drum|Orb|Clock|Eye|Holographic Projection|Icon/.test(n)?'statue':/Troph|troph|Floof|Monument|Prex/.test(n)?'trophy':/Banner|Flag|Poster/.test(n)?'banner':/Bench|Table|Chair|Stool|Couch|Mattress|Seat|Rug/.test(n)?'furniture':/Ostron Explorer|Gatherer|Relaxed|Trader|Foreman|Hazard|Rig Jockey|Dummy/.test(n)?'figure':/Pillar|Column|Tower|Arch|Gate|Door|Frame|Trim|Wall|Bridge|Pergola|Medallion|Spire|Post|Pole/.test(n)?'structure':'prop'}
+const CATCOL={work:'#d63384',fx:'#8a7ad8',sign:'#0d9488',light:'#e0a91a',plant:'#3f9a52',water:'#2f86c8',statue:'#a8742a',trophy:'#c9a227',banner:'#c0392b',furniture:'#8a5a3a',figure:'#d0662a',structure:'#6b7686',prop:'#5a6470'};
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 // true room outline (traced from the Dojo Planner / in-game map): even-odd test over its loops
 function inShape(g,x,z){if(!g._bb)g._bb=g.o.map(l=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let k=0;k<l.length;k+=2){a=Math.min(a,l[k]);c=Math.max(c,l[k]);b=Math.min(b,l[k+1]);d=Math.max(d,l[k+1])}return[a,b,c,d]});
@@ -635,6 +659,7 @@ const EXC={};
 function expand(i){if(EXC[i])return EXC[i];const F=frame(i),D=design(i),g=GEO[i],P=[],S=[],rs=rng(i*7919+11);let ph=1;
  const doors=g.d.map(p=>toL(F,p[0],p[1]));
  const nearDoor=(a,b,r)=>doors.some(d=>Math.hypot(d[0]-a,d[1]-b)<r);
+ const ZN=[],inZone=(x,z)=>ZN.some(([zx,zz])=>Math.hypot(zx-x,zz-z)<3.6);
  const inAny=g.o?(x,z)=>inShape(g,x,z):(x,z)=>g.b.some(b=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3]);
  const cover=(x,z,m)=>inAny(x,z)&&inAny(x-m,z)&&inAny(x+m,z)&&inAny(x,z-m)&&inAny(x,z+m);
  // nearest spot inside the room's true outline, searched in widening rings
@@ -646,9 +671,11 @@ function expand(i){if(EXC[i])return EXC[i];const F=frame(i),D=design(i),g=GEO[i]
  const kitL=D.k?[].concat(...D.k.split(' ').map(k=>KITS[k]((g.A||4*F.hu*F.hv)*(D.kd||1)).map(r=>r[0]==='scatter'?[...r,-.92,-.92,.92,.92,1,'kit']:r))):[];
  [...(D.L||[]),...(kitL.length?['P2',['note','Fill-out kit ('+D.k+'): spread to fill the room, keeping a cross-shaped walkway through the middle and the door areas clear.'],...kitL]:[])].forEach((rc,ri)=>{if(rc==='P2'){ph=2;return}const t=rc[0];if(t==='P2'){ph=2;return}if(t==='note'){S.push({note:rc[1],ph});return}
   const st={n:t==='sign'||t==='doorsign'?'Tributa Statue':rc[1],ph,how:'',ps:[],texts:[]};S.push(st);const sn=S.length;
-  const add=(a,b,dir,s=1,y=0,text)=>{let[x,z]=toW(F,a,b);if(!cover(x,z,t==='wall'?.3:1)){if(t==='scatter'||t==='air')return false;const c=t==='wall'?clampIn(x,z,.4,5):clampIn(x,z,1.5);if(!c)return false;[x,z]=c;[a,b]=toL(F,x,z)}const wx=dir[0]*F.rx+dir[1]*F.fx,wz=dir[0]*F.rz+dir[1]*F.fz;
+  const add=(a,b,dir,s=1,y=0,text)=>{let[x,z]=toW(F,a,b);if(!cover(x,z,t==='wall'?.3:1)){if(t==='scatter'||t==='air')return false;const c=t==='wall'?clampIn(x,z,.4,5):clampIn(x,z,1.5);if(!c)return false;[x,z]=c;[a,b]=toL(F,x,z)}
+   // keep the clear zone round a working piece free, as the game does (it turns red when blocked)
+   if(!isWork(st.n)&&t!=='fx'&&t!=='air'&&y<3&&inZone(x,z)){if(t==='scatter'||t==='wall')return false;let ok=null;for(let r=1;r<=12&&!ok;r+=.5)for(let k=0;k<16&&!ok;k++){const cx=x+Math.cos(k*Math.PI/8)*r,cz=z+Math.sin(k*Math.PI/8)*r;if(cover(cx,cz,1)&&!inZone(cx,cz))ok=[cx,cz]}if(!ok)return false;[x,z]=ok;[a,b]=toL(F,x,z)}const wx=dir[0]*F.rx+dir[1]*F.fx,wz=dir[0]*F.rz+dir[1]*F.fz;
    let deg=Math.round(Math.atan2(dir[0],-dir[1])*180/Math.PI/15)*15;if(deg<=-180)deg+=360;
-   const p={n:st.n,st:sn,ph,x,z,y,a,b,deg,yaw:Math.atan2(wx,wz),s,text};st.ps.push(p);P.push(p);return true};
+   const p={n:st.n,st:sn,ph,x,z,y,a,b,deg,yaw:Math.atan2(wx,wz),s,text};st.ps.push(p);P.push(p);if(isWork(st.n))ZN.push([x,z]);return true};
   const U=u=>u*F.hu,V=v=>v*F.hv,sc=(x,d)=>x===undefined?d:x;
   if(t==='at'){const[, ,u,v,face='ent',s=1,y=0]=rc;add(U(u),V(v),dirOf(face,U(u),V(v)),s,y);st.how=`at ${where(F,U(u),V(v))}${y?', '+fm(y)+' up':''}, ${FACE[face]||face+'°'}`}
   else if(t==='row'){const[, ,n,u1,v1,u2,v2,face='ent',s=1,y=0]=rc;for(let k=0;k<n;k++){const f=n===1?.5:k/(n-1),a=U(u1+(u2-u1)*f),b=V(v1+(v2-v1)*f);add(a,b,dirOf(face,a,b),s,y)}
@@ -683,7 +710,7 @@ function expand(i){if(EXC[i])return EXC[i];const F=frame(i),D=design(i),g=GEO[i]
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATV={Connectors:'--Connectors','Classic Halls':'--Classic','Theme Halls':'--Theme',Labs:'--Labs',Interactive:'--Interactive',Misc:'--Misc',Gardens:'--Gardens',Utility:'--Utility'};
-const CATN={structure:'Structure',light:'Light',plant:'Plant',water:'Water',statue:'Statue / centrepiece',trophy:'Trophy',banner:'Banner',furniture:'Furniture',figure:'Visitor / figure',sign:'Sign',fx:'Effect',prop:'Prop'};
+const CATN={work:'Working piece',structure:'Structure',light:'Light',plant:'Plant',water:'Water',statue:'Statue / centrepiece',trophy:'Trophy',banner:'Banner',furniture:'Furniture',figure:'Visitor / figure',sign:'Sign',fx:'Effect',prop:'Prop'};
 const sw=p=>`<div class="pal">${['Primary','Secondary','Tertiary','Accents','Lights'].map((t,j)=>`<i style="--s:${p[j]}">${t} ${p[j]}</i>`).join('')}</div>`;
 const LBL={};const cnt={};GEO.forEach((g,i)=>{if(!LINKS.has(g.k))return;const n=nameOf(i),k=g.f+n;cnt[k]=(cnt[k]||0)+1;LBL[i]=n+' '+cnt[k]});
 const title=i=>LBL[i]||nameOf(i);
@@ -833,6 +860,19 @@ function prop(n,pal){
  const cush=(w,d,h,y,z=0,c=cloth,x=0)=>{part(g,'box',c,[w,h,d],[x,y,z]);part(g,'box',mix(c,'#000',.25),[w*1.01,h*.18,d*1.01],[x,y-h*.3,z])};
  let m;
  if(m=PARTS[n])return{particles:m};
+ // working (interactive) pieces
+ if(n==='Ascension Altar'){const st='#e8e2d2',gd='#d4a849';part(g,'disc',mix(st,'#000',.15),[3.4,.3,3.4],[0,.15,0]);part(g,'disc',st,[2.8,.3,2.8],[0,.45,0]);part(g,'disc',mix(st,'#fff',.2),[2.2,.3,2.2],[0,.75,0]);part(g,'tor',gd,[2.25,2.25,1],[0,.9,0],.3,1,[Math.PI/2,0,0]);
+  for(let k=0;k<4;k++){const t=k*Math.PI/2+Math.PI/4,x=Math.cos(t)*2.6,z=Math.sin(t)*2.6;part(g,'box',st,[.4,2.6,.4],[x,1.6,z],0,1,[0,-t,0]);part(g,'cone',gd,[.3,.6,.3],[x,3.2,z],.3);part(g,'sph',L,[.14,.14,.14],[x,2.4,z],1.4)}
+  part(g,'cyl',gd,[.5,.5,.5],[0,1.15,0],.25);part(g,'lo',A,[.55,.9,.55],[0,2.6,0],1.3);part(g,'tor',A,[.9,.9,.6],[0,2.6,0],1.2,1,[Math.PI/2,0,0]);part(g,'cone',A,[1.1,2.2,1.1],[0,2,0],.6,.12,[Math.PI,0,0]);return{g}}
+ if(n==='Treasury'){const mt='#3a3f48',gd='#d4a849';part(g,'cyl6',mix(mt,'#000',.2),[1.6,.3,1.6],[0,.15,0]);part(g,'cyl6',mt,[1.25,3.4,1.25],[0,2,0]);for(const y of[.6,1.9,3.2])part(g,'cyl6',gd,[1.32,.18,1.32],[0,y,0],.25);
+  part(g,'cyl6',mix(mt,'#fff',.15),[1.45,.3,1.45],[0,3.85,0]);part(g,'cone',gd,[1,.8,1],[0,4.4,0],.3,1,[0,Math.PI/6,0]);part(g,'sph',L,[.25,.25,.25],[0,4.95,0],1.4);
+  part(g,'box','#1a1d22',[.9,.12,.2],[0,2.6,1.12]);part(g,'box',A,[.7,.05,.22],[0,2.6,1.14],1.4);part(g,'disc',gd,[.42,.08,.42],[0,1.25,1.13],.3,1,[Math.PI/2,0,0]);part(g,'tor',gd,[.42,.42,.5],[0,1.25,1.15],.3);return{g}}
+ if(n==='Trading Post'){const mt='#d8dde2',dk='#3a3f48';part(g,'disc',dk,[3,.2,3],[0,.1,0]);part(g,'tor',A,[2.9,2.9,.8],[0,.2,0],1.1,1,[Math.PI/2,0,0]);
+  for(const z of[-1.3,1.3]){const f2=z<0?1:-1;part(g,'box',mt,[1.5,1.2,.8],[0,.8,z]);part(g,'box',dk,[1.3,.08,.6],[0,1.44,z]);part(g,'box','#6ad0ff',[1.1,.6,.05],[0,1.75,z+f2*.1],1.2,1,[f2*.45,0,0])}
+  part(g,'cyl',dk,[.22,2.6,.22],[0,1.3,0]);part(g,'sph',A,[.45,.45,.45],[0,2.85,0],1.3);part(g,'tor',A,[.8,.8,.5],[0,2.85,0],1.2,1,[Math.PI/2,0,0]);part(g,'tor',A,[.8,.8,.5],[0,2.85,0],1.2,1,[0,0,Math.PI/2]);return{g}}
+ if(n==='Transporter'){const mt='#c8d0d8',dk='#2a2f36';part(g,'disc',dk,[2.4,.25,2.4],[0,.12,0]);part(g,'disc',mt,[2,.15,2],[0,.3,0]);part(g,'tor',A,[1.75,1.75,1],[0,.4,0],1.4,1,[Math.PI/2,0,0]);
+  for(let k=0;k<3;k++){const t=k*2.094;part(g,'box',mt,[.25,2.8,.35],[Math.cos(t)*2.15,1.5,Math.sin(t)*2.15],0,1,[0,-t,0]);part(g,'box',A,[.08,2.2,.37],[Math.cos(t)*2.12,1.5,Math.sin(t)*2.12],1.2,1,[0,-t,0])}
+  part(g,'tor',mt,[2.15,2.15,1.2],[0,2.95,0],0,1,[Math.PI/2,0,0]);part(g,'cyl',A,[1.5,3,1.5],[0,1.8,0],.8,.16);return{g}}
  if(/^(Fog|Steam)$/.test(n)){if(n==='Steam')for(let i=0;i<4;i++)part(g,'sph','#ffffff',[.8+i*.35,1.4,.8+i*.35],[i*.5-.7,1.5+i*1.6,0],0,.16);return{g,haze:n==='Fog'}}
  if(/Light Rays|Light Cone/.test(n)){part(g,'cone',L,[4.5,16,4.5],[0,8,0],.7,.12,[Math.PI,0,0]);return{g}}
  if(/Energy Beam|Beacon/.test(n)){part(g,'cyl',L,[.35,26,.35],[0,13,0],1.2);part(g,'cyl',L,[.9,26,.9],[0,13,0],.6,.18);part(g,'disc','#3a4656',[1.6,.5,1.6],[0,.25,0]);return{g}}
@@ -1126,7 +1166,7 @@ lb.addEventListener('click',e=>{const s=e.target.closest('span[data-i]');if(s){c
 document.addEventListener('click',e=>{const b=e.target.closest('[data-3d]');if(!b)return;const v=b.dataset['3d'];if(v.startsWith('f'))show(+v.slice(1),null);else show(GEO[+v].f,+v);host.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 
 // ---------- hover / tap: name the decoration under the pointer ----------
-const CATL={structure:'Structure',light:'Light',plant:'Plant',water:'Water feature',statue:'Statue / centrepiece',trophy:'Trophy',banner:'Banner',furniture:'Furniture',figure:'Visitor / figure',sign:'Sign',fx:'Effect',prop:'Prop'};
+const CATL={work:'Working piece (interactive)',structure:'Structure',light:'Light',plant:'Plant',water:'Water feature',statue:'Statue / centrepiece',trophy:'Trophy',banner:'Banner',furniture:'Furniture',figure:'Visitor / figure',sign:'Sign',fx:'Effect',prop:'Prop'};
 const tip=document.createElement('div');tip.id='v3dtip';tip.hidden=true;tip.setAttribute('role','status');host.querySelector('.v3dstage').appendChild(tip);
 const hl=new THREE.Group();hl.matrixAutoUpdate=false;hl.visible=false;const hlBox=new THREE.Box3Helper(new THREE.Box3(),new THREE.Color(0xffc24a));hlBox.material.depthTest=false;hlBox.renderOrder=9;hl.add(hlBox);scene.add(hl);
 const boxOf=T=>{if(!T.box){T.box=new THREE.Box3();T.list.forEach(([geo,,lm])=>{if(!geo.boundingBox)geo.computeBoundingBox();T.box.union(geo.boundingBox.clone().applyMatrix4(lm))});T.box.expandByScalar(.15)}return T.box};

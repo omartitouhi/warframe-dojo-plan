@@ -10,8 +10,17 @@
 <p class="nogl">The 3D view needs WebGL, which this browser has turned off. The diagrams and position tables below still cover everything.</p></section>
 <nav class="scroll" id="nav" aria-label="Floors"></nav>
 <section class="band" id="start"><div class="wrap">
-<h2>Unlock colours and backdrops before placing anything</h2>
-<p>None of the labs unlock decoration families: every piece is bought straight from Decoration Mode's faction tabs. The labs only unlock what this plan leans on, so do these first.</p>
+<h2>Build the working pieces, then unlock colours and backdrops</h2>
+<p>A few pieces do a job rather than look good. Build them before any decoration: they need Forma and a day to finish, and they come first in their rooms' build lists, each with a clear zone around it that nothing else may block.</p>
+<table class="work"><thead><tr><th>Piece</th><th>What it does</th><th>Where</th><th>Cost at Moon tier</th></tr></thead><tbody>
+<tr><td><b>Ascension Altar</b></td><td>Raises the clan's rank. Members who take part in the ceremony get Endo.</td><td><a href="#r0">Clan Hall</a> (G), left side</td><td>100,000 credits, Salvage, Alloy Plate, 5 Forma</td></tr>
+<tr><td><b>Treasury</b></td><td>Lets members put credits into the clan vault.</td><td><a href="#r0">Clan Hall</a> (G), right side</td><td>100,000 credits, Nano Spores, Alloy Plate, 5 Forma</td></tr>
+<tr><td><b>Trading Post</b></td><td>Members trade with each other inside the dojo. The clan sets the trade tax (0–100%).</td><td><a href="#r28">Crimson Branch</a> (G), between the door and the deal table</td><td>Same as the Treasury</td></tr>
+<tr><td><b>Transporter</b> × 12</td><td>Fast travel between floors.</td><td>One per floor, in the first room off the lift: <a href="#r32">Galleon Chamber</a> (B1), <a href="#r0">Clan Hall</a> (G), <a href="#r20">Oracle</a> (1), <a href="#r40">Temple of Honor</a> (2), <a href="#r54">Dueling Room</a> (3), <a href="#r61">Clan Grand Hall</a> (4), <a href="#r67">Inspiration Hall</a> (5), <a href="#r74">Clan Grandest Hall</a> (6), <a href="#r82">Entrati Audience Chamber</a> (7), <a href="#r88">Caritas Water Garden</a> (8), <a href="#r98">Soleto Garden</a> (9), <a href="#r105">Starlight Market</a> (10)</td><td>50,000 credits each, plus Salvage, Circuits, Rubedo and Oxium</td></tr>
+</tbody></table>
+<p class="small mute">Each uses 3 capacity and takes 24 hours to build. The Arrival Gate (already in the Clan Hall plan) uses 1 capacity, builds at once, and only one is allowed per dojo. Prices are from the wiki and rise with clan tier.</p>
+<h3 class="sub">Then unlock colours and backdrops</h3>
+<p>None of the labs unlock decoration families: every piece is bought straight from Decoration Mode's faction tabs. The labs only unlock what this plan leans on, so do these next.</p>
 <ol class="steps">
 <li><div><b>Research Polychrome in the Tenno Lab (36 h).</b> Without it no room can take the colours and lighting given below.</div></li>
 <li><div><b>Research the Open Space backdrops at the Tenno Lab's Chromatic Research Console.</b> The plan uses Ceres (B1), Venus (5), Earth (6) and Void (10).</div></li>
@@ -46,7 +55,7 @@
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATV={Connectors:'--Connectors','Classic Halls':'--Classic','Theme Halls':'--Theme',Labs:'--Labs',Interactive:'--Interactive',Misc:'--Misc',Gardens:'--Gardens',Utility:'--Utility'};
-const CATN={structure:'Structure',light:'Light',plant:'Plant',water:'Water',statue:'Statue / centrepiece',trophy:'Trophy',banner:'Banner',furniture:'Furniture',figure:'Visitor / figure',sign:'Sign',fx:'Effect',prop:'Prop'};
+const CATN={work:'Working piece',structure:'Structure',light:'Light',plant:'Plant',water:'Water',statue:'Statue / centrepiece',trophy:'Trophy',banner:'Banner',furniture:'Furniture',figure:'Visitor / figure',sign:'Sign',fx:'Effect',prop:'Prop'};
 const sw=p=>`<div class="pal">${['Primary','Secondary','Tertiary','Accents','Lights'].map((t,j)=>`<i style="--s:${p[j]}">${t} ${p[j]}</i>`).join('')}</div>`;
 const LBL={};const cnt={};GEO.forEach((g,i)=>{if(!LINKS.has(g.k))return;const n=nameOf(i),k=g.f+n;cnt[k]=(cnt[k]||0)+1;LBL[i]=n+' '+cnt[k]});
 const title=i=>LBL[i]||nameOf(i);
